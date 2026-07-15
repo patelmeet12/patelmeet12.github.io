@@ -213,6 +213,285 @@
         }
 
         /* Removed old .tab-btn.active CSS as we use JS animation now */
+
+        /* ============================================================
+           RESPONSIVE DESIGN — Custom Media Query Layer
+           (Supplements Tailwind's built-in responsive prefixes)
+           ============================================================ */
+
+        /* --- Global box-sizing & fluid base --- */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Prevent any element from accidentally overflowing horizontally */
+        body {
+            overflow-x: hidden;
+            max-width: 100vw;
+        }
+
+        /* ---- Safe-area insets for notched / home-indicator devices ---- */
+        nav {
+            padding-left: max(1rem, env(safe-area-inset-left));
+            padding-right: max(1rem, env(safe-area-inset-right));
+        }
+
+        footer#contact {
+            padding-bottom: max(6rem, calc(6rem + env(safe-area-inset-bottom)));
+        }
+
+        /* ---- Project cards: remove fixed height so content never clips ---- */
+        .project-card {
+            height: auto;
+            min-height: 240px;
+        }
+
+        /* ============================================================
+           TABLET BREAKPOINT <= 1024px
+           ============================================================ */
+        @media (max-width: 1024px) {
+
+            /* Hero headings - slightly tighter on tablets */
+            header h1 {
+                font-size: clamp(3rem, 10vw, 7rem);
+                line-height: 0.92;
+            }
+
+            /* About section: keep two-column but tighten gap */
+            #about>div>div {
+                gap: 2.5rem;
+            }
+
+            /* Certificate card: reduce padding on tablets */
+            #certificates .rounded-3xl {
+                padding: 1.5rem;
+            }
+
+            /* Project cards min-height on tablet */
+            .project-card {
+                min-height: 220px;
+            }
+
+            /* Footer heading - keep from overflowing at ~1024px */
+            footer#contact h2 {
+                font-size: clamp(3rem, 9vw, 7rem);
+            }
+
+            /* Marquee text - scale down slightly on tablet */
+            .animate-marquee span {
+                font-size: clamp(1.25rem, 3.5vw, 2.25rem);
+            }
+        }
+
+        /* ============================================================
+           MOBILE BREAKPOINT <= 768px
+           ============================================================ */
+        @media (max-width: 768px) {
+
+            /* Navigation */
+            nav {
+                padding-top: 0.75rem;
+                padding-bottom: 0.75rem;
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+
+            /* Hero Section */
+            header {
+                padding-top: 5rem;
+                padding-bottom: 8rem;
+                padding-left: 1.25rem;
+                padding-right: 1.25rem;
+            }
+
+            header h1 {
+                font-size: clamp(2.5rem, 14vw, 5.5rem);
+                line-height: 0.9;
+                letter-spacing: -0.03em;
+                word-break: break-word;
+            }
+
+            /* Marquee strip - scale text for mobile */
+            .animate-marquee {
+                gap: 1.5rem;
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+
+            .animate-marquee span {
+                font-size: clamp(1rem, 5vw, 1.5rem);
+            }
+
+            /* About Section */
+            #about {
+                padding-top: 4rem;
+                padding-bottom: 4rem;
+                padding-left: 1.25rem;
+                padding-right: 1.25rem;
+            }
+
+            /* Stack about grid to single column */
+            #about>div>div {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            /* Stats counters: reduce font size */
+            #about .text-5xl {
+                font-size: 2.5rem;
+            }
+
+            /* Upwork stats grid gap */
+            #about .grid {
+                gap: 1rem;
+            }
+
+            /* Certificates Section */
+            #certificates {
+                padding-top: 3rem;
+                padding-bottom: 3rem;
+                padding-left: 1.25rem;
+                padding-right: 1.25rem;
+            }
+
+            #certificates h3 {
+                font-size: clamp(1.75rem, 8vw, 3rem);
+            }
+
+            /* Certificate card: stack image above text on mobile */
+            #certificates .rounded-3xl>.flex {
+                flex-direction: column;
+            }
+
+            /* Certificate image and text blocks: full width */
+            #certificates .rounded-3xl>.flex>div {
+                width: 100%;
+            }
+
+            /* Work / Projects Section */
+            #work {
+                padding-top: 4rem;
+                padding-bottom: 4rem;
+                padding-left: 1.25rem;
+                padding-right: 1.25rem;
+            }
+
+            #work h2 {
+                font-size: clamp(2.25rem, 12vw, 4rem);
+            }
+
+            #projects-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .project-card {
+                padding: 1.5rem;
+                min-height: 200px;
+                border-radius: 1.25rem;
+            }
+
+            /* Filter Tabs: horizontally scrollable on mobile */
+            #work .overflow-x-auto {
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+
+            #work .overflow-x-auto::-webkit-scrollbar {
+                display: none;
+            }
+
+            /* Footer / Contact */
+            footer#contact {
+                padding-top: 4rem;
+                padding-left: 1.25rem;
+                padding-right: 1.25rem;
+            }
+
+            footer#contact h2 {
+                font-size: clamp(2.5rem, 16vw, 5rem);
+                word-break: break-word;
+                line-height: 0.9;
+            }
+
+            footer#contact p {
+                font-size: 1rem;
+                padding-left: 0.5rem;
+                padding-right: 0.5rem;
+            }
+
+            /* Social icons: tighter gap on mobile */
+            footer#contact .flex.flex-wrap {
+                gap: 1.5rem;
+            }
+
+            /* Modal */
+            #hireModal .modal-content {
+                padding: 1.5rem;
+                border-radius: 1.25rem;
+                margin: 0.5rem;
+                max-height: 95vh;
+            }
+
+            /* Offline toast - full-width on mobile */
+            #offline-toast {
+                width: calc(100% - 2rem);
+                left: 1rem;
+                transform: none;
+                border-radius: 0.75rem;
+                justify-content: center;
+            }
+
+            /* Loader bar: slightly smaller on mobile */
+            .loader-bar {
+                width: 160px;
+            }
+
+            /* Touch targets: minimum 44x44px for accessibility */
+            a,
+            button {
+                min-height: 44px;
+                min-width: 44px;
+            }
+
+            /* Decorative / icon-only links restore to natural size */
+            .project-card a[href],
+            footer a[href] {
+                min-height: unset;
+                min-width: unset;
+            }
+        }
+
+        /* ============================================================
+           EXTRA-SMALL <= 480px
+           ============================================================ */
+        @media (max-width: 480px) {
+
+            header h1 {
+                font-size: clamp(2rem, 16vw, 3.5rem);
+            }
+
+            footer#contact h2 {
+                font-size: clamp(2rem, 18vw, 3.5rem);
+            }
+
+            /* Mobile menu links: scale down text */
+            .mobile-link {
+                font-size: 2rem;
+            }
+
+            /* Certificate section header: always stack on tiny screens */
+            #certificates>div>div:first-child {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
     </style>
 </head>
 
@@ -288,6 +567,22 @@
                         </span>
                     </a>
 
+                    <a href="#certificates"
+                        class="group relative px-5 py-2.5 rounded-full overflow-hidden hover-target">
+                        <!-- Pill Background -->
+                        <span
+                            class="absolute inset-0 bg-black/5 dark:bg-white/10 translate-y-[101%] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0 rounded-full"></span>
+
+                        <!-- Text Content -->
+                        <span
+                            class="relative z-10 flex items-center gap-2 text-sm font-bold uppercase tracking-widest transition-colors duration-300 group-hover:text-black dark:group-hover:text-white text-gray-500 dark:text-gray-400">
+                            <!-- Dot Indicator -->
+                            <span
+                                class="w-1.5 h-1.5 rounded-full bg-accent opacity-0 -translate-x-2 scale-0 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 group-hover:scale-100"></span>
+                            Certificates
+                        </span>
+                    </a>
+
                     <a href="#work" class="group relative px-5 py-2.5 rounded-full overflow-hidden hover-target">
                         <!-- Pill Background -->
                         <span
@@ -356,16 +651,22 @@
                     class="absolute right-full mr-4 text-xs font-mono text-accent opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">01//</span>
                 About
             </a>
-            <a href="#work"
+            <a href="#certificates"
                 class="mobile-link group relative flex items-center justify-center text-4xl font-display font-black tracking-tight text-gray-500 hover:text-black dark:text-gray-400 dark:hover:text-white transition-colors duration-300">
                 <span
                     class="absolute right-full mr-4 text-xs font-mono text-accent opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">02//</span>
+                Certificates
+            </a>
+            <a href="#work"
+                class="mobile-link group relative flex items-center justify-center text-4xl font-display font-black tracking-tight text-gray-500 hover:text-black dark:text-gray-400 dark:hover:text-white transition-colors duration-300">
+                <span
+                    class="absolute right-full mr-4 text-xs font-mono text-accent opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">03//</span>
                 Work
             </a>
             <a href="#contact"
                 class="mobile-link group relative flex items-center justify-center text-4xl font-display font-black tracking-tight text-gray-500 hover:text-black dark:text-gray-400 dark:hover:text-white transition-colors duration-300">
                 <span
-                    class="absolute right-full mr-4 text-xs font-mono text-accent opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">03//</span>
+                    class="absolute right-full mr-4 text-xs font-mono text-accent opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">04//</span>
                 Contact
             </a>
 
@@ -622,6 +923,123 @@
         </div>
     </section>
 
+    <section id="certificates"
+        class="py-20 px-6 md:px-12 bg-white dark:bg-black border-b border-black/5 dark:border-white/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="reveal-group flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div>
+                    <h2 class="text-sm font-bold uppercase tracking-widest text-gray-500 mb-3">Credentials</h2>
+                    <h3 class="text-4xl md:text-5xl font-display font-bold text-black dark:text-white">Certifications
+                    </h3>
+                </div>
+                <p class="text-gray-500 text-base max-w-md mt-4 md:mt-0">
+                    Verified achievements, professional credentials, and hackathon recognitions.
+                </p>
+            </div>
+
+            <!-- Certificates Grid/List -->
+            <div class="grid gap-8">
+                <!-- Certificate Card -->
+                <div
+                    class="group relative bg-gray-50 dark:bg-zinc-900/40 border border-black/5 dark:border-white/5 rounded-3xl p-6 md:p-8 lg:p-10 transition-all duration-500 hover:shadow-xl hover:border-accent/30 flex flex-col lg:flex-row gap-8 items-center overflow-hidden">
+
+                    <!-- Decorative background grid/glow -->
+                    <div
+                        class="absolute -right-32 -bottom-32 w-96 h-96 bg-accent/5 rounded-full blur-3xl group-hover:bg-accent/10 transition-all duration-700 pointer-events-none">
+                    </div>
+
+                    <!-- Left: Certificate Image Container -->
+                    <div class="w-full lg:w-[38%] flex justify-center relative z-10">
+                        <div
+                            class="relative overflow-hidden rounded-2xl shadow-md border border-black/10 dark:border-white/10 aspect-[4/3] w-full max-w-md bg-white dark:bg-zinc-950">
+                            <!-- Image with hover zoom effect -->
+                            <img src="promptwars_certificate.png"
+                                alt="PromptWars Ahmedabad Certificate of Participation"
+                                class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
+
+                            <!-- Overlay badge on image -->
+                            <div
+                                class="absolute top-4 left-4 px-3 py-1 bg-green-500/90 text-white rounded-full text-[10px] font-bold uppercase tracking-widest flex items-center gap-1 shadow-md">
+                                <i class='bx bx-check-shield text-xs'></i> Verified Authentic
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Certificate Info -->
+                    <div class="w-full lg:w-[62%] flex flex-col justify-between h-full relative z-10">
+                        <div>
+                            <!-- Issuer Tag -->
+                            <div class="flex items-center gap-2 mb-4">
+                                <span
+                                    class="px-3 py-1 bg-black/5 dark:bg-white/10 rounded-full text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-400">
+                                    Google for Developers
+                                </span>
+                                <span class="text-gray-400 font-mono text-sm">•</span>
+                                <span
+                                    class="px-3 py-1 bg-[#0052CC]/10 dark:bg-[#0052CC]/20 rounded-full text-xs font-bold uppercase tracking-wider text-[#0052CC] dark:text-[#4C9AFF]">
+                                    Hack2Skill
+                                </span>
+                            </div>
+
+                            <h4
+                                class="text-2xl md:text-3xl font-display font-bold leading-tight mb-3 text-black dark:text-white group-hover:text-accent transition-colors duration-300">
+                                PromptWars: Ahmedabad
+                            </h4>
+
+                            <p class="text-base font-display font-medium text-gray-700 dark:text-gray-300 mb-4">
+                                In-person vibe-coding hackathon & AI prototype deployment.
+                            </p>
+
+                            <!-- Venue & Date info -->
+                            <div class="grid grid-cols-2 gap-4 mb-6 border-y border-black/5 dark:border-white/5 py-3">
+                                <div>
+                                    <span
+                                        class="block text-[10px] uppercase tracking-wider text-gray-500 mb-1">Date</span>
+                                    <span
+                                        class="font-bold text-sm text-black dark:text-white flex items-center gap-1.5">
+                                        <i class='bx bx-calendar text-gray-400'></i> 15/06/2026
+                                    </span>
+                                </div>
+                                <div>
+                                    <span
+                                        class="block text-[10px] uppercase tracking-wider text-gray-500 mb-1">Venue</span>
+                                    <span
+                                        class="font-bold text-sm text-black dark:text-white flex items-center gap-1.5">
+                                        <i class='bx bx-map text-gray-400'></i> GUSEC Ahmedabad
+                                    </span>
+                                </div>
+                            </div>
+
+                            <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-6">
+                                Actively engaged in a high-intensity, one-day vibe-coding hackathon hosted at GUSEC
+                                Ahmedabad. Built, pitched, and successfully deployed a working AI prototype on Google
+                                Cloud infrastructure.
+                            </p>
+                        </div>
+
+                        <div
+                            class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mt-auto pt-4 border-t border-black/5 dark:border-white/5">
+                            <div>
+                                <span
+                                    class="block text-[9px] uppercase tracking-widest text-gray-400 font-mono">Certificate
+                                    ID</span>
+                                <span
+                                    class="font-mono text-xs font-semibold text-gray-600 dark:text-gray-400 select-all">2026H2S06PWAHM-P00077</span>
+                            </div>
+
+                            <a href="https://certificate.hack2skill.com/verify/2026H2S06PWAHM-P00077" target="_blank"
+                                class="inline-flex items-center gap-2 px-5 py-2.5 bg-black text-white dark:bg-white dark:text-black rounded-full font-bold text-xs uppercase tracking-widest hover:scale-105 active:scale-95 transition-all shadow-md hover-target">
+                                <span>Verify Credential</span>
+                                <i class='bx bx-link-external text-sm'></i>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
     <section id="work" class="py-32 px-6 md:px-12 bg-gray-50 dark:bg-zinc-900/50">
         <div class="max-w-7xl mx-auto">
             <div class="flex flex-col items-center mb-16 text-center">
@@ -679,7 +1097,7 @@
                                 class="text-xs font-mono text-gray-500">Legal Management</span></div>
                     </div>
                     <div class="mt-auto pt-6 border-t border-black/5 dark:border-white/5 relative z-10 flex gap-4"><a
-                            href="https://apps.apple.com/us/app" target="_blank"
+                            href="https://apps.apple.com/in/app/fingertips-by-touchstone/id6783855350" target="_blank"
                             class="w-8 h-8 rounded-full bg-gray-100 dark:bg-white/10 flex items-center justify-center hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all"><i
                                 class='bx bxl-apple'></i></a><a
                             href="https://play.google.com/store/apps/details?id=com.touchstonepartners.fingertips"
