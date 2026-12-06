@@ -23,6 +23,21 @@
 
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
+    <!-- Kinetic Cursor Ring (Desktop Pointer) -->
+    <div id="cursor-ring" class="hidden md:block" aria-hidden="true"></div>
+
+    <!-- Floating Back-to-Top Morph Button with Circular Scroll Progress -->
+    <button id="back-to-top" type="button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+        aria-label="Scroll back to top"
+        class="fixed bottom-6 right-5 sm:bottom-8 sm:right-8 z-50 w-12 h-12 rounded-full bg-white/90 dark:bg-zinc-900/90 backdrop-blur-md border border-black/10 dark:border-white/15 shadow-xl flex items-center justify-center text-black dark:text-white hover:scale-110 active:scale-95 transition-transform hover-target">
+        <svg class="absolute inset-0 w-full h-full -rotate-90 pointer-events-none" viewBox="0 0 48 48">
+            <circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-opacity="0.1" stroke-width="2" />
+            <circle id="back-to-top-ring" cx="24" cy="24" r="20" fill="none" stroke="#2563EB" stroke-width="2.2"
+                stroke-linecap="round" stroke-dasharray="125.66" stroke-dashoffset="125.66" />
+        </svg>
+        <i class='bx bx-up-arrow-alt text-xl relative z-10'></i>
+    </button>
+
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -98,20 +113,388 @@
             /* Firefox */
         }
 
-        /* Text Mask Animation */
+        /* Filter Tabs Spring Pill & Staggered Card Animation */
+        #active-tab-pill {
+            transition: transform 0.48s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        width 0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        height 0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        opacity 0.2s ease;
+            will-change: transform, width, height;
+        }
+
+        .tab-btn.active .tab-icon {
+            transform: scale(1.15);
+            color: #2563EB;
+        }
+
+        @keyframes projectCardIn {
+            0% {
+                opacity: 0;
+                transform: translateY(18px) scale(0.96);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .project-card-animate {
+            animation: projectCardIn 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        /* Text Mask & Hero Opening Choreography */
         .mask-text {
             overflow: hidden;
             display: block;
         }
 
-        .mask-text span {
+        .mask-text > span {
             display: block;
-            transform: translateY(100%);
-            transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateY(105%);
+            opacity: 0;
+            transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
         }
 
-        .is-visible .mask-text span {
+        .is-visible .mask-text > span {
             transform: translateY(0);
+            opacity: 1;
+        }
+
+        .hero-stagger-1 { transition-delay: 0.05s !important; }
+        .hero-stagger-2 { transition-delay: 0.14s !important; }
+        .hero-stagger-3 { transition-delay: 0.23s !important; }
+
+        .hero-fade-up {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .is-visible .hero-fade-up {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero-delay-1 { transition-delay: 0.28s; }
+        .hero-delay-2 { transition-delay: 0.38s; }
+        .hero-delay-3 { transition-delay: 0.48s; }
+
+        /* Unique Cross-Cut Architectural Photo Frame (Not Round) */
+        .photo-stage {
+            perspective: 1100px;
+            opacity: 0;
+            transform: translateY(28px) scale(0.95);
+            transition: opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.22s,
+                        transform 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.22s;
+        }
+
+        .is-visible .photo-stage {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .photo-tilt-card {
+            transform-style: preserve-3d;
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .photo-chamfer {
+            clip-path: polygon(
+                32px 0%,
+                calc(100% - 14px) 0%,
+                100% 14px,
+                100% calc(100% - 32px),
+                calc(100% - 32px) 100%,
+                14px 100%,
+                0% calc(100% - 14px),
+                0% 32px
+            );
+        }
+
+        .photo-backplate-chamfer {
+            clip-path: polygon(
+                28px 0%,
+                100% 0%,
+                100% calc(100% - 28px),
+                calc(100% - 28px) 100%,
+                0% 100%,
+                0% 28px
+            );
+        }
+
+        /* Crosshair corner lines */
+        .cross-mark {
+            position: relative;
+            width: 14px;
+            height: 14px;
+        }
+        .cross-mark::before,
+        .cross-mark::after {
+            content: '';
+            position: absolute;
+            background: currentColor;
+        }
+        .cross-mark::before {
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 1.5px;
+            transform: translateY(-50%);
+        }
+        .cross-mark::after {
+            left: 50%;
+            top: 0;
+            height: 100%;
+            width: 1.5px;
+            transform: translateX(-50%);
+        }
+
+        /* Smooth Open / Close Accordion Drawer */
+        .open-close-drawer {
+            display: grid;
+            grid-template-rows: 0fr;
+            opacity: 0;
+            transform: translateY(-6px);
+            transition: grid-template-rows 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+                        opacity 0.32s ease,
+                        transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+                        margin-top 0.35s ease;
+        }
+
+        .open-close-drawer.is-open {
+            grid-template-rows: 1fr;
+            opacity: 1;
+            transform: translateY(0);
+            margin-top: 0.85rem;
+        }
+
+        .open-close-drawer > div {
+            overflow: hidden;
+        }
+
+        /* Photo HUD Dossier Open / Close Panel */
+        .photo-hud-panel {
+            clip-path: inset(100% 0 0 0 round 14px);
+            opacity: 0;
+            transform: translateY(14px) scale(0.97);
+            pointer-events: none;
+            transition: clip-path 0.48s cubic-bezier(0.16, 1, 0.3, 1),
+                        opacity 0.35s ease,
+                        transform 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .photo-hud-panel.is-open {
+            clip-path: inset(0 0 0 0 round 14px);
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+
+        /* Floating subtle animation */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .animate-float-slow {
+            animation: floatSlow 4.5s ease-in-out infinite;
+        }
+
+        /* ============================================================
+           WHOLE-APP ANIMATION SYSTEM (Open/Close, Scroll, Click, Unique)
+           ============================================================ */
+
+        /* 1. Scroll-Triggered Reveal (with subtle blur-clear + stagger) */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(26px) scale(0.985);
+            filter: blur(4px);
+            transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+                        filter 0.65s ease;
+            transition-delay: var(--reveal-delay, 0ms);
+            will-change: opacity, transform;
+        }
+
+        .scroll-reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            filter: blur(0);
+        }
+
+        /* 2. Tech Stack Skill Bar Open Animation */
+        .skill-bar-fill {
+            transform: scaleX(0);
+            transform-origin: left center;
+            transition: transform 1.15s cubic-bezier(0.16, 1, 0.3, 1);
+            transition-delay: var(--bar-delay, 120ms);
+            will-change: transform;
+        }
+
+        .is-visible .skill-bar-fill {
+            transform: scaleX(1);
+        }
+
+        /* 3. Navbar Scroll Elevation */
+        #main-nav {
+            transition: padding 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                        background-color 0.3s ease,
+                        box-shadow 0.35s ease,
+                        border-color 0.3s ease;
+        }
+
+        #main-nav.nav-scrolled {
+            padding-top: 0.7rem;
+            padding-bottom: 0.7rem;
+            box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.12);
+        }
+
+        .dark #main-nav.nav-scrolled {
+            box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.55);
+        }
+
+        /* 4. Mobile Menu Staggered Open / Close Links */
+        #mobile-menu .mobile-link {
+            opacity: 0;
+            transform: translateX(28px);
+            transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease;
+        }
+
+        #mobile-menu.menu-open .mobile-link {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        #mobile-menu.menu-open .mobile-link:nth-child(1) { transition-delay: 0.08s; }
+        #mobile-menu.menu-open .mobile-link:nth-child(2) { transition-delay: 0.14s; }
+        #mobile-menu.menu-open .mobile-link:nth-child(3) { transition-delay: 0.20s; }
+        #mobile-menu.menu-open .mobile-link:nth-child(4) { transition-delay: 0.26s; }
+
+        /* 5. Click Action Tactile Ripple */
+        .ripple-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .click-ripple {
+            position: absolute;
+            border-radius: 9999px;
+            pointer-events: none;
+            transform: translate(-50%, -50%) scale(0);
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.32) 0%, rgba(37, 99, 235, 0.08) 60%, transparent 100%);
+            animation: clickRippleAnim 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            z-index: 25;
+        }
+
+        @keyframes clickRippleAnim {
+            0% {
+                transform: translate(-50%, -50%) scale(0);
+                opacity: 0.85;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* Tactile Click Bounce for Interactive Chips & Cards */
+        .competency-chip {
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        background-color 0.25s ease,
+                        color 0.25s ease,
+                        border-color 0.25s ease,
+                        box-shadow 0.25s ease;
+        }
+
+        .competency-chip:active {
+            transform: scale(0.93);
+        }
+
+        /* 6. Project Card Cursor Spotlight Aura */
+        .project-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(37, 99, 235, 0.1), transparent 65%);
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .project-card:hover::before {
+            opacity: 1;
+        }
+
+        /* 7. Custom Kinetic Cursor Ring (Desktop Pointer Only) */
+        #cursor-ring {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 28px;
+            height: 28px;
+            border-radius: 9999px;
+            border: 1.5px solid rgba(37, 99, 235, 0.55);
+            pointer-events: none;
+            z-index: 9998;
+            opacity: 0;
+            transform: translate3d(-100px, -100px, 0) translate(-50%, -50%) scale(1);
+            transition: width 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                        height 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                        border-color 0.25s ease,
+                        background-color 0.25s ease,
+                        opacity 0.25s ease;
+            mix-blend-mode: normal;
+        }
+
+        #cursor-ring.is-active {
+            opacity: 1;
+        }
+
+        #cursor-ring.is-hovering {
+            width: 46px;
+            height: 46px;
+            background-color: rgba(37, 99, 235, 0.08);
+            border-color: #2563EB;
+        }
+
+        #cursor-ring.is-clicking {
+            width: 20px;
+            height: 20px;
+            background-color: rgba(37, 99, 235, 0.25);
+        }
+
+        /* 8. Floating Back-to-Top Open/Close Ring Button */
+        #back-to-top {
+            opacity: 0;
+            transform: translateY(20px) scale(0.85);
+            pointer-events: none;
+            transition: opacity 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+                        box-shadow 0.3s ease;
+        }
+
+        #back-to-top.is-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            .scroll-reveal {
+                opacity: 1;
+                transform: none;
+                filter: none;
+            }
+            .skill-bar-fill {
+                transform: scaleX(1);
+            }
         }
 
         /* Social Animation */
@@ -136,7 +519,7 @@
             background-image: radial-gradient(circle, #ffffff1a 1px, transparent 1px);
         }
 
-        /* Loader */
+        /* Loader Curtain Open Animation */
         #loader-wrapper {
             position: fixed;
             top: 0;
@@ -149,7 +532,7 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
+            transition: transform 0.7s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.55s ease-out, visibility 0.7s ease-out;
         }
 
         .loader-bar {
@@ -173,6 +556,7 @@
         }
 
         #loader-wrapper.loaded {
+            transform: translateY(-100%);
             opacity: 0;
             visibility: hidden;
         }
@@ -191,11 +575,11 @@
             bottom: 24px;
         }
 
-        /* Modal Transitions */
+        /* Modal Transitions (Smooth Scale + Spring Open/Close) */
         .modal {
             opacity: 0;
             visibility: hidden;
-            transition: all 0.3s ease;
+            transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.35s ease;
         }
 
         .modal.open {
@@ -204,12 +588,14 @@
         }
 
         .modal.open .modal-content {
-            transform: translateY(0);
+            transform: translateY(0) scale(1);
+            opacity: 1;
         }
 
         .modal-content {
-            transform: translateY(20px);
-            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            transform: translateY(28px) scale(0.95);
+            transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.32s ease;
         }
 
         /* Removed old .tab-btn.active CSS as we use JS animation now */
@@ -228,6 +614,7 @@
 
         html {
             scroll-behavior: smooth;
+            overflow-x: hidden;
         }
 
         /* Prevent any element from accidentally overflowing horizontally */
@@ -259,18 +646,13 @@
 
             /* Hero headings - slightly tighter on tablets */
             header h1 {
-                font-size: clamp(3rem, 10vw, 7rem);
-                line-height: 0.92;
+                font-size: clamp(2.75rem, 7.5vw, 4.75rem);
+                line-height: 0.96;
             }
 
             /* About section: keep two-column but tighten gap */
             #about>div>div {
                 gap: 2.5rem;
-            }
-
-            /* Certificate card: reduce padding on tablets */
-            #certificates .rounded-3xl {
-                padding: 1.5rem;
             }
 
             /* Project cards min-height on tablet */
@@ -304,17 +686,17 @@
 
             /* Hero Section */
             header {
-                padding-top: 5rem;
-                padding-bottom: 8rem;
+                padding-top: 6rem;
+                padding-bottom: 5rem;
                 padding-left: 1.25rem;
                 padding-right: 1.25rem;
             }
 
             header h1 {
-                font-size: clamp(2.5rem, 14vw, 5.5rem);
-                line-height: 0.9;
+                font-size: clamp(2.35rem, 11vw, 3.75rem);
+                line-height: 0.96;
                 letter-spacing: -0.03em;
-                word-break: break-word;
+                word-break: normal;
             }
 
             /* Marquee strip - scale text for mobile */
@@ -330,16 +712,16 @@
 
             /* About Section */
             #about {
-                padding-top: 4rem;
-                padding-bottom: 4rem;
+                padding-top: 3rem;
+                padding-bottom: 3rem;
                 padding-left: 1.25rem;
                 padding-right: 1.25rem;
             }
 
-            /* Stack about grid to single column */
+            /* Stack about grid to single column with clean section separation */
             #about>div>div {
                 grid-template-columns: 1fr;
-                gap: 2rem;
+                gap: 2.5rem;
             }
 
             /* Stats counters: reduce font size */
@@ -348,14 +730,14 @@
             }
 
             /* Upwork stats grid gap */
-            #about .grid {
+            #about .upwork-stats-grid {
                 gap: 1rem;
             }
 
             /* Certificates Section */
             #certificates {
-                padding-top: 3rem;
-                padding-bottom: 3rem;
+                padding-top: 2.25rem;
+                padding-bottom: 2.25rem;
                 padding-left: 1.25rem;
                 padding-right: 1.25rem;
             }
@@ -364,20 +746,10 @@
                 font-size: clamp(1.75rem, 8vw, 3rem);
             }
 
-            /* Certificate card: stack image above text on mobile */
-            #certificates .rounded-3xl>.flex {
-                flex-direction: column;
-            }
-
-            /* Certificate image and text blocks: full width */
-            #certificates .rounded-3xl>.flex>div {
-                width: 100%;
-            }
-
             /* Work / Projects Section */
             #work {
-                padding-top: 4rem;
-                padding-bottom: 4rem;
+                padding-top: 3rem;
+                padding-bottom: 3rem;
                 padding-left: 1.25rem;
                 padding-right: 1.25rem;
             }
@@ -460,9 +832,14 @@
                 min-width: 44px;
             }
 
-            /* Decorative / icon-only links restore to natural size */
+            /* Decorative / icon-only links & compact hero/cert controls restore to natural size */
             .project-card a[href],
-            footer a[href] {
+            footer a[href],
+            #specialty-drawer button,
+            #photo-hud-panel button,
+            #photo-hud-toggle,
+            .cert-compact-btn,
+            .tab-btn {
                 min-height: unset;
                 min-width: unset;
             }
@@ -474,7 +851,7 @@
         @media (max-width: 480px) {
 
             header h1 {
-                font-size: clamp(2rem, 16vw, 3.5rem);
+                font-size: clamp(2.1rem, 11.5vw, 3rem);
             }
 
             footer#contact h2 {
@@ -484,12 +861,6 @@
             /* Mobile menu links: scale down text */
             .mobile-link {
                 font-size: 2rem;
-            }
-
-            /* Certificate section header: always stack on tiny screens */
-            #certificates>div>div:first-child {
-                flex-direction: column;
-                align-items: flex-start;
             }
         }
     </style>
@@ -516,16 +887,21 @@
         <span class="font-bold text-sm">No Internet Connection</span>
     </div>
 
-    <nav
-        class="fixed w-full z-50 top-0 py-4 px-4 md:px-12 backdrop-blur-md bg-white/80 dark:bg-black/80 border-b border-black/5 dark:border-white/5 transition-colors duration-300">
+    <!-- Scroll Progress Indicator -->
+    <div id="scroll-progress"
+        class="fixed top-0 left-0 h-[2.5px] w-0 bg-gradient-to-r from-black via-accent to-blue-400 dark:from-white dark:via-accent dark:to-blue-400 z-[60] transition-[width] duration-75 ease-out pointer-events-none">
+    </div>
+
+    <nav id="main-nav"
+        class="fixed w-full z-50 top-0 py-4 px-4 md:px-12 backdrop-blur-md bg-white/80 dark:bg-black/80 border-b border-black/5 dark:border-white/5">
         <div class="flex justify-between items-center max-w-7xl mx-auto">
             <div class="flex items-center gap-4">
                 <!-- <a href="#" class="text-xl font-display font-bold tracking-tighter uppercase relative z-50 hover-target">
                     Meet Patel
                 </a> -->
                 <!-- Logo/Status Combined -->
-                <a href="#"
-                    class="group relative flex items-center gap-3 px-2 py-1 transition-transform active:scale-95 hover-target">
+                <a data-scroll-to="top" role="button" tabindex="0"
+                    class="cursor-pointer group relative flex items-center gap-3 px-2 py-1 transition-transform active:scale-95 hover-target">
                     <div
                         class="relative flex items-center justify-center w-10 h-10 bg-black dark:bg-white rounded-xl transition-all duration-500 group-hover:rotate-12 group-hover:shadow-[0_0_20px_rgba(0,0,0,0.2)] dark:group-hover:shadow-[0_0_20px_rgba(255,255,255,0.1)]">
                         <span
@@ -552,7 +928,7 @@
             <div class="flex items-center gap-2">
                 <!-- UPDATED DESKTOP NAVIGATION -->
                 <div class="hidden md:flex items-center gap-1 mr-4">
-                    <a href="#about" class="group relative px-5 py-2.5 rounded-full overflow-hidden hover-target">
+                    <a data-scroll-to="about" role="button" tabindex="0" class="cursor-pointer group relative px-5 py-2.5 rounded-full overflow-hidden hover-target">
                         <!-- Pill Background -->
                         <span
                             class="absolute inset-0 bg-black/5 dark:bg-white/10 translate-y-[101%] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0 rounded-full"></span>
@@ -567,8 +943,8 @@
                         </span>
                     </a>
 
-                    <a href="#certificates"
-                        class="group relative px-5 py-2.5 rounded-full overflow-hidden hover-target">
+                    <a data-scroll-to="certificates" role="button" tabindex="0"
+                        class="cursor-pointer group relative px-5 py-2.5 rounded-full overflow-hidden hover-target">
                         <!-- Pill Background -->
                         <span
                             class="absolute inset-0 bg-black/5 dark:bg-white/10 translate-y-[101%] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0 rounded-full"></span>
@@ -583,7 +959,7 @@
                         </span>
                     </a>
 
-                    <a href="#work" class="group relative px-5 py-2.5 rounded-full overflow-hidden hover-target">
+                    <a data-scroll-to="work" role="button" tabindex="0" class="cursor-pointer group relative px-5 py-2.5 rounded-full overflow-hidden hover-target">
                         <!-- Pill Background -->
                         <span
                             class="absolute inset-0 bg-black/5 dark:bg-white/10 translate-y-[101%] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0 rounded-full"></span>
@@ -598,7 +974,7 @@
                         </span>
                     </a>
 
-                    <a href="#contact" class="group relative px-5 py-2.5 rounded-full overflow-hidden hover-target">
+                    <a data-scroll-to="contact" role="button" tabindex="0" class="cursor-pointer group relative px-5 py-2.5 rounded-full overflow-hidden hover-target">
                         <!-- Pill Background -->
                         <span
                             class="absolute inset-0 bg-black/5 dark:bg-white/10 translate-y-[101%] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0 rounded-full"></span>
@@ -645,26 +1021,26 @@
 
         <!-- Navigation Links -->
         <div class="flex flex-col items-center space-y-8 relative z-10 w-full">
-            <a href="#about"
-                class="mobile-link group relative flex items-center justify-center text-4xl font-display font-black tracking-tight text-gray-500 hover:text-black dark:text-gray-400 dark:hover:text-white transition-colors duration-300">
+            <a data-scroll-to="about" role="button" tabindex="0"
+                class="cursor-pointer mobile-link group relative flex items-center justify-center text-4xl font-display font-black tracking-tight text-gray-500 hover:text-black dark:text-gray-400 dark:hover:text-white transition-colors duration-300">
                 <span
                     class="absolute right-full mr-4 text-xs font-mono text-accent opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">01//</span>
                 About
             </a>
-            <a href="#certificates"
-                class="mobile-link group relative flex items-center justify-center text-4xl font-display font-black tracking-tight text-gray-500 hover:text-black dark:text-gray-400 dark:hover:text-white transition-colors duration-300">
+            <a data-scroll-to="certificates" role="button" tabindex="0"
+                class="cursor-pointer mobile-link group relative flex items-center justify-center text-4xl font-display font-black tracking-tight text-gray-500 hover:text-black dark:text-gray-400 dark:hover:text-white transition-colors duration-300">
                 <span
                     class="absolute right-full mr-4 text-xs font-mono text-accent opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">02//</span>
                 Certificates
             </a>
-            <a href="#work"
-                class="mobile-link group relative flex items-center justify-center text-4xl font-display font-black tracking-tight text-gray-500 hover:text-black dark:text-gray-400 dark:hover:text-white transition-colors duration-300">
+            <a data-scroll-to="work" role="button" tabindex="0"
+                class="cursor-pointer mobile-link group relative flex items-center justify-center text-4xl font-display font-black tracking-tight text-gray-500 hover:text-black dark:text-gray-400 dark:hover:text-white transition-colors duration-300">
                 <span
                     class="absolute right-full mr-4 text-xs font-mono text-accent opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">03//</span>
                 Work
             </a>
-            <a href="#contact"
-                class="mobile-link group relative flex items-center justify-center text-4xl font-display font-black tracking-tight text-gray-500 hover:text-black dark:text-gray-400 dark:hover:text-white transition-colors duration-300">
+            <a data-scroll-to="contact" role="button" tabindex="0"
+                class="cursor-pointer mobile-link group relative flex items-center justify-center text-4xl font-display font-black tracking-tight text-gray-500 hover:text-black dark:text-gray-400 dark:hover:text-white transition-colors duration-300">
                 <span
                     class="absolute right-full mr-4 text-xs font-mono text-accent opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">04//</span>
                 Contact
@@ -729,60 +1105,244 @@
         </div>
     </div>
 
-    <header
-        class="min-h-screen flex flex-col justify-center px-6 md:px-12 relative overflow-hidden bg-grid pt-20 pb-40">
-        <div class="max-w-7xl w-full mx-auto z-10">
-            <div class="reveal-group">
-                <div class="mask-text">
+    <header id="hero"
+        class="min-h-screen flex flex-col justify-between px-5 sm:px-6 md:px-12 relative overflow-hidden bg-grid pt-24 sm:pt-28 md:pt-32 pb-8 md:pb-12">
+        <!-- Ambient Radial Glow -->
+        <div
+            class="pointer-events-none absolute -top-24 right-0 w-[300px] sm:w-[420px] h-[300px] sm:h-[420px] rounded-full bg-accent/[0.06] blur-[110px]">
+        </div>
+
+        <div class="max-w-7xl w-full mx-auto z-10 my-auto py-3 md:py-8">
+            <div class="reveal-group grid lg:grid-cols-12 gap-10 lg:gap-10 items-center" id="hero-reveal">
+
+                <!-- Left Column: Title + Redesigned Specialty UX + Actions -->
+                <div class="lg:col-span-7 flex flex-col items-start min-w-0">
+                    <!-- Status Pill -->
+                    <div
+                        class="hero-fade-up inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-black/[0.04] dark:bg-white/[0.06] border border-black/10 dark:border-white/10 mb-5 sm:mb-6 max-w-full">
+                        <span class="relative flex h-2 w-2 shrink-0">
+                            <span
+                                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                        </span>
+                        <span
+                            class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.12em] sm:tracking-[0.18em] text-gray-700 dark:text-gray-300 truncate">
+                            7+ Years Delivery • Available for Projects
+                        </span>
+                    </div>
+
+                    <!-- Main Title -->
                     <h1
-                        class="text-[10vw] md:text-8xl lg:text-[9rem] font-display font-bold leading-[0.9] tracking-tighter mix-blend-exclusion dark:mix-blend-normal dark:text-white">
-                        iOS & <br> FLUTTER
+                        class="text-[clamp(2.25rem,5.4vw,5.15rem)] font-display font-bold leading-[0.95] tracking-tighter text-black dark:text-white w-full">
+                        <span class="mask-text">
+                            <span class="hero-stagger-1">Senior</span>
+                        </span>
+                        <span class="mask-text">
+                            <span class="hero-stagger-2">Mobile App</span>
+                        </span>
+                        <span class="mask-text">
+                            <span
+                                class="hero-stagger-3 text-transparent bg-clip-text bg-gradient-to-r from-black via-zinc-700 to-gray-500 dark:from-white dark:via-zinc-300 dark:to-gray-500">
+                                Developer<span class="text-accent">.</span>
+                            </span>
+                        </span>
                     </h1>
+
+                    <!-- Redesigned Specialty UI/UX -->
+                    <div class="hero-fade-up hero-delay-1 mt-5 sm:mt-7 w-full max-w-2xl">
+                        <div class="pl-3.5 sm:pl-4 border-l-2 border-accent/80">
+                            <p class="text-[15px] sm:text-base md:text-lg text-gray-600 dark:text-gray-300 leading-relaxed font-normal">
+                                Specializing in
+                                <span class="font-semibold text-black dark:text-white">native iOS (Swift &amp; SwiftUI)</span>,
+                                <span class="font-semibold text-black dark:text-white">cross-platform Flutter</span>,
+                                and <span class="font-semibold text-black dark:text-white">on-device AI</span>
+                                mobile experiences with <span class="font-semibold text-accent">7+ years</span> of delivery.
+                            </p>
+                        </div>
+
+                        <!-- Interactive Capability Pills (Click to Open/Close Detail Drawer) -->
+                        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 mt-4 sm:mt-5" role="tablist" aria-label="Core Specialties">
+                            <button type="button" onclick="toggleSpecialty('ios', this)"
+                                class="specialty-pill group inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2 rounded-xl border border-black/10 dark:border-white/10 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-sm text-[11px] sm:text-xs font-bold tracking-wide text-gray-700 dark:text-gray-200 hover:border-black dark:hover:border-white transition-all duration-300 hover-target">
+                                <i class='bx bxl-apple text-base text-black dark:text-white'></i>
+                                <span>iOS · Swift &amp; SwiftUI</span>
+                                <i class='bx bx-plus text-sm text-gray-400 transition-transform duration-300 pill-icon'></i>
+                            </button>
+
+                            <button type="button" onclick="toggleSpecialty('flutter', this)"
+                                class="specialty-pill group inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2 rounded-xl border border-black/10 dark:border-white/10 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-sm text-[11px] sm:text-xs font-bold tracking-wide text-gray-700 dark:text-gray-200 hover:border-accent transition-all duration-300 hover-target">
+                                <i class='bx bxl-flutter text-base text-[#02569B] dark:text-[#54C5F8]'></i>
+                                <span>Cross-Platform Flutter</span>
+                                <i class='bx bx-plus text-sm text-gray-400 transition-transform duration-300 pill-icon'></i>
+                            </button>
+
+                            <button type="button" onclick="toggleSpecialty('ai', this)"
+                                class="specialty-pill group inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2 rounded-xl border border-black/10 dark:border-white/10 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-sm text-[11px] sm:text-xs font-bold tracking-wide text-gray-700 dark:text-gray-200 hover:border-accent transition-all duration-300 hover-target">
+                                <i class='bx bx-chip text-base text-accent'></i>
+                                <span>On-Device AI</span>
+                                <i class='bx bx-plus text-sm text-gray-400 transition-transform duration-300 pill-icon'></i>
+                            </button>
+                        </div>
+
+                        <!-- Open / Close Specialty Detail Drawer -->
+                        <div id="specialty-drawer" class="open-close-drawer" aria-hidden="true">
+                            <div>
+                                <div
+                                    class="relative p-3.5 sm:p-4 rounded-2xl bg-gray-50/90 dark:bg-zinc-900/90 border border-black/10 dark:border-white/10 backdrop-blur-md shadow-sm flex items-start justify-between gap-3 sm:gap-4">
+                                    <div class="space-y-1.5">
+                                        <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                                            <span id="specialty-drawer-badge"
+                                                class="text-[10px] font-bold uppercase tracking-[0.18em] text-accent">Native iOS</span>
+                                            <span class="text-gray-300 dark:text-gray-700">•</span>
+                                            <span id="specialty-drawer-metric"
+                                                class="text-[11px] font-mono text-gray-500">99% Proficiency</span>
+                                        </div>
+                                        <p id="specialty-drawer-desc"
+                                            class="text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+                                        </p>
+                                    </div>
+                                    <button type="button" onclick="closeSpecialtyDrawer()" aria-label="Close specialty details"
+                                        class="shrink-0 w-7 h-7 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black flex items-center justify-center transition-colors">
+                                        <i class='bx bx-x text-lg'></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hero CTAs -->
+                    <div class="hero-fade-up hero-delay-2 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 mt-7 sm:mt-8 w-full sm:w-auto">
+                        <a data-scroll-to="work" role="button" tabindex="0"
+                            class="cursor-pointer group inline-flex items-center justify-center gap-3 px-7 py-3.5 bg-black text-white dark:bg-white dark:text-black rounded-full font-bold text-xs md:text-sm uppercase tracking-widest shadow-lg hover:scale-[1.03] active:scale-95 transition-all duration-300 hover-target">
+                            <span>Explore Work</span>
+                            <i class='bx bx-right-arrow-alt text-lg transition-transform duration-300 group-hover:translate-x-1'></i>
+                        </a>
+                        <button type="button" onclick="openModal()"
+                            class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full border border-black/15 dark:border-white/15 bg-white/70 dark:bg-zinc-900/70 backdrop-blur-sm text-black dark:text-white font-bold text-xs md:text-sm uppercase tracking-widest hover:border-black dark:hover:border-white transition-all duration-300 hover-target">
+                            <i class='bx bx-message-square-detail text-base text-accent'></i>
+                            <span>Start a Project</span>
+                        </button>
+                    </div>
                 </div>
-                <div class="mask-text mt-4">
-                    <h1
-                        class="text-[10vw] md:text-8xl lg:text-[9rem] font-display font-bold leading-[0.9] tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-black to-gray-500 dark:from-white dark:to-gray-500">
-                        DEVELOPER
-                    </h1>
+
+                <!-- Right Column: Unique Cross-Cut Architectural Photo Design (Not Round) -->
+                <div class="lg:col-span-5 flex justify-center lg:justify-end px-3 sm:px-0">
+                    <div class="photo-stage relative w-full max-w-[290px] sm:max-w-[360px] lg:max-w-[380px] mx-auto lg:mx-0">
+                        <!-- Architectural Crosshair Lines Behind Frame -->
+                        <div
+                            class="pointer-events-none absolute -inset-3 sm:-inset-5 border border-dashed border-black/10 dark:border-white/10 photo-backplate-chamfer">
+                        </div>
+                        <div
+                            class="pointer-events-none absolute top-1/2 -left-5 -right-5 sm:-left-8 sm:-right-8 h-px bg-gradient-to-r from-transparent via-accent/35 to-transparent">
+                        </div>
+                        <div
+                            class="pointer-events-none absolute left-1/2 -top-5 -bottom-5 sm:-top-8 sm:-bottom-8 w-px bg-gradient-to-b from-transparent via-black/15 dark:via-white/15 to-transparent">
+                        </div>
+
+                        <!-- Cross-Corner Markers -->
+                        <div class="cross-mark text-accent absolute -top-4 -left-4 sm:-top-6 sm:-left-6"></div>
+                        <div class="cross-mark text-black/40 dark:text-white/40 absolute -bottom-4 -right-4 sm:-bottom-6 sm:-right-6"></div>
+
+                        <!-- Tilted Architectural Backplate -->
+                        <div
+                            class="photo-backplate-chamfer absolute inset-0 translate-x-2 translate-y-2 sm:translate-x-3 sm:translate-y-3 -rotate-2 bg-gradient-to-br from-accent/25 via-black/10 to-transparent dark:from-accent/35 dark:via-white/10 border border-accent/30 transition-transform duration-500">
+                        </div>
+
+                        <!-- Interactive 3D Tilt Photo Card -->
+                        <div id="hero-photo-card"
+                            class="photo-tilt-card group relative w-full aspect-[4/4.6] bg-zinc-100 dark:bg-zinc-900 p-2 photo-chamfer shadow-2xl border border-black/10 dark:border-white/15">
+                            <div class="relative w-full h-full overflow-hidden photo-chamfer bg-zinc-950">
+                                <img id="hero-portrait-img"
+                                    src="profile.jpg"
+                                    alt="Meet Patel — Senior Mobile App Developer"
+                                    onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 460%22><rect width=%22400%22 height=%22460%22 fill=%22%230a0a0a%22/><text x=%22200%22 y=%22245%22 font-family=%22Arial,sans-serif%22 font-weight=%22800%22 font-size=%22110%22 fill=%22%23ffffff%22 text-anchor=%22middle%22>MP</text><text x=%22200%22 y=%22300%22 font-family=%22Arial,sans-serif%22 font-size=%2216%22 letter-spacing=%226%22 fill=%22%232563EB%22 text-anchor=%22middle%22>MOBILE ENGINEER</text></svg>';"
+                                    class="w-full h-full object-cover object-[50%_14%] transition-transform duration-700 ease-out group-hover:scale-105">
+
+                                <!-- Subtle Bottom Gradient & Diagonal Sheen -->
+                                <div
+                                    class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent">
+                                </div>
+                                <div
+                                    class="pointer-events-none absolute -inset-full bg-gradient-to-r from-transparent via-white/15 to-transparent rotate-45 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000">
+                                </div>
+
+                                <!-- Interactive Open/Close HUD Dossier Overlay -->
+                                <div id="photo-hud-panel"
+                                    class="photo-hud-panel absolute inset-x-3.5 sm:inset-x-4 bottom-16 sm:bottom-[4.5rem] p-3.5 sm:p-4 bg-black/85 backdrop-blur-xl border border-white/15 text-white z-20">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-accent">Developer Dossier</span>
+                                        <button type="button" onclick="togglePhotoHud()" aria-label="Close developer dossier"
+                                            class="w-6 h-6 rounded bg-white/10 hover:bg-white hover:text-black flex items-center justify-center transition-colors">
+                                            <i class='bx bx-x text-base'></i>
+                                        </button>
+                                    </div>
+                                    <p class="text-[11px] sm:text-xs text-gray-300 leading-relaxed mb-3">
+                                        20+ App Store &amp; Play Store launches. Architecting SwiftUI, Flutter, and on-device CoreML/LLM apps.
+                                    </p>
+                                    <div class="flex flex-wrap gap-1.5">
+                                        <span class="px-2 py-0.5 text-[10px] font-bold bg-white/10 text-white">SwiftUI</span>
+                                        <span class="px-2 py-0.5 text-[10px] font-bold bg-white/10 text-white">Flutter</span>
+                                        <span class="px-2 py-0.5 text-[10px] font-bold bg-accent/30 text-blue-200">CoreML / AI</span>
+                                    </div>
+                                </div>
+
+                                <!-- Bottom Name Bar + Open/Close Toggle Button (Inset clear of chamfer corners) -->
+                                <div class="absolute left-4 right-7 sm:left-5 sm:right-8 bottom-3.5 sm:bottom-4 flex items-center justify-between gap-2 z-20">
+                                    <div class="min-w-0">
+                                        <p class="text-xs sm:text-sm font-display font-bold text-white tracking-wide truncate">Meet Patel</p>
+                                        <p class="text-[9px] sm:text-[10px] font-mono uppercase tracking-widest text-gray-300 truncate">iOS • Flutter • AI</p>
+                                    </div>
+                                    <button id="photo-hud-toggle" type="button" onclick="togglePhotoHud()"
+                                        aria-expanded="false" aria-controls="photo-hud-panel"
+                                        class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 bg-white text-black hover:bg-accent hover:text-white text-[10px] font-bold uppercase tracking-widest transition-all duration-300 shadow-lg hover-target">
+                                        <span id="photo-hud-label">Inspect</span>
+                                        <i id="photo-hud-icon" class='bx bx-plus text-sm transition-transform duration-300'></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div class="mask-text mt-6">
-                    <span
-                        class="text-sm md:text-base font-medium uppercase tracking-[0.2em] text-gray-500 dark:text-gray-400">
-                        Based in India
-                    </span>
-                </div>
+
             </div>
         </div>
 
+        <!-- Marquee Ticker -->
         <div
-            class="absolute bottom-12 w-full left-0 overflow-hidden py-4 border-y border-black/5 dark:border-white/5 bg-white/50 dark:bg-black/50 backdrop-blur-sm flex">
+            class="relative w-full left-0 overflow-hidden py-4 border-y border-black/5 dark:border-white/5 bg-white/50 dark:bg-black/50 backdrop-blur-sm flex mt-8 lg:mt-6 z-10">
             <div
-                class="animate-marquee flex gap-12 text-4xl font-display font-bold text-gray-300 dark:text-gray-700 uppercase opacity-50 select-none shrink-0 min-w-full justify-around items-center px-6">
-                <span>Swift UI</span> <span>•</span> <span>Flutter</span> <span>•</span> <span>React Native</span>
-                <span>•</span> <span>FlutterFlow</span> <span>•</span> <span>Swift</span> <span>•</span>
-                <span>Dart</span> <span>•</span> <span>Objective-C</span> <span>•</span> <span>UIKit</span>
+                class="animate-marquee flex gap-12 text-3xl md:text-4xl font-display font-bold text-gray-300 dark:text-gray-700 uppercase opacity-50 select-none shrink-0 min-w-full justify-around items-center px-6">
+                <span>Swift UI</span> <span>•</span> <span>Flutter</span> <span>•</span> <span>AI &amp; LLM
+                    Integration</span>
+                <span>•</span> <span>React Native</span> <span>•</span> <span>CoreML</span> <span>•</span>
+                <span>FlutterFlow</span> <span>•</span> <span>Prompt Engineering</span> <span>•</span>
+                <span>Swift</span>
+                <span>•</span> <span>Dart</span> <span>•</span> <span>AI-Powered Apps</span> <span>•</span>
+                <span>UIKit</span>
                 <span>•</span> <span>Mobile App Development</span> <span>•</span> <span>Firebase</span> <span>•</span>
                 <span>Supabase</span> <span>•</span> <span>Clean Architecture</span> <span>•</span> <span>MVVM</span>
-                <span>•</span> <span>BLoC</span> <span>•</span> <span>CI/CD</span> <span>•</span> <span>Mobile
-                    Design</span> <span>•</span>
+                <span>•</span> <span>BLoC</span> <span>•</span> <span>CI/CD</span> <span>•</span>
             </div>
             <div
-                class="animate-marquee flex gap-12 text-4xl font-display font-bold text-gray-300 dark:text-gray-700 uppercase opacity-50 select-none shrink-0 min-w-full justify-around items-center px-6">
-                <span>Swift UI</span> <span>•</span> <span>Flutter</span> <span>•</span> <span>React Native</span>
-                <span>•</span> <span>FlutterFlow</span> <span>•</span> <span>Swift</span> <span>•</span>
-                <span>Dart</span> <span>•</span> <span>Objective-C</span> <span>•</span> <span>UIKit</span>
+                class="animate-marquee flex gap-12 text-3xl md:text-4xl font-display font-bold text-gray-300 dark:text-gray-700 uppercase opacity-50 select-none shrink-0 min-w-full justify-around items-center px-6">
+                <span>Swift UI</span> <span>•</span> <span>Flutter</span> <span>•</span> <span>AI &amp; LLM
+                    Integration</span>
+                <span>•</span> <span>React Native</span> <span>•</span> <span>CoreML</span> <span>•</span>
+                <span>FlutterFlow</span> <span>•</span> <span>Prompt Engineering</span> <span>•</span>
+                <span>Swift</span>
+                <span>•</span> <span>Dart</span> <span>•</span> <span>AI-Powered Apps</span> <span>•</span>
+                <span>UIKit</span>
                 <span>•</span> <span>Mobile App Development</span> <span>•</span> <span>Firebase</span> <span>•</span>
                 <span>Supabase</span> <span>•</span> <span>Clean Architecture</span> <span>•</span> <span>MVVM</span>
-                <span>•</span> <span>BLoC</span> <span>•</span> <span>CI/CD</span> <span>•</span> <span>Mobile
-                    Design</span> <span>•</span>
+                <span>•</span> <span>BLoC</span> <span>•</span> <span>CI/CD</span> <span>•</span>
             </div>
         </div>
     </header>
 
-    <section id="about" class="py-32 px-6 md:px-12 bg-white dark:bg-black border-b border-black/5 dark:border-white/5">
+    <section id="about" class="py-16 md:py-20 px-6 md:px-12 bg-white dark:bg-black border-b border-black/5 dark:border-white/5">
         <div class="max-w-7xl mx-auto">
             <div class="grid md:grid-cols-2 gap-16">
-                <div>
+                <div class="scroll-reveal">
                     <h2 class="text-sm font-bold uppercase tracking-widest text-gray-500 mb-8">About Me</h2>
                     <h3 class="text-3xl md:text-5xl font-display font-bold leading-tight mb-8">Meet Patel</h3>
                     <h4 class="text-xl md:text-2xl font-display font-semibold text-accent mb-6">Professional iOS &
@@ -800,12 +1360,12 @@
                             exploring new technologies in the mobile development space.</p>
                     </div>
                     <div class="grid grid-cols-2 gap-8 mt-12">
-                        <div class="border-l-2 border-black dark:border-white pl-6 hover-target">
-                            <span class="block text-5xl font-bold font-display mb-2">7+</span>
+                        <div class="border-l-2 border-black dark:border-white pl-6 hover-target active:scale-95 transition-transform">
+                            <span class="block text-5xl font-bold font-display mb-2 count-up" data-target="7" data-suffix="+">7+</span>
                             <span class="text-sm uppercase tracking-wider text-gray-500">Years Experience</span>
                         </div>
-                        <div class="border-l-2 border-black dark:border-white pl-6 hover-target">
-                            <span class="block text-5xl font-bold font-display mb-2">20+</span>
+                        <div class="border-l-2 border-black dark:border-white pl-6 hover-target active:scale-95 transition-transform">
+                            <span class="block text-5xl font-bold font-display mb-2 count-up" data-target="20" data-suffix="+">20+</span>
                             <span class="text-sm uppercase tracking-wider text-gray-500">Apps Delivered</span>
                         </div>
                     </div>
@@ -816,39 +1376,39 @@
                             class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-6 flex items-center gap-2">
                             <i class='bx bxl-upwork text-[#14a800] text-lg'></i> Upwork Statistics
                         </h4>
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-6">
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 upwork-stats-grid">
                             <a href="https://www.upwork.com/freelancers/~0167ccc74d85c427a1?mp_source=share"
                                 target="_blank"
-                                class="border-l-2 border-[#14a800] pl-4 hover:scale-105 transition-transform duration-300 block hover-target group/stat">
+                                class="border-l-2 border-[#14a800] pl-4 hover:scale-105 active:scale-95 transition-transform duration-300 block hover-target group/stat">
                                 <span
-                                    class="block text-2xl font-bold font-display mb-1 text-black dark:text-white group-hover/stat:text-[#14a800] transition-colors">8</span>
+                                    class="block text-2xl font-bold font-display mb-1 text-black dark:text-white group-hover/stat:text-[#14a800] transition-colors count-up" data-target="8">8</span>
                                 <span
                                     class="text-[10px] font-bold uppercase tracking-wider text-gray-500 block leading-tight">Total
                                     Jobs</span>
                             </a>
                             <a href="https://www.upwork.com/freelancers/~0167ccc74d85c427a1?mp_source=share"
                                 target="_blank"
-                                class="border-l-2 border-[#14a800] pl-4 hover:scale-105 transition-transform duration-300 block hover-target group/stat">
+                                class="border-l-2 border-[#14a800] pl-4 hover:scale-105 active:scale-95 transition-transform duration-300 block hover-target group/stat">
                                 <span
-                                    class="block text-2xl font-bold font-display mb-1 text-black dark:text-white group-hover/stat:text-[#14a800] transition-colors">36%</span>
+                                    class="block text-2xl font-bold font-display mb-1 text-black dark:text-white group-hover/stat:text-[#14a800] transition-colors count-up" data-target="36" data-suffix="%">36%</span>
                                 <span
                                     class="text-[10px] font-bold uppercase tracking-wider text-gray-500 block leading-tight">Job
                                     Success</span>
                             </a>
                             <a href="https://www.upwork.com/freelancers/~0167ccc74d85c427a1?mp_source=share"
                                 target="_blank"
-                                class="border-l-2 border-[#14a800] pl-4 hover:scale-105 transition-transform duration-300 block hover-target group/stat">
+                                class="border-l-2 border-[#14a800] pl-4 hover:scale-105 active:scale-95 transition-transform duration-300 block hover-target group/stat">
                                 <span
-                                    class="block text-2xl font-bold font-display mb-1 text-black dark:text-white group-hover/stat:text-[#14a800] transition-colors">$900+</span>
+                                    class="block text-2xl font-bold font-display mb-1 text-black dark:text-white group-hover/stat:text-[#14a800] transition-colors count-up" data-prefix="$" data-target="900" data-suffix="+">$900+</span>
                                 <span
                                     class="text-[10px] font-bold uppercase tracking-wider text-gray-500 block leading-tight">Total
                                     Earnings</span>
                             </a>
                             <a href="https://www.upwork.com/freelancers/~0167ccc74d85c427a1?mp_source=share"
                                 target="_blank"
-                                class="border-l-2 border-[#14a800] pl-4 hover:scale-105 transition-transform duration-300 block hover-target group/stat">
+                                class="border-l-2 border-[#14a800] pl-4 hover:scale-105 active:scale-95 transition-transform duration-300 block hover-target group/stat">
                                 <span
-                                    class="block text-2xl font-bold font-display mb-1 text-black dark:text-white group-hover/stat:text-[#14a800] transition-colors">4.7</span>
+                                    class="block text-2xl font-bold font-display mb-1 text-black dark:text-white group-hover/stat:text-[#14a800] transition-colors count-up" data-target="4.7" data-decimals="1">4.7</span>
                                 <span
                                     class="text-[10px] font-bold uppercase tracking-wider text-gray-500 block leading-tight">Total
                                     Ratings</span>
@@ -856,66 +1416,138 @@
                         </div>
                     </div>
                 </div>
-                <div class="space-y-8">
-                    <h2 class="text-sm font-bold uppercase tracking-widest text-gray-500 mb-4">Tech Stack</h2>
-                    <div class="hover-target">
-                        <div class="flex justify-between mb-2 font-bold font-display"><span>iOS
-                                (Swift/SwiftUI)</span><span>99%</span></div>
-                        <div class="w-full bg-gray-200 dark:bg-gray-800 h-1">
-                            <div class="bg-black dark:bg-white h-1 w-[99%]"></div>
+                <div class="scroll-reveal pt-6 border-t border-black/5 dark:border-white/5 md:pt-0 md:border-t-0" style="--reveal-delay: 120ms;">
+                    <h2 class="text-sm font-bold uppercase tracking-widest text-gray-500 mb-5">Tech Stack</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-3.5 sm:gap-4">
+                        <div class="p-3.5 sm:p-4 rounded-2xl bg-gray-50/90 dark:bg-zinc-900/60 border border-black/[0.06] dark:border-white/10 hover:border-accent/40 transition-colors hover-target">
+                            <div class="flex items-center justify-between gap-2 mb-2.5">
+                                <span class="flex items-center gap-2 font-bold font-display text-sm sm:text-base text-black dark:text-white">
+                                    <i class='bx bxl-apple text-lg'></i>
+                                    <span>iOS (Swift/SwiftUI)</span>
+                                </span>
+                                <span class="text-xs font-mono font-bold tabular-nums text-accent">99%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 dark:bg-zinc-800 h-1.5 rounded-full overflow-hidden">
+                                <div class="bg-gradient-to-r from-black to-accent dark:from-white dark:to-accent h-1.5 rounded-full w-[99%] skill-bar-fill" style="--bar-delay: 120ms;"></div>
+                            </div>
+                        </div>
+
+                        <div class="p-3.5 sm:p-4 rounded-2xl bg-gray-50/90 dark:bg-zinc-900/60 border border-black/[0.06] dark:border-white/10 hover:border-accent/40 transition-colors hover-target">
+                            <div class="flex items-center justify-between gap-2 mb-2.5">
+                                <span class="flex items-center gap-2 font-bold font-display text-sm sm:text-base text-black dark:text-white">
+                                    <i class='bx bxl-flutter text-lg text-[#02569B] dark:text-[#54C5F8]'></i>
+                                    <span>Flutter / Dart</span>
+                                </span>
+                                <span class="text-xs font-mono font-bold tabular-nums text-accent">95%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 dark:bg-zinc-800 h-1.5 rounded-full overflow-hidden">
+                                <div class="bg-gradient-to-r from-black to-accent dark:from-white dark:to-accent h-1.5 rounded-full w-[95%] skill-bar-fill" style="--bar-delay: 220ms;"></div>
+                            </div>
+                        </div>
+
+                        <div class="p-3.5 sm:p-4 rounded-2xl bg-gray-50/90 dark:bg-zinc-900/60 border border-black/[0.06] dark:border-white/10 hover:border-accent/40 transition-colors hover-target">
+                            <div class="flex items-center justify-between gap-2 mb-2.5">
+                                <span class="flex items-center gap-2 font-bold font-display text-sm sm:text-base text-black dark:text-white">
+                                    <i class='bx bxl-react text-lg text-sky-500'></i>
+                                    <span>React Native</span>
+                                </span>
+                                <span class="text-xs font-mono font-bold tabular-nums text-accent">80%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 dark:bg-zinc-800 h-1.5 rounded-full overflow-hidden">
+                                <div class="bg-gradient-to-r from-black to-accent dark:from-white dark:to-accent h-1.5 rounded-full w-[80%] skill-bar-fill" style="--bar-delay: 320ms;"></div>
+                            </div>
+                        </div>
+
+                        <div class="p-3.5 sm:p-4 rounded-2xl bg-gray-50/90 dark:bg-zinc-900/60 border border-black/[0.06] dark:border-white/10 hover:border-accent/40 transition-colors hover-target">
+                            <div class="flex items-center justify-between gap-2 mb-2.5">
+                                <span class="flex items-center gap-2 font-bold font-display text-sm sm:text-base text-black dark:text-white">
+                                    <i class='bx bx-layer-plus text-lg text-accent'></i>
+                                    <span>FlutterFlow</span>
+                                </span>
+                                <span class="text-xs font-mono font-bold tabular-nums text-accent">85%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 dark:bg-zinc-800 h-1.5 rounded-full overflow-hidden">
+                                <div class="bg-gradient-to-r from-black to-accent dark:from-white dark:to-accent h-1.5 rounded-full w-[85%] skill-bar-fill" style="--bar-delay: 420ms;"></div>
+                            </div>
                         </div>
                     </div>
-                    <div class="hover-target">
-                        <div class="flex justify-between mb-2 font-bold font-display"><span>Flutter /
-                                Dart</span><span>95%</span></div>
-                        <div class="w-full bg-gray-200 dark:bg-gray-800 h-1">
-                            <div class="bg-black dark:bg-white h-1 w-[95%]"></div>
+                    <div class="pt-8 space-y-6">
+                        <h3 class="font-bold text-base">Core Competencies</h3>
+
+                        <!-- AI & Intelligent Mobile -->
+                        <div>
+                            <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-accent mb-3 flex items-center gap-1.5">
+                                <i class='bx bx-chip text-sm'></i>
+                                <span>AI &amp; On-Device Intelligence</span>
+                            </p>
+                            <div class="flex flex-wrap gap-2.5 sm:gap-3">
+                                <span
+                                    class="px-3.5 sm:px-4 py-2 border border-accent/25 bg-accent/[0.04] dark:bg-accent/[0.08] rounded-full text-xs sm:text-sm font-medium hover:bg-accent hover:text-white hover:border-accent transition-colors cursor-default hover-target">On-Device
+                                    AI (CoreML)</span>
+                                <span
+                                    class="px-3.5 sm:px-4 py-2 border border-accent/25 bg-accent/[0.04] dark:bg-accent/[0.08] rounded-full text-xs sm:text-sm font-medium hover:bg-accent hover:text-white hover:border-accent transition-colors cursor-default hover-target">AI
+                                    &amp; LLM Integration</span>
+                                <span
+                                    class="px-3.5 sm:px-4 py-2 border border-accent/25 bg-accent/[0.04] dark:bg-accent/[0.08] rounded-full text-xs sm:text-sm font-medium hover:bg-accent hover:text-white hover:border-accent transition-colors cursor-default hover-target">Prompt
+                                    Engineering</span>
+                                <span
+                                    class="px-3.5 sm:px-4 py-2 border border-accent/25 bg-accent/[0.04] dark:bg-accent/[0.08] rounded-full text-xs sm:text-sm font-medium hover:bg-accent hover:text-white hover:border-accent transition-colors cursor-default hover-target">AI-Powered
+                                    Mobile Apps</span>
+                                <span
+                                    class="px-3.5 sm:px-4 py-2 border border-accent/25 bg-accent/[0.04] dark:bg-accent/[0.08] rounded-full text-xs sm:text-sm font-medium hover:bg-accent hover:text-white hover:border-accent transition-colors cursor-default hover-target">Rapid
+                                    AI Prototyping</span>
+                            </div>
                         </div>
-                    </div>
-                    <div class="hover-target">
-                        <div class="flex justify-between mb-2 font-bold font-display"><span>React
-                                Native</span><span>80%</span></div>
-                        <div class="w-full bg-gray-200 dark:bg-gray-800 h-1">
-                            <div class="bg-black dark:bg-white h-1 w-[80%]"></div>
-                        </div>
-                    </div>
-                    <div class="hover-target">
-                        <div class="flex justify-between mb-2 font-bold font-display">
-                            <span>FlutterFlow</span><span>85%</span>
-                        </div>
-                        <div class="w-full bg-gray-200 dark:bg-gray-800 h-1">
-                            <div class="bg-black dark:bg-white h-1 w-[85%]"></div>
-                        </div>
-                    </div>
-                    <div class="pt-8">
-                        <h3 class="font-bold mb-4">Core Competencies</h3>
-                        <div class="flex flex-wrap gap-3">
-                            <span
-                                class="px-4 py-2 border border-black/10 dark:border-white/10 rounded-full text-sm hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors cursor-default hover-target">Clean
-                                Architecture</span>
-                            <span
-                                class="px-4 py-2 border border-black/10 dark:border-white/10 rounded-full text-sm hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors cursor-default hover-target">MVVM
-                                / BLoC</span>
-                            <span
-                                class="px-4 py-2 border border-black/10 dark:border-white/10 rounded-full text-sm hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors cursor-default hover-target">App
-                                Store Optimization</span>
-                            <span
-                                class="px-4 py-2 border border-black/10 dark:border-white/10 rounded-full text-sm hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors cursor-default hover-target">UI/UX
-                                Implementation</span>
-                            <span
-                                class="px-4 py-2 border border-black/10 dark:border-white/10 rounded-full text-sm hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors cursor-default hover-target">CI/CD
-                                Pipelines</span>
-                            <span
-                                class="px-4 py-2 border border-black/10 dark:border-white/10 rounded-full text-sm hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors cursor-default hover-target">Unit
-                                & UI Testing</span>
-                            <span
-                                class="px-4 py-2 border border-black/10 dark:border-white/10 rounded-full text-sm hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors cursor-default hover-target">REST
-                                & GraphQL APIs</span>
-                            <span
-                                class="px-4 py-2 border border-black/10 dark:border-white/10 rounded-full text-sm hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors cursor-default hover-target">Performance
-                                Tuning</span>
-                            <span
-                                class="px-4 py-2 border border-black/10 dark:border-white/10 rounded-full text-sm hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors cursor-default hover-target">Agile/Scrum</span>
+
+                        <!-- Mobile Engineering & Portfolio Delivery -->
+                        <div>
+                            <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-gray-500 mb-3 flex items-center gap-1.5">
+                                <i class='bx bx-layer text-sm'></i>
+                                <span>Mobile Engineering &amp; Portfolio</span>
+                            </p>
+                            <div class="flex flex-wrap gap-2.5 sm:gap-3">
+                                <span
+                                    class="px-3.5 sm:px-4 py-2 border border-black/10 dark:border-white/10 rounded-full text-xs sm:text-sm hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors cursor-default hover-target">Clean
+                                    Architecture</span>
+                                <span
+                                    class="px-3.5 sm:px-4 py-2 border border-black/10 dark:border-white/10 rounded-full text-xs sm:text-sm hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors cursor-default hover-target">MVVM
+                                    / BLoC</span>
+                                <span
+                                    class="px-3.5 sm:px-4 py-2 border border-black/10 dark:border-white/10 rounded-full text-xs sm:text-sm hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors cursor-default hover-target">SwiftUI
+                                    &amp; UIKit</span>
+                                <span
+                                    class="px-3.5 sm:px-4 py-2 border border-black/10 dark:border-white/10 rounded-full text-xs sm:text-sm hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors cursor-default hover-target">Firebase
+                                    &amp; Supabase</span>
+                                <span
+                                    class="px-3.5 sm:px-4 py-2 border border-black/10 dark:border-white/10 rounded-full text-xs sm:text-sm hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors cursor-default hover-target">App
+                                    Store &amp; Play Store Releases</span>
+                                <span
+                                    class="px-3.5 sm:px-4 py-2 border border-black/10 dark:border-white/10 rounded-full text-xs sm:text-sm hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors cursor-default hover-target">App
+                                    Store Optimization</span>
+                                <span
+                                    class="px-3.5 sm:px-4 py-2 border border-black/10 dark:border-white/10 rounded-full text-xs sm:text-sm hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors cursor-default hover-target">UI/UX
+                                    Implementation</span>
+                                <span
+                                    class="px-3.5 sm:px-4 py-2 border border-black/10 dark:border-white/10 rounded-full text-xs sm:text-sm hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors cursor-default hover-target">CI/CD
+                                    Pipelines</span>
+                                <span
+                                    class="px-3.5 sm:px-4 py-2 border border-black/10 dark:border-white/10 rounded-full text-xs sm:text-sm hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors cursor-default hover-target">Unit
+                                    &amp; UI Testing</span>
+                                <span
+                                    class="px-3.5 sm:px-4 py-2 border border-black/10 dark:border-white/10 rounded-full text-xs sm:text-sm hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors cursor-default hover-target">REST
+                                    &amp; GraphQL APIs</span>
+                                <span
+                                    class="px-3.5 sm:px-4 py-2 border border-black/10 dark:border-white/10 rounded-full text-xs sm:text-sm hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors cursor-default hover-target">Performance
+                                    Tuning</span>
+                                <span
+                                    class="px-3.5 sm:px-4 py-2 border border-black/10 dark:border-white/10 rounded-full text-xs sm:text-sm hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors cursor-default hover-target">Real-Time
+                                    Logistics &amp; B2B Apps</span>
+                                <span
+                                    class="px-3.5 sm:px-4 py-2 border border-black/10 dark:border-white/10 rounded-full text-xs sm:text-sm hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors cursor-default hover-target">FinTech,
+                                    Healthcare &amp; SaaS</span>
+                                <span
+                                    class="px-3.5 sm:px-4 py-2 border border-black/10 dark:border-white/10 rounded-full text-xs sm:text-sm hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors cursor-default hover-target">Agile/Scrum</span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -924,152 +1556,159 @@
     </section>
 
     <section id="certificates"
-        class="py-20 px-6 md:px-12 bg-white dark:bg-black border-b border-black/5 dark:border-white/5">
+        class="py-10 md:py-12 px-5 sm:px-6 md:px-12 bg-white dark:bg-black border-b border-black/5 dark:border-white/5">
         <div class="max-w-7xl mx-auto">
-            <div class="reveal-group flex flex-col md:flex-row md:items-end justify-between mb-12">
-                <div>
-                    <h2 class="text-sm font-bold uppercase tracking-widest text-gray-500 mb-3">Credentials</h2>
-                    <h3 class="text-4xl md:text-5xl font-display font-bold text-black dark:text-white">Certifications
+            <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+                <!-- Left: Section Heading & Context (Eliminates empty whitespace) -->
+                <div class="reveal-group scroll-reveal lg:col-span-5">
+                    <h2 class="text-xs font-bold uppercase tracking-[0.2em] text-gray-500 mb-2.5">Credentials</h2>
+                    <h3 class="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-black dark:text-white leading-tight mb-3">
+                        Certifications
                     </h3>
+                    <p class="text-gray-500 dark:text-gray-400 text-sm sm:text-base leading-relaxed max-w-md">
+                        Verified achievements, cloud AI hackathon recognitions, and developer credentials.
+                    </p>
                 </div>
-                <p class="text-gray-500 text-base max-w-md mt-4 md:mt-0">
-                    Verified achievements, professional credentials, and hackathon recognitions.
-                </p>
-            </div>
 
-            <!-- Certificates Grid/List -->
-            <div class="grid gap-8">
-                <!-- Certificate Card -->
-                <div
-                    class="group relative bg-gray-50 dark:bg-zinc-900/40 border border-black/5 dark:border-white/5 rounded-3xl p-6 md:p-8 lg:p-10 transition-all duration-500 hover:shadow-xl hover:border-accent/30 flex flex-col lg:flex-row gap-8 items-center overflow-hidden">
+                <!-- Right: Compact Small Credential Box -->
+                <div class="scroll-reveal lg:col-span-7 flex lg:justify-end" style="--reveal-delay: 120ms;">
+                    <article
+                        class="group w-full max-w-xl bg-gray-50/80 dark:bg-zinc-900/50 border border-black/8 dark:border-white/10 rounded-2xl p-4 sm:p-5 transition-all duration-400 hover:shadow-lg hover:border-accent/40">
 
-                    <!-- Decorative background grid/glow -->
-                    <div
-                        class="absolute -right-32 -bottom-32 w-96 h-96 bg-accent/5 rounded-full blur-3xl group-hover:bg-accent/10 transition-all duration-700 pointer-events-none">
-                    </div>
-
-                    <!-- Left: Certificate Image Container -->
-                    <div class="w-full lg:w-[38%] flex justify-center relative z-10">
-                        <div
-                            class="relative overflow-hidden rounded-2xl shadow-md border border-black/10 dark:border-white/10 aspect-[4/3] w-full max-w-md bg-white dark:bg-zinc-950">
-                            <!-- Image with hover zoom effect -->
-                            <img src="promptwars_certificate.png"
-                                alt="PromptWars Ahmedabad Certificate of Participation"
-                                class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
-
-                            <!-- Overlay badge on image -->
-                            <div
-                                class="absolute top-4 left-4 px-3 py-1 bg-green-500/90 text-white rounded-full text-[10px] font-bold uppercase tracking-widest flex items-center gap-1 shadow-md">
-                                <i class='bx bx-check-shield text-xs'></i> Verified Authentic
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Right: Certificate Info -->
-                    <div class="w-full lg:w-[62%] flex flex-col justify-between h-full relative z-10">
-                        <div>
-                            <!-- Issuer Tag -->
-                            <div class="flex items-center gap-2 mb-4">
+                        <div class="flex flex-col sm:flex-row gap-4 sm:gap-5 items-stretch sm:items-center">
+                            <!-- Clean Unobstructed Certificate Thumbnail (Click to Preview) -->
+                            <button type="button" onclick="openCertModal()"
+                                aria-label="Preview PromptWars Ahmedabad Certificate"
+                                class="cert-compact-btn relative shrink-0 w-full sm:w-44 aspect-[4/3] rounded-xl overflow-hidden border border-black/10 dark:border-white/10 bg-white dark:bg-zinc-950 cursor-pointer group/thumb focus:outline-none focus:ring-2 focus:ring-accent">
+                                <img src="promptwars_certificate.png"
+                                    alt="PromptWars Ahmedabad Certificate of Participation"
+                                    class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover/thumb:scale-105">
                                 <span
-                                    class="px-3 py-1 bg-black/5 dark:bg-white/10 rounded-full text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-400">
-                                    Google for Developers
-                                </span>
-                                <span class="text-gray-400 font-mono text-sm">•</span>
-                                <span
-                                    class="px-3 py-1 bg-[#0052CC]/10 dark:bg-[#0052CC]/20 rounded-full text-xs font-bold uppercase tracking-wider text-[#0052CC] dark:text-[#4C9AFF]">
-                                    Hack2Skill
-                                </span>
-                            </div>
-
-                            <h4
-                                class="text-2xl md:text-3xl font-display font-bold leading-tight mb-3 text-black dark:text-white group-hover:text-accent transition-colors duration-300">
-                                PromptWars: Ahmedabad
-                            </h4>
-
-                            <p class="text-base font-display font-medium text-gray-700 dark:text-gray-300 mb-4">
-                                In-person vibe-coding hackathon & AI prototype deployment.
-                            </p>
-
-                            <!-- Venue & Date info -->
-                            <div class="grid grid-cols-2 gap-4 mb-6 border-y border-black/5 dark:border-white/5 py-3">
-                                <div>
+                                    class="pointer-events-none absolute inset-0 bg-black/0 group-hover/thumb:bg-black/25 transition-colors flex items-center justify-center">
                                     <span
-                                        class="block text-[10px] uppercase tracking-wider text-gray-500 mb-1">Date</span>
-                                    <span
-                                        class="font-bold text-sm text-black dark:text-white flex items-center gap-1.5">
-                                        <i class='bx bx-calendar text-gray-400'></i> 15/06/2026
+                                        class="opacity-0 group-hover/thumb:opacity-100 scale-90 group-hover/thumb:scale-100 transition-all duration-300 px-2.5 py-1 rounded-full bg-black/80 text-white text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 shadow">
+                                        <i class='bx bx-expand-alt text-xs'></i> View
                                     </span>
+                                </span>
+                            </button>
+
+                            <!-- Compact Credential Info -->
+                            <div class="flex-1 min-w-0 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                                        <span class="text-[10px] font-bold uppercase tracking-wider text-accent">
+                                            Google for Developers • Hack2Skill
+                                        </span>
+                                        <span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-green-600 dark:text-green-400">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+                                            Verified
+                                        </span>
+                                    </div>
+
+                                    <h4 class="text-lg sm:text-xl font-display font-bold text-black dark:text-white leading-snug group-hover:text-accent transition-colors">
+                                        PromptWars: Ahmedabad
+                                    </h4>
+
+                                    <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-500 dark:text-gray-400 mt-1.5">
+                                        <span class="inline-flex items-center gap-1">
+                                            <i class='bx bx-calendar text-gray-400'></i> 15 Jun 2026
+                                        </span>
+                                        <span>•</span>
+                                        <span class="inline-flex items-center gap-1">
+                                            <i class='bx bx-map text-gray-400'></i> GUSEC Ahmedabad
+                                        </span>
+                                    </div>
                                 </div>
-                                <div>
-                                    <span
-                                        class="block text-[10px] uppercase tracking-wider text-gray-500 mb-1">Venue</span>
-                                    <span
-                                        class="font-bold text-sm text-black dark:text-white flex items-center gap-1.5">
-                                        <i class='bx bx-map text-gray-400'></i> GUSEC Ahmedabad
-                                    </span>
+
+                                <!-- Compact Action Row -->
+                                <div class="flex flex-wrap items-center gap-2 mt-4 pt-3 border-t border-black/5 dark:border-white/5">
+                                    <a href="https://certificate.hack2skill.com/verify/2026H2S06PWAHM-P00077" target="_blank"
+                                        class="cert-compact-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-black text-white dark:bg-white dark:text-black rounded-full font-bold text-[10px] uppercase tracking-wider hover:bg-accent hover:text-white dark:hover:bg-accent dark:hover:text-white transition-colors hover-target">
+                                        <span>Verify</span>
+                                        <i class='bx bx-link-external text-xs'></i>
+                                    </a>
+                                    <button type="button" onclick="openCertModal()"
+                                        class="cert-compact-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-black/10 dark:border-white/10 text-[10px] font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 hover:border-black dark:hover:border-white transition-colors hover-target">
+                                        <i class='bx bx-expand-alt text-xs'></i>
+                                        <span>Preview</span>
+                                    </button>
+                                    <button type="button" onclick="toggleCertDetails(this)" aria-expanded="false"
+                                        class="cert-compact-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-black/10 dark:border-white/10 text-[10px] font-bold uppercase tracking-wider text-gray-600 dark:text-gray-300 hover:border-black dark:hover:border-white transition-colors hover-target">
+                                        <span class="cert-detail-label">Details</span>
+                                        <i class='bx bx-plus text-xs transition-transform duration-300 cert-detail-icon'></i>
+                                    </button>
                                 </div>
                             </div>
-
-                            <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-6">
-                                Actively engaged in a high-intensity, one-day vibe-coding hackathon hosted at GUSEC
-                                Ahmedabad. Built, pitched, and successfully deployed a working AI prototype on Google
-                                Cloud infrastructure.
-                            </p>
                         </div>
 
-                        <div
-                            class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mt-auto pt-4 border-t border-black/5 dark:border-white/5">
-                            <div>
-                                <span
-                                    class="block text-[9px] uppercase tracking-widest text-gray-400 font-mono">Certificate
-                                    ID</span>
-                                <span
-                                    class="font-mono text-xs font-semibold text-gray-600 dark:text-gray-400 select-all">2026H2S06PWAHM-P00077</span>
+                        <!-- Open / Close Inline Details Drawer -->
+                        <div id="cert-detail-drawer" class="open-close-drawer" aria-hidden="true">
+                            <div class="pt-3 mt-1 border-t border-black/5 dark:border-white/5">
+                                <p class="text-xs text-gray-600 dark:text-gray-400 leading-relaxed mb-1.5">
+                                    Actively engaged in a one-day vibe-coding hackathon hosted at GUSEC Ahmedabad. Built, pitched, and deployed a working AI prototype on Google Cloud infrastructure.
+                                </p>
+                                <p class="text-[10px] font-mono text-gray-400 select-all">
+                                    Certificate ID: 2026H2S06PWAHM-P00077
+                                </p>
                             </div>
-
-                            <a href="https://certificate.hack2skill.com/verify/2026H2S06PWAHM-P00077" target="_blank"
-                                class="inline-flex items-center gap-2 px-5 py-2.5 bg-black text-white dark:bg-white dark:text-black rounded-full font-bold text-xs uppercase tracking-widest hover:scale-105 active:scale-95 transition-all shadow-md hover-target">
-                                <span>Verify Credential</span>
-                                <i class='bx bx-link-external text-sm'></i>
-                            </a>
                         </div>
-                    </div>
-
+                    </article>
                 </div>
+
             </div>
         </div>
     </section>
 
-    <section id="work" class="py-32 px-6 md:px-12 bg-gray-50 dark:bg-zinc-900/50">
+    <section id="work" class="py-16 md:py-20 px-6 md:px-12 bg-gray-50 dark:bg-zinc-900/50">
         <div class="max-w-7xl mx-auto">
-            <div class="flex flex-col items-center mb-16 text-center">
+            <div class="scroll-reveal flex flex-col items-center mb-16 text-center">
                 <h2 class="text-5xl md:text-7xl font-display font-bold mb-6">Selected Work</h2>
                 <p class="text-gray-500 text-lg max-w-2xl mb-10">A comprehensive collection of high-performance mobile
                     applications deployed to the App Store & Play Store.</p>
 
-                <!-- NEW SLIDING MAGNETIC TABS -->
-                <div class="w-full flex justify-center overflow-hidden px-4">
-                    <div class="max-w-full overflow-x-auto scrollbar-none py-2 px-4">
-                        <div
-                            class="relative inline-flex p-1.5 bg-gray-200/50 dark:bg-white/5 backdrop-blur-xl rounded-full border border-black/5 dark:border-white/10 whitespace-nowrap">
-                            <!-- The Sliding Pill (Background) -->
+                <!-- REDESIGNED RESPONSIVE SEGMENTED TABS -->
+                <div class="w-full flex justify-center">
+                    <div class="max-w-full overflow-x-auto scrollbar-none py-1 px-1">
+                        <div id="project-tabs-container" role="tablist" aria-label="Filter Projects by Platform"
+                            class="relative inline-flex items-center gap-0.5 sm:gap-1 p-1 sm:p-1.5 bg-gray-200/70 dark:bg-white/[0.06] backdrop-blur-xl rounded-full border border-black/[0.06] dark:border-white/10 whitespace-nowrap">
+                            <!-- Elevated Sliding Active Pill -->
                             <div id="active-tab-pill"
-                                class="absolute top-1.5 bottom-1.5 bg-white dark:bg-zinc-800 rounded-full shadow-[0_2px_8px_rgba(0,0,0,0.08)] dark:shadow-[0_2px_8px_rgba(0,0,0,0.3)] transition-all duration-500 cubic-bezier(0.34, 1.56, 0.64, 1)">
+                                class="absolute top-0 left-0 bg-white dark:bg-zinc-800 rounded-full shadow-[0_2px_10px_rgba(0,0,0,0.08)] dark:shadow-[0_2px_10px_rgba(0,0,0,0.4)] border border-black/[0.05] dark:border-white/10 pointer-events-none opacity-0">
                             </div>
 
                             <!-- Tab Buttons -->
-                            <button
-                                class="tab-btn active relative z-10 px-6 py-2.5 sm:px-8 sm:py-3 rounded-full text-sm font-bold text-black dark:text-white transition-colors duration-300"
-                                onclick="filterProjects('all', this)">All</button>
-                            <button
-                                class="tab-btn relative z-10 px-6 py-2.5 sm:px-8 sm:py-3 rounded-full text-sm font-bold text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors duration-300"
-                                onclick="filterProjects('ios', this)">iOS</button>
-                            <button
-                                class="tab-btn relative z-10 px-6 py-2.5 sm:px-8 sm:py-3 rounded-full text-sm font-bold text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors duration-300"
-                                onclick="filterProjects('flutter', this)">Flutter</button>
-                            <button
-                                class="tab-btn relative z-10 px-6 py-2.5 sm:px-8 sm:py-3 rounded-full text-sm font-bold text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors duration-300"
-                                onclick="filterProjects('react', this)">React Native</button>
+                            <button type="button" role="tab" aria-selected="true" data-filter="all"
+                                class="tab-btn active group relative z-10 inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-5 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold text-black dark:text-white transition-colors duration-300 hover-target"
+                                onclick="filterProjects('all', this)">
+                                <i class='hidden sm:inline-block bx bx-grid-alt text-base tab-icon transition-transform duration-300'></i>
+                                <span>All</span>
+                                <span class="tab-count text-[10px] sm:text-[11px] font-mono tabular-nums font-semibold text-accent transition-colors duration-300">0</span>
+                            </button>
+
+                            <button type="button" role="tab" aria-selected="false" data-filter="ios"
+                                class="tab-btn group relative z-10 inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-5 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors duration-300 hover-target"
+                                onclick="filterProjects('ios', this)">
+                                <i class='hidden sm:inline-block bx bxl-apple text-base tab-icon transition-transform duration-300'></i>
+                                <span>iOS</span>
+                                <span class="tab-count text-[10px] sm:text-[11px] font-mono tabular-nums font-medium text-gray-400 dark:text-gray-500 transition-colors duration-300">0</span>
+                            </button>
+
+                            <button type="button" role="tab" aria-selected="false" data-filter="flutter"
+                                class="tab-btn group relative z-10 inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-5 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors duration-300 hover-target"
+                                onclick="filterProjects('flutter', this)">
+                                <i class='hidden sm:inline-block bx bxl-flutter text-base tab-icon transition-transform duration-300'></i>
+                                <span>Flutter</span>
+                                <span class="tab-count text-[10px] sm:text-[11px] font-mono tabular-nums font-medium text-gray-400 dark:text-gray-500 transition-colors duration-300">0</span>
+                            </button>
+
+                            <button type="button" role="tab" aria-selected="false" data-filter="react"
+                                class="tab-btn group relative z-10 inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-5 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors duration-300 hover-target"
+                                onclick="filterProjects('react', this)">
+                                <i class='hidden sm:inline-block bx bxl-react text-base tab-icon transition-transform duration-300'></i>
+                                <span>React Native</span>
+                                <span class="tab-count text-[10px] sm:text-[11px] font-mono tabular-nums font-medium text-gray-400 dark:text-gray-500 transition-colors duration-300">0</span>
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -1660,10 +2299,10 @@
 
         <div class="max-w-7xl mx-auto flex flex-col items-center text-center">
             <h2
-                class="text-5xl sm:text-7xl md:text-9xl font-display font-bold mb-8 tracking-tighter hover:text-gray-300 transition-colors cursor-pointer hover-target">
+                class="scroll-reveal text-5xl sm:text-7xl md:text-9xl font-display font-bold mb-8 tracking-tighter hover:text-gray-300 transition-colors cursor-pointer hover-target">
                 LET'S TALK
             </h2>
-            <p class="text-xl text-gray-400 mb-12 max-w-2xl">
+            <p class="scroll-reveal text-xl text-gray-400 mb-12 max-w-2xl" style="--reveal-delay: 90ms;">
                 Looking for a Senior Developer to lead your next mobile project? I am currently available for freelance
                 and full-time opportunities.
             </p>
@@ -1820,6 +2459,50 @@
         </div>
     </div>
 
+    <!-- Certificate Preview Lightbox Modal -->
+    <div id="certModal" class="modal fixed inset-0 z-[60] flex items-center justify-center p-4" aria-hidden="true">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeCertModal()"></div>
+        <div
+            class="modal-content relative bg-white dark:bg-zinc-900 w-full max-w-2xl rounded-2xl p-4 sm:p-6 shadow-2xl border border-black/10 dark:border-white/10 overflow-y-auto max-h-[90vh]">
+            <div class="flex items-center justify-between gap-4 mb-4">
+                <div>
+                    <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-accent">Google for Developers • Hack2Skill</span>
+                    <h4 class="text-lg sm:text-xl font-display font-bold text-black dark:text-white">PromptWars: Ahmedabad</h4>
+                </div>
+                <button type="button" onclick="closeCertModal()" aria-label="Close certificate preview"
+                    class="cert-compact-btn w-9 h-9 rounded-full bg-black/5 dark:bg-white/10 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black flex items-center justify-center transition-colors">
+                    <i class='bx bx-x text-xl'></i>
+                </button>
+            </div>
+            <div class="rounded-xl overflow-hidden border border-black/10 dark:border-white/10 bg-zinc-100 dark:bg-zinc-950 mb-4">
+                <img src="promptwars_certificate.png" alt="PromptWars Ahmedabad Certificate Full Preview" class="w-full h-auto object-contain">
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-black/5 dark:border-white/5">
+                <span class="font-mono text-xs text-gray-500">ID: 2026H2S06PWAHM-P00077</span>
+                <a href="https://certificate.hack2skill.com/verify/2026H2S06PWAHM-P00077" target="_blank"
+                    class="inline-flex items-center gap-2 px-4 py-2 bg-black text-white dark:bg-white dark:text-black rounded-full font-bold text-xs uppercase tracking-wider hover:bg-accent hover:text-white transition-colors">
+                    <span>Verify Credential</span>
+                    <i class='bx bx-link-external text-sm'></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Kinetic Cursor Ring (Desktop Pointer) -->
+    <div id="cursor-ring" class="hidden md:block" aria-hidden="true"></div>
+
+    <!-- Floating Back-to-Top Morph Button with Circular Scroll Progress -->
+    <button id="back-to-top" type="button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+        aria-label="Scroll back to top"
+        class="fixed bottom-6 right-5 sm:bottom-8 sm:right-8 z-50 w-12 h-12 rounded-full bg-white/90 dark:bg-zinc-900/90 backdrop-blur-md border border-black/10 dark:border-white/15 shadow-xl flex items-center justify-center text-black dark:text-white hover:scale-110 active:scale-95 transition-transform hover-target">
+        <svg class="absolute inset-0 w-full h-full -rotate-90 pointer-events-none" viewBox="0 0 48 48">
+            <circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-opacity="0.1" stroke-width="2" />
+            <circle id="back-to-top-ring" cx="24" cy="24" r="20" fill="none" stroke="#2563EB" stroke-width="2.2"
+                stroke-linecap="round" stroke-dasharray="125.66" stroke-dashoffset="125.66" />
+        </svg>
+        <i class='bx bx-up-arrow-alt text-xl relative z-10'></i>
+    </button>
+
     <script>
         // --- Preloader Logic ---
         const loader = document.getElementById('loader-wrapper');
@@ -1837,8 +2520,10 @@
             } else {
                 setTimeout(() => {
                     loader.classList.add('loaded');
+                    const heroReveal = document.getElementById('hero-reveal');
+                    if (heroReveal) heroReveal.classList.add('is-visible');
                     setTimeout(() => loader.style.display = 'none', 500);
-                }, 500);
+                }, 400);
             }
         }
 
@@ -1883,10 +2568,12 @@
 
             if (isHidden) {
                 mobileMenu.classList.remove('translate-x-full');
+                requestAnimationFrame(() => mobileMenu.classList.add('menu-open'));
                 document.body.style.overflow = 'hidden';
                 menuIcon.classList.remove('bx-menu-alt-right');
                 menuIcon.classList.add('bx-x');
             } else {
+                mobileMenu.classList.remove('menu-open');
                 mobileMenu.classList.add('translate-x-full');
                 document.body.style.overflow = '';
                 menuIcon.classList.remove('bx-x');
@@ -1908,12 +2595,28 @@
             document.body.style.overflow = '';
         }
 
-        // --- GLOBAL FILTER LOGIC (FIXED) ---
+        // --- GLOBAL FILTER LOGIC (WITH STAGGERED ANIMATION & DYNAMIC COUNTS) ---
         let visibleCount = 6;
         let currentCategory = 'all';
 
+        function updateTabCounts() {
+            const projects = document.querySelectorAll('.project-card');
+            const counts = { all: projects.length, ios: 0, flutter: 0, react: 0 };
+            projects.forEach(p => {
+                const cat = p.dataset.category;
+                if (cat && counts[cat] !== undefined) counts[cat]++;
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                const key = btn.dataset.filter;
+                const badge = btn.querySelector('.tab-count');
+                if (badge && counts[key] !== undefined) {
+                    badge.textContent = counts[key];
+                }
+            });
+        }
+
         // 1. Made function global to ensure it triggers correctly
-        window.renderProjects = function (animate = false) {
+        window.renderProjects = function (animate = false, startIndex = 0) {
             const projects = document.querySelectorAll('.project-card');
             const loadMoreBtn = document.getElementById('load-more-btn');
 
@@ -1930,20 +2633,25 @@
                     if (matchCount <= visibleCount) {
                         project.classList.remove('hidden');
                         project.classList.add('flex'); // Keep flex layout
-                        if (animate) {
-                            project.classList.add('animate-fade-in');
-                            setTimeout(() => project.classList.remove('animate-fade-in'), 500);
+                        if (animate && matchCount > startIndex) {
+                            project.classList.remove('project-card-animate');
+                            void project.offsetWidth; // Force reflow to restart staggered animation
+                            const delayIndex = Math.max(0, matchCount - startIndex - 1);
+                            project.style.animationDelay = `${delayIndex * 55}ms`;
+                            project.classList.add('project-card-animate');
                         }
                     } else {
                         // Logic: If outside visible count, add 'hidden' class
                         project.classList.add('hidden');
-                        project.classList.remove('flex');
+                        project.classList.remove('flex', 'project-card-animate');
+                        project.style.animationDelay = '';
                         hiddenMatches++;
                     }
                 } else {
                     // Logic: Category mismatch
                     project.classList.add('hidden');
-                    project.classList.remove('flex');
+                    project.classList.remove('flex', 'project-card-animate');
+                    project.style.animationDelay = '';
                 }
             });
 
@@ -1960,49 +2668,65 @@
         }
 
         window.filterProjects = function (category, btn) {
-            // Update Active Pill Position
-            const pill = document.getElementById('active-tab-pill');
-            if (pill && btn) {
-                pill.style.width = `${btn.offsetWidth}px`;
-                pill.style.left = `${btn.offsetLeft}px`;
-            }
-
-            // Update Text Colors & Active State
+            // Update Text Colors, Count Accent & Active State
             document.querySelectorAll('.tab-btn').forEach(b => {
                 b.classList.remove('text-black', 'dark:text-white', 'active');
                 b.classList.add('text-gray-500', 'dark:text-gray-400');
+                b.setAttribute('aria-selected', 'false');
+                const badge = b.querySelector('.tab-count');
+                if (badge) {
+                    badge.classList.remove('text-accent', 'font-semibold');
+                    badge.classList.add('text-gray-400', 'dark:text-gray-500', 'font-medium');
+                }
             });
+
             btn.classList.remove('text-gray-500', 'dark:text-gray-400');
             btn.classList.add('text-black', 'dark:text-white', 'active');
+            btn.setAttribute('aria-selected', 'true');
+            const activeBadge = btn.querySelector('.tab-count');
+            if (activeBadge) {
+                activeBadge.classList.remove('text-gray-400', 'dark:text-gray-500', 'font-medium');
+                activeBadge.classList.add('text-accent', 'font-semibold');
+            }
 
-            // Update Pill Position
+            // Update 2D Sliding Pill Position (Works on both mobile 2x2 grid and desktop row)
             updateTabPillPosition();
 
             // Reset Logic
             currentCategory = category;
             visibleCount = 6;
-            renderProjects(true);
+            renderProjects(true, 0);
         }
 
         window.loadMore = function () {
+            const prevVisible = visibleCount;
             visibleCount += 6;
-            renderProjects();
+            renderProjects(true, prevVisible);
         }
 
-        // Function to update pill position of active button
+        // Function to update 2D pill position of active button
         function updateTabPillPosition() {
             const activeBtn = document.querySelector('.tab-btn.active');
             const pill = document.getElementById('active-tab-pill');
             if (pill && activeBtn) {
                 pill.style.width = `${activeBtn.offsetWidth}px`;
-                pill.style.left = `${activeBtn.offsetLeft}px`;
+                pill.style.height = `${activeBtn.offsetHeight}px`;
+                pill.style.transform = `translate3d(${activeBtn.offsetLeft}px, ${activeBtn.offsetTop}px, 0)`;
+                pill.style.opacity = '1';
             }
         }
 
-        // Initialize Pill on Load & Resize
+        // Initialize Pill & Counts on Load, Font Settle & Resize
+        window.addEventListener('DOMContentLoaded', () => {
+            updateTabCounts();
+            requestAnimationFrame(updateTabPillPosition);
+        });
         window.addEventListener('load', () => {
-            // Delay slightly to ensure fonts and dynamic layout are fully settled
-            setTimeout(updateTabPillPosition, 200);
+            updateTabCounts();
+            setTimeout(updateTabPillPosition, 120);
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(updateTabPillPosition);
+            }
         });
         window.addEventListener('resize', updateTabPillPosition);
 
@@ -2025,21 +2749,364 @@
         //     });
         // }
 
-        // --- Observer Logic ---
-        const observerOptions = { threshold: 0.1 };
+        // --- Unified Scroll Reveal, Skill Bars & Count-Up Observer ---
+        function animateCountUp(el) {
+            if (el.dataset.counted === 'true') return;
+            el.dataset.counted = 'true';
+            const target = parseFloat(el.dataset.target);
+            if (isNaN(target)) return;
+            const prefix = el.dataset.prefix || '';
+            const suffix = el.dataset.suffix || '';
+            const decimals = parseInt(el.dataset.decimals || '0', 10);
+            const duration = 1100;
+            const start = performance.now();
+
+            function tick(now) {
+                const elapsed = Math.min(1, (now - start) / duration);
+                const eased = 1 - Math.pow(1 - elapsed, 3);
+                const current = target * eased;
+                el.textContent = `${prefix}${decimals > 0 ? current.toFixed(decimals) : Math.round(current)}${suffix}`;
+                if (elapsed < 1) {
+                    requestAnimationFrame(tick);
+                } else {
+                    el.textContent = `${prefix}${decimals > 0 ? target.toFixed(decimals) : target}${suffix}`;
+                }
+            }
+            requestAnimationFrame(tick);
+        }
+
+        const observerOptions = { threshold: 0.12, rootMargin: '0px 0px -30px 0px' };
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
+                if (!entry.isIntersecting) return;
+                // Wait for preloader before revealing hero choreography
+                if (entry.target.id === 'hero-reveal' && loader && !loader.classList.contains('loaded')) {
+                    return;
                 }
+                entry.target.classList.add('is-visible');
+                entry.target.querySelectorAll('.count-up').forEach(animateCountUp);
+                if (entry.target.classList.contains('count-up')) animateCountUp(entry.target);
+                observer.unobserve(entry.target);
             });
         }, observerOptions);
 
-        document.querySelectorAll('.reveal-group').forEach(el => observer.observe(el));
+        document.querySelectorAll('.reveal-group, .scroll-reveal, .reveal-socials').forEach(el => observer.observe(el));
 
-        // Add observation for the new social section
-        const socialSection = document.querySelector('.reveal-socials');
-        if (socialSection) observer.observe(socialSection);
+        // Stagger visible project cards on initial scroll into #work
+        const projectGrid = document.getElementById('projects-grid');
+        if (projectGrid) {
+            const gridObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    const visibleCards = [...projectGrid.querySelectorAll('.project-card:not(.hidden)')];
+                    visibleCards.forEach((card, idx) => {
+                        card.classList.remove('project-card-animate');
+                        void card.offsetWidth;
+                        card.style.animationDelay = `${idx * 60}ms`;
+                        card.classList.add('project-card-animate');
+                    });
+                    gridObserver.unobserve(entry.target);
+                });
+            }, { threshold: 0.08 });
+            gridObserver.observe(projectGrid);
+        }
+
+        // --- Scroll Progress, Navbar Elevation & Back-to-Top Ring ---
+        const scrollProgressBar = document.getElementById('scroll-progress');
+        const mainNav = document.getElementById('main-nav');
+        const backToTopBtn = document.getElementById('back-to-top');
+        const backToTopRing = document.getElementById('back-to-top-ring');
+        const ringCircumference = 125.66;
+
+        function handleScrollAnimations() {
+            const scrollTop = window.scrollY || document.documentElement.scrollTop;
+            const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+
+            if (scrollProgressBar) {
+                scrollProgressBar.style.width = `${ratio * 100}%`;
+            }
+            if (mainNav) {
+                mainNav.classList.toggle('nav-scrolled', scrollTop > 24);
+            }
+            if (backToTopBtn) {
+                backToTopBtn.classList.toggle('is-visible', scrollTop > 380);
+            }
+            if (backToTopRing) {
+                backToTopRing.style.strokeDashoffset = (ringCircumference * (1 - ratio)).toFixed(2);
+            }
+        }
+        window.addEventListener('scroll', handleScrollAnimations, { passive: true });
+        handleScrollAnimations();
+
+        // --- Global Click Action Ripple & Tactile Competency Chips ---
+        const cursorRing = document.getElementById('cursor-ring');
+        document.querySelectorAll('#about .rounded-full').forEach(chip => {
+            chip.classList.add('competency-chip', 'cursor-pointer', 'select-none');
+        });
+
+        function spawnRipple(host, clientX, clientY) {
+            if (!host || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const computedPos = getComputedStyle(host).position;
+            if (computedPos === 'static') host.style.position = 'relative';
+            if (getComputedStyle(host).overflow !== 'hidden') host.style.overflow = 'hidden';
+
+            const rect = host.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height) * 1.9;
+            const ripple = document.createElement('span');
+            ripple.className = 'click-ripple';
+            ripple.style.width = `${size}px`;
+            ripple.style.height = `${size}px`;
+            ripple.style.left = `${clientX - rect.left}px`;
+            ripple.style.top = `${clientY - rect.top}px`;
+            host.appendChild(ripple);
+            ripple.addEventListener('animationend', () => ripple.remove(), { once: true });
+        }
+
+        document.addEventListener('pointerdown', (e) => {
+            const target = e.target.closest('button, .specialty-pill, .competency-chip, .tab-btn, #certificates article a, #work .project-card a, nav .hidden a, footer button');
+            if (target) {
+                spawnRipple(target, e.clientX, e.clientY);
+            }
+            if (cursorRing) {
+                cursorRing.classList.add('is-clicking');
+            }
+        });
+
+        document.addEventListener('pointerup', () => {
+            if (cursorRing) {
+                setTimeout(() => cursorRing.classList.remove('is-clicking'), 120);
+            }
+        });
+
+        // --- Project Card Cursor Spotlight Aura ---
+        if (window.matchMedia('(pointer: fine)').matches) {
+            document.querySelectorAll('.project-card').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+                    card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+                });
+            });
+        }
+
+        // --- Custom Kinetic Cursor Ring (Desktop Pointer) ---
+        if (cursorRing && window.matchMedia('(pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            let mouseX = -100, mouseY = -100;
+            let ringX = -100, ringY = -100;
+            let cursorVisible = false;
+
+            document.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                if (!cursorVisible) {
+                    cursorVisible = true;
+                    ringX = mouseX;
+                    ringY = mouseY;
+                    cursorRing.classList.add('is-active');
+                }
+                const hoverEl = e.target.closest('a, button, .hover-target, .competency-chip');
+                cursorRing.classList.toggle('is-hovering', Boolean(hoverEl));
+            }, { passive: true });
+
+            document.addEventListener('mouseleave', () => {
+                cursorVisible = false;
+                cursorRing.classList.remove('is-active');
+            });
+
+            function animateCursorRing() {
+                ringX += (mouseX - ringX) * 0.2;
+                ringY += (mouseY - ringY) * 0.2;
+                cursorRing.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
+                requestAnimationFrame(animateCursorRing);
+            }
+            requestAnimationFrame(animateCursorRing);
+        }
+
+        // --- Hero Specialty Open/Close Drawer ---
+        const specialtyDetails = {
+            ios: {
+                badge: 'Native iOS Engineering',
+                metric: 'Swift • SwiftUI • UIKit',
+                desc: 'Pixel-accurate native interfaces, Combine/async-await concurrency, Clean MVVM architecture, and smooth 60/120fps App Store releases.'
+            },
+            flutter: {
+                badge: 'Cross-Platform Flutter',
+                metric: 'Dart • BLoC • FlutterFlow',
+                desc: 'Single-codebase iOS & Android apps engineered with Clean Architecture, BLoC state management, custom platform channels, and CI/CD delivery.'
+            },
+            ai: {
+                badge: 'On-Device AI Experiences',
+                metric: 'CoreML • Local LLMs • Vision',
+                desc: 'Privacy-first mobile intelligence using CoreML, on-device inference, smart prompt pipelines, and real-time camera/voice AI workflows.'
+            }
+        };
+
+        let activeSpecialtyKey = null;
+
+        window.toggleSpecialty = function (key, btn) {
+            const drawer = document.getElementById('specialty-drawer');
+            const badge = document.getElementById('specialty-drawer-badge');
+            const metric = document.getElementById('specialty-drawer-metric');
+            const desc = document.getElementById('specialty-drawer-desc');
+            if (!drawer) return;
+
+            if (activeSpecialtyKey === key && drawer.classList.contains('is-open')) {
+                closeSpecialtyDrawer();
+                return;
+            }
+
+            const data = specialtyDetails[key];
+            if (!data) return;
+
+            activeSpecialtyKey = key;
+            badge.textContent = data.badge;
+            metric.textContent = data.metric;
+            desc.textContent = data.desc;
+
+            document.querySelectorAll('.specialty-pill').forEach(pill => {
+                pill.classList.remove('border-black', 'dark:border-white', 'bg-black', 'text-white', 'dark:bg-white', 'dark:text-black', 'shadow-md');
+                const icon = pill.querySelector('.pill-icon');
+                if (icon) icon.classList.remove('rotate-45');
+            });
+
+            if (btn) {
+                btn.classList.add('border-black', 'dark:border-white', 'shadow-md');
+                const icon = btn.querySelector('.pill-icon');
+                if (icon) icon.classList.add('rotate-45');
+            }
+
+            drawer.classList.add('is-open');
+            drawer.setAttribute('aria-hidden', 'false');
+        };
+
+        window.closeSpecialtyDrawer = function () {
+            const drawer = document.getElementById('specialty-drawer');
+            if (!drawer) return;
+            activeSpecialtyKey = null;
+            drawer.classList.remove('is-open');
+            drawer.setAttribute('aria-hidden', 'true');
+            document.querySelectorAll('.specialty-pill').forEach(pill => {
+                pill.classList.remove('border-black', 'dark:border-white', 'shadow-md');
+                const icon = pill.querySelector('.pill-icon');
+                if (icon) icon.classList.remove('rotate-45');
+            });
+        };
+
+        // --- Photo Card HUD Open/Close Toggle ---
+        window.togglePhotoHud = function () {
+            const panel = document.getElementById('photo-hud-panel');
+            const btn = document.getElementById('photo-hud-toggle');
+            const label = document.getElementById('photo-hud-label');
+            const icon = document.getElementById('photo-hud-icon');
+            if (!panel || !btn) return;
+
+            const isOpen = panel.classList.toggle('is-open');
+            btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            if (label) label.textContent = isOpen ? 'Close' : 'Inspect';
+            if (icon) icon.classList.toggle('rotate-45', isOpen);
+        };
+
+        // --- 3D Interactive Tilt on Hero Photo Card ---
+        const heroPhotoCard = document.getElementById('hero-photo-card');
+        if (heroPhotoCard && window.matchMedia('(pointer: fine)').matches) {
+            heroPhotoCard.addEventListener('mousemove', (e) => {
+                const rect = heroPhotoCard.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width - 0.5;
+                const y = (e.clientY - rect.top) / rect.height - 0.5;
+                const rotateX = (-y * 9).toFixed(2);
+                const rotateY = (x * 9).toFixed(2);
+                heroPhotoCard.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+
+            heroPhotoCard.addEventListener('mouseleave', () => {
+                heroPhotoCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
+            });
+        }
+
+        // --- Certificate Card Details & Lightbox Open/Close ---
+        window.toggleCertDetails = function (btn) {
+            const drawer = document.getElementById('cert-detail-drawer');
+            if (!drawer || !btn) return;
+            const isOpen = drawer.classList.toggle('is-open');
+            drawer.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+            btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            const label = btn.querySelector('.cert-detail-label');
+            const icon = btn.querySelector('.cert-detail-icon');
+            if (label) label.textContent = isOpen ? 'Less' : 'Details';
+            if (icon) icon.classList.toggle('rotate-45', isOpen);
+        };
+
+        const certModal = document.getElementById('certModal');
+        window.openCertModal = function () {
+            if (!certModal) return;
+            certModal.classList.add('open');
+            certModal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+        };
+
+        window.closeCertModal = function () {
+            if (!certModal) return;
+            certModal.classList.remove('open');
+            certModal.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        };
+
+        // --- Escape Key Closes Open Overlays ---
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (modal && modal.classList.contains('open')) closeModal();
+                if (certModal && certModal.classList.contains('open')) closeCertModal();
+                const hud = document.getElementById('photo-hud-panel');
+                if (hud && hud.classList.contains('is-open')) togglePhotoHud();
+                closeSpecialtyDrawer();
+            }
+        });
+
+        // --- Clean Hash-Free Smooth Navigation ---
+        function scrollToSection(targetId) {
+            if (!targetId || targetId === 'top') {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                const section = document.getElementById(targetId);
+                if (section) {
+                    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+            if (window.location.hash) {
+                history.replaceState(null, '', window.location.pathname + window.location.search);
+            }
+        }
+
+        document.querySelectorAll('[data-scroll-to]').forEach(el => {
+            el.addEventListener('click', (e) => {
+                e.preventDefault();
+                scrollToSection(el.dataset.scrollTo);
+            });
+            el.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    if (el.classList.contains('mobile-link') && mobileMenu && !mobileMenu.classList.contains('translate-x-full')) {
+                        toggleMenu();
+                    }
+                    scrollToSection(el.dataset.scrollTo);
+                }
+            });
+        });
+
+        // Strip any incoming # or #section hash from the URL bar
+        function stripUrlHash() {
+            if (window.location.hash) {
+                const targetId = window.location.hash.slice(1);
+                if (targetId) {
+                    const section = document.getElementById(targetId);
+                    if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+                history.replaceState(null, '', window.location.pathname + window.location.search);
+            }
+        }
+        window.addEventListener('load', stripUrlHash);
+        window.addEventListener('hashchange', stripUrlHash);
     </script>
 </body>
 
