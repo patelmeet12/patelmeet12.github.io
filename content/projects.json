@@ -1,0 +1,255 @@
+[
+  {
+    "category": "ios",
+    "name": "IdLog",
+    "links": [
+      "https://apps.apple.com/ca/app/idlog/id6747717284"
+    ],
+    "slug": "idlog",
+    "tech": "SwiftUI",
+    "domain": "Utilities"
+  },
+  {
+    "category": "flutter",
+    "name": "Fingertips App",
+    "links": [
+      "https://apps.apple.com/in/app/fingertips-by-touchstone/id6783855350",
+      "https://play.google.com/store/apps/details?id=com.touchstonepartners.fingertips"
+    ],
+    "slug": "fingertips-app",
+    "tech": "Dart",
+    "domain": "Legal management",
+    "unavailableLinks": [
+      "https://play.google.com/store/apps/details?id=com.touchstonepartners.fingertips"
+    ]
+  },
+  {
+    "category": "flutter",
+    "name": "Angel Reward",
+    "links": [
+      "https://apps.apple.com/us/app/angel-rewards/id6463803848",
+      "https://play.google.com/store/apps/details?id=com.mobile.angelreward"
+    ],
+    "slug": "angel-reward",
+    "tech": "Dart",
+    "domain": "Lifestyle & rewards"
+  },
+  {
+    "category": "ios",
+    "name": "Formzi",
+    "links": [
+      "https://apps.apple.com/in/app/formzi/id1192981423"
+    ],
+    "slug": "formzi",
+    "tech": "Swift",
+    "domain": "Data collection"
+  },
+  {
+    "category": "ios",
+    "name": "Polstrat Cadre",
+    "links": [
+      "https://apps.apple.com/us/app/polstrat-cadre-app/id6739358828"
+    ],
+    "slug": "polstrat-cadre",
+    "tech": "Swift",
+    "domain": "Management"
+  },
+  {
+    "category": "flutter",
+    "name": "Neuro Physio Rx",
+    "links": [
+      "https://apps.apple.com/in/app/neuro-physio-rx/id6478271730",
+      "https://play.google.com/store/apps/details?id=com.app.neurophysiorx"
+    ],
+    "slug": "neuro-physio-rx",
+    "tech": "Dart",
+    "domain": "Healthcare"
+  },
+  {
+    "category": "react",
+    "name": "ShoppyWhere",
+    "links": [
+      "https://apps.apple.com/it/app/shoppywhere/id6639615044",
+      "https://play.google.com/store/apps/details?id=com.shoppywhere"
+    ],
+    "slug": "shoppywhere",
+    "tech": "JS",
+    "domain": "E-commerce"
+  },
+  {
+    "category": "react",
+    "name": "K-Go",
+    "links": [
+      "https://apps.apple.com/us/app/k-go-book-a-ride/id1488105887",
+      "https://play.google.com/store/apps/details?id=com.kgodriver"
+    ],
+    "slug": "k-go",
+    "tech": "JS",
+    "domain": "Transport"
+  },
+  {
+    "category": "flutter",
+    "name": "DiNGr",
+    "links": [
+      "https://apps.apple.com/us/app/dingr/id6499414611",
+      "https://play.google.com/store/apps/details?id=com.app.dingr"
+    ],
+    "slug": "dingr",
+    "tech": "Dart",
+    "domain": "Social"
+  },
+  {
+    "category": "flutter",
+    "name": "Tradeasia",
+    "links": [
+      "https://apps.apple.com/sk/app/tradeasia/id6478198700",
+      "https://play.google.com/store/apps/details?id=com.app.btwob"
+    ],
+    "slug": "tradeasia",
+    "tech": "Dart",
+    "domain": "B2B"
+  },
+  {
+    "category": "ios",
+    "name": "Stable Hub",
+    "links": [
+      "https://apps.apple.com/az/app/stable-hub/id1556437401"
+    ],
+    "slug": "stable-hub",
+    "tech": "Swift",
+    "domain": "Equestrian"
+  },
+  {
+    "category": "flutter",
+    "name": "One Dish",
+    "links": [
+      "https://apps.apple.com/us/app/one-dis/id6757359650",
+      "https://play.google.com/store/apps/details?id=com.droidnext.localchef"
+    ],
+    "slug": "one-dish",
+    "tech": "Dart",
+    "domain": "Food & drink"
+  },
+  {
+    "category": "react",
+    "name": "Malpack Toolbox",
+    "links": [
+      "https://apps.apple.com/gh/app/malpack-toolbox/id6477567834",
+      "https://play.google.com/store/apps/details?id=com.app.malpack"
+    ],
+    "slug": "malpack-toolbox",
+    "tech": "JS",
+    "domain": "Tools"
+  },
+  {
+    "category": "ios",
+    "name": "LittleSouls",
+    "links": [
+      "https://apps.apple.com/ca/app/littlesouls/id1553078697"
+    ],
+    "slug": "littlesouls",
+    "tech": "Swift",
+    "domain": "Charity",
+    "unavailableLinks": [
+      "https://apps.apple.com/ca/app/littlesouls/id1553078697"
+    ]
+  },
+  {
+    "category": "ios",
+    "name": "MindMapping",
+    "links": [
+      "https://apps.apple.com/us/app/mindmapping-resilience/id1626979283"
+    ],
+    "slug": "mindmapping",
+    "tech": "Swift",
+    "domain": "Productivity",
+    "unavailableLinks": [
+      "https://apps.apple.com/us/app/mindmapping-resilience/id1626979283"
+    ]
+  },
+  {
+    "category": "ios",
+    "name": "Cintona",
+    "links": [
+      "https://apps.apple.com/in/app/cintona/id1554648094"
+    ],
+    "slug": "cintona",
+    "tech": "Swift",
+    "domain": "Business"
+  },
+  {
+    "category": "ios",
+    "name": "Travel Wallet",
+    "links": [
+      "https://apps.apple.com/in/app/travel-wallet-app/id1569577459"
+    ],
+    "slug": "travel-wallet",
+    "tech": "Swift",
+    "domain": "Finance"
+  },
+  {
+    "category": "ios",
+    "name": "Doggy Date",
+    "links": [
+      "https://apps.apple.com/ca/app/doggy-date-by-dog-days/id1462254114"
+    ],
+    "slug": "doggy-date",
+    "tech": "Swift",
+    "domain": "Social",
+    "unavailableLinks": [
+      "https://apps.apple.com/ca/app/doggy-date-by-dog-days/id1462254114"
+    ]
+  },
+  {
+    "category": "ios",
+    "name": "Nazaray",
+    "links": [
+      "https://apps.apple.com/in/app/nazaray/id6443620350"
+    ],
+    "slug": "nazaray",
+    "tech": "Swift",
+    "domain": "Lifestyle",
+    "unavailableLinks": [
+      "https://apps.apple.com/in/app/nazaray/id6443620350"
+    ]
+  },
+  {
+    "category": "ios",
+    "name": "Added Food",
+    "links": [
+      "https://apps.apple.com/us/app/added-food-delivery/id1626500994"
+    ],
+    "slug": "added-food",
+    "tech": "Swift",
+    "domain": "Food delivery",
+    "unavailableLinks": [
+      "https://apps.apple.com/us/app/added-food-delivery/id1626500994"
+    ]
+  },
+  {
+    "category": "ios",
+    "name": "Added Driver",
+    "links": [
+      "https://apps.apple.com/us/app/added-driver/id1626500465"
+    ],
+    "slug": "added-driver",
+    "tech": "Swift",
+    "domain": "Logistics",
+    "unavailableLinks": [
+      "https://apps.apple.com/us/app/added-driver/id1626500465"
+    ]
+  },
+  {
+    "category": "ios",
+    "name": "Added Restaurant",
+    "links": [
+      "https://apps.apple.com/us/app/added-restaurant/id1626786117"
+    ],
+    "slug": "added-restaurant",
+    "tech": "Swift",
+    "domain": "Business",
+    "unavailableLinks": [
+      "https://apps.apple.com/us/app/added-restaurant/id1626786117"
+    ]
+  }
+]

@@ -1,0 +1,110 @@
+{
+  "note": "Local lab measurements; methods differ and simulated mobile blocking time varied substantially. No field INP or deployed score is claimed.",
+  "measurements": [
+    {
+      "report": "lighthouse-mobile.json",
+      "lighthouseVersion": "12.8.2",
+      "fetchTime": "2026-12-16T15:25:44.029Z",
+      "method": "simulate",
+      "formFactor": "mobile",
+      "scores": {
+        "performance": 68,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": {
+          "value": 1316.19025,
+          "display": "1.3\u00a0s"
+        },
+        "largest-contentful-paint": {
+          "value": 1662.9521999999997,
+          "display": "1.7\u00a0s"
+        },
+        "total-blocking-time": {
+          "value": 3865.28585,
+          "display": "3,870\u00a0ms"
+        },
+        "cumulative-layout-shift": {
+          "value": 0,
+          "display": "0"
+        },
+        "speed-index": {
+          "value": 3944.7078042251524,
+          "display": "3.9\u00a0s"
+        }
+      }
+    },
+    {
+      "report": "lighthouse-mobile-devtools.json",
+      "lighthouseVersion": "12.8.2",
+      "fetchTime": "2026-12-16T15:27:43.464Z",
+      "method": "devtools",
+      "formFactor": "mobile",
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": {
+          "value": 1678.497,
+          "display": "1.7\u00a0s"
+        },
+        "largest-contentful-paint": {
+          "value": 1678.497,
+          "display": "1.7\u00a0s"
+        },
+        "total-blocking-time": {
+          "value": 4.45900000000006,
+          "display": "0\u00a0ms"
+        },
+        "cumulative-layout-shift": {
+          "value": 0,
+          "display": "0"
+        },
+        "speed-index": {
+          "value": 1901,
+          "display": "1.9\u00a0s"
+        }
+      }
+    },
+    {
+      "report": "lighthouse-desktop.json",
+      "lighthouseVersion": "12.8.2",
+      "fetchTime": "2026-12-16T15:26:14.935Z",
+      "method": "simulate",
+      "formFactor": "desktop",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": {
+          "value": 321.5455,
+          "display": "0.3\u00a0s"
+        },
+        "largest-contentful-paint": {
+          "value": 409.2364,
+          "display": "0.4\u00a0s"
+        },
+        "total-blocking-time": {
+          "value": 0,
+          "display": "0\u00a0ms"
+        },
+        "cumulative-layout-shift": {
+          "value": 0,
+          "display": "0"
+        },
+        "speed-index": {
+          "value": 321.5455,
+          "display": "0.3\u00a0s"
+        }
+      }
+    }
+  ]
+}

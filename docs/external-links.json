@@ -1,0 +1,282 @@
+{
+  "checkedAt": "2026-12-16T15:19:32.866Z",
+  "note": "HTTP reachability only; does not establish content ownership or availability in every country.",
+  "results": [
+    {
+      "url": "https://apps.apple.com/az/app/stable-hub/id1556437401",
+      "status": 200,
+      "finalUrl": "https://apps.apple.com/az/app/stable-hub/id1556437401",
+      "result": "reachable"
+    },
+    {
+      "url": "https://apps.apple.com/ca/app/doggy-date-by-dog-days/id1462254114",
+      "status": 404,
+      "finalUrl": "https://apps.apple.com/ca/app/doggy-date-by-dog-days/id1462254114",
+      "result": "review required"
+    },
+    {
+      "url": "https://apps.apple.com/ca/app/idlog/id6747717284",
+      "status": 200,
+      "finalUrl": "https://apps.apple.com/ca/app/idlog/id6747717284",
+      "result": "reachable"
+    },
+    {
+      "url": "https://apps.apple.com/ca/app/littlesouls/id1553078697",
+      "status": 404,
+      "finalUrl": "https://apps.apple.com/ca/app/littlesouls/id1553078697",
+      "result": "review required"
+    },
+    {
+      "url": "https://apps.apple.com/gh/app/malpack-toolbox/id6477567834",
+      "status": 200,
+      "finalUrl": "https://apps.apple.com/gh/app/trioworld-na/id6477567834",
+      "result": "reachable"
+    },
+    {
+      "url": "https://apps.apple.com/in/app/cintona/id1554648094",
+      "status": 200,
+      "finalUrl": "https://apps.apple.com/in/app/cintona/id1554648094",
+      "result": "reachable"
+    },
+    {
+      "url": "https://apps.apple.com/in/app/fingertips-by-touchstone/id6783855350",
+      "status": null,
+      "result": "unconfirmed",
+      "reason": "TypeError"
+    },
+    {
+      "url": "https://apps.apple.com/in/app/formzi/id1192981423",
+      "status": null,
+      "result": "unconfirmed",
+      "reason": "TypeError"
+    },
+    {
+      "url": "https://apps.apple.com/in/app/nazaray/id6443620350",
+      "status": 404,
+      "finalUrl": "https://apps.apple.com/in/app/nazaray/id6443620350",
+      "result": "review required"
+    },
+    {
+      "url": "https://apps.apple.com/in/app/neuro-physio-rx/id6478271730",
+      "status": 200,
+      "finalUrl": "https://apps.apple.com/in/app/neuro-physio-rx/id6478271730",
+      "result": "reachable"
+    },
+    {
+      "url": "https://apps.apple.com/in/app/travel-wallet-app/id1569577459",
+      "status": 200,
+      "finalUrl": "https://apps.apple.com/in/app/travel-wallet-app/id1569577459",
+      "result": "reachable"
+    },
+    {
+      "url": "https://apps.apple.com/it/app/shoppywhere/id6639615044",
+      "status": 200,
+      "finalUrl": "https://apps.apple.com/it/app/shoppywhere/id6639615044",
+      "result": "reachable"
+    },
+    {
+      "url": "https://apps.apple.com/sk/app/tradeasia/id6478198700",
+      "status": 200,
+      "finalUrl": "https://apps.apple.com/sk/app/tradeasia/id6478198700",
+      "result": "reachable"
+    },
+    {
+      "url": "https://apps.apple.com/us/app/added-driver/id1626500465",
+      "status": 404,
+      "finalUrl": "https://apps.apple.com/us/app/added-driver/id1626500465",
+      "result": "review required"
+    },
+    {
+      "url": "https://apps.apple.com/us/app/added-food-delivery/id1626500994",
+      "status": 404,
+      "finalUrl": "https://apps.apple.com/us/app/added-food-delivery/id1626500994",
+      "result": "review required"
+    },
+    {
+      "url": "https://apps.apple.com/us/app/added-restaurant/id1626786117",
+      "status": 404,
+      "finalUrl": "https://apps.apple.com/us/app/added-restaurant/id1626786117",
+      "result": "review required"
+    },
+    {
+      "url": "https://apps.apple.com/us/app/angel-rewards/id6463803848",
+      "status": 200,
+      "finalUrl": "https://apps.apple.com/us/app/angel-rewards/id6463803848",
+      "result": "reachable"
+    },
+    {
+      "url": "https://apps.apple.com/us/app/dingr/id6499414611",
+      "status": 200,
+      "finalUrl": "https://apps.apple.com/us/app/dingr/id6499414611",
+      "result": "reachable"
+    },
+    {
+      "url": "https://apps.apple.com/us/app/k-go-book-a-ride/id1488105887",
+      "status": 200,
+      "finalUrl": "https://apps.apple.com/us/app/k-go-book-a-ride/id1488105887",
+      "result": "reachable"
+    },
+    {
+      "url": "https://apps.apple.com/us/app/mindmapping-resilience/id1626979283",
+      "status": 404,
+      "finalUrl": "https://apps.apple.com/us/app/mindmapping-resilience/id1626979283",
+      "result": "review required"
+    },
+    {
+      "url": "https://apps.apple.com/us/app/one-dis/id6757359650",
+      "status": 200,
+      "finalUrl": "https://apps.apple.com/us/app/one-dis/id6757359650",
+      "result": "reachable"
+    },
+    {
+      "url": "https://apps.apple.com/us/app/polstrat-cadre-app/id6739358828",
+      "status": 200,
+      "finalUrl": "https://apps.apple.com/us/app/polstrat-cadre-app/id6739358828",
+      "result": "reachable"
+    },
+    {
+      "url": "https://certificate.hack2skill.com/verify/2026H2S06PWAHM-P00077",
+      "status": 200,
+      "finalUrl": "https://certificate.hack2skill.com/verify/2026H2S06PWAHM-P00077",
+      "result": "reachable"
+    },
+    {
+      "url": "https://developer.apple.com/app-store/review/guidelines/",
+      "status": 200,
+      "finalUrl": "https://developer.apple.com/app-store/review/guidelines/",
+      "result": "reachable"
+    },
+    {
+      "url": "https://developer.apple.com/documentation/swiftui",
+      "status": 200,
+      "finalUrl": "https://developer.apple.com/documentation/swiftui",
+      "result": "reachable"
+    },
+    {
+      "url": "https://docs.flutter.dev/resources/faq",
+      "status": 200,
+      "finalUrl": "https://docs.flutter.dev/resources/faq",
+      "result": "reachable"
+    },
+    {
+      "url": "https://firebase.google.com/docs/projects/learn-more",
+      "status": 200,
+      "finalUrl": "https://firebase.google.com/docs/projects/learn-more",
+      "result": "reachable"
+    },
+    {
+      "url": "https://github.com/patelmeet12",
+      "status": 200,
+      "finalUrl": "https://github.com/patelmeet12",
+      "result": "reachable"
+    },
+    {
+      "url": "https://github.com/patelmeet12/ClearAir-AI",
+      "status": 200,
+      "finalUrl": "https://github.com/patelmeet12/ClearAir-AI",
+      "result": "reachable"
+    },
+    {
+      "url": "https://github.com/patelmeet12/LegalLens-AI-Hackathon-Evaluation-Scorecard",
+      "status": 200,
+      "finalUrl": "https://github.com/patelmeet12/LegalLens-AI-Hackathon-Evaluation-Scorecard",
+      "result": "reachable"
+    },
+    {
+      "url": "https://github.com/patelmeet12/PlanoraAI",
+      "status": 200,
+      "finalUrl": "https://github.com/patelmeet12/PlanoraAI",
+      "result": "reachable"
+    },
+    {
+      "url": "https://github.com/patelmeet12/StadiumPilot-AI-FIFA-2026-Operations-Assistant",
+      "status": 200,
+      "finalUrl": "https://github.com/patelmeet12/StadiumPilot-AI-FIFA-2026-Operations-Assistant",
+      "result": "reachable"
+    },
+    {
+      "url": "https://medium.com/@patelmeet12",
+      "status": 403,
+      "finalUrl": "https://medium.com/@patelmeet12",
+      "result": "restricted / manual review"
+    },
+    {
+      "url": "https://play.google.com/store/apps/details?id=com.app.btwob",
+      "status": 200,
+      "finalUrl": "https://play.google.com/store/apps/details?id=com.app.btwob",
+      "result": "reachable"
+    },
+    {
+      "url": "https://play.google.com/store/apps/details?id=com.app.dingr",
+      "status": 200,
+      "finalUrl": "https://play.google.com/store/apps/details?id=com.app.dingr",
+      "result": "reachable"
+    },
+    {
+      "url": "https://play.google.com/store/apps/details?id=com.app.malpack",
+      "status": 200,
+      "finalUrl": "https://play.google.com/store/apps/details?id=com.app.malpack",
+      "result": "reachable"
+    },
+    {
+      "url": "https://play.google.com/store/apps/details?id=com.app.neurophysiorx",
+      "status": 200,
+      "finalUrl": "https://play.google.com/store/apps/details?id=com.app.neurophysiorx",
+      "result": "reachable"
+    },
+    {
+      "url": "https://play.google.com/store/apps/details?id=com.droidnext.localchef",
+      "status": 200,
+      "finalUrl": "https://play.google.com/store/apps/details?id=com.droidnext.localchef",
+      "result": "reachable"
+    },
+    {
+      "url": "https://play.google.com/store/apps/details?id=com.kgodriver",
+      "status": 200,
+      "finalUrl": "https://play.google.com/store/apps/details?id=com.kgodriver",
+      "result": "reachable"
+    },
+    {
+      "url": "https://play.google.com/store/apps/details?id=com.mobile.angelreward",
+      "status": 200,
+      "finalUrl": "https://play.google.com/store/apps/details?id=com.mobile.angelreward",
+      "result": "reachable"
+    },
+    {
+      "url": "https://play.google.com/store/apps/details?id=com.shoppywhere",
+      "status": 200,
+      "finalUrl": "https://play.google.com/store/apps/details?id=com.shoppywhere",
+      "result": "reachable"
+    },
+    {
+      "url": "https://play.google.com/store/apps/details?id=com.touchstonepartners.fingertips",
+      "status": 404,
+      "finalUrl": "https://play.google.com/store/apps/details?id=com.touchstonepartners.fingertips",
+      "result": "review required"
+    },
+    {
+      "url": "https://teams.live.com/l/invite/FEAJntj2DbZhBCcKgQ",
+      "status": 200,
+      "finalUrl": "https://teams.live.com/dl/launcher/launcher.html?url=%2F_%23%2Fl%2Finvite%2FFEAJntj2DbZhBCcKgQ&type=invite&deeplinkId=b7efe112-bec2-4b8c-beb6-3bc2c7eb5285&directDl=true&msLaunch=true&enableMobilePage=true",
+      "result": "reachable"
+    },
+    {
+      "url": "https://www.linkedin.com/in/patelmeet12",
+      "status": 999,
+      "finalUrl": "https://www.linkedin.com/in/patelmeet12",
+      "result": "restricted / manual review"
+    },
+    {
+      "url": "https://www.upwork.com/freelancers/~0167ccc74d85c427a1?mp_source=share",
+      "status": 403,
+      "finalUrl": "https://www.upwork.com/freelancers/~0167ccc74d85c427a1?mp_source=share",
+      "result": "restricted / manual review"
+    },
+    {
+      "url": "https://x.com/patelmeet_12",
+      "status": 200,
+      "finalUrl": "https://x.com/patelmeet_12",
+      "result": "reachable"
+    }
+  ]
+}
