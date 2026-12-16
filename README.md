@@ -29,6 +29,7 @@ npm run test:e2e    # Browser behavior, viewport and automated accessibility che
 | `content/articles.mjs` | Original articles, categories and reference links |
 | `scripts/templates.mjs` | Reusable static HTML layouts, sections, cards, metadata and JSON-LD |
 | `assets/css/style.css` | Shared tokens, dark/light themes, responsive layouts and reduced-motion rules |
+| `assets/css/motion.css`, `assets/js/motion.js` | Shared scroll reveals, staggered entrances, interaction effects, reading progress and saved animation controls |
 | `assets/js/model.js` | Pure estimate, campaign and email-draft logic |
 | `assets/js/app.js` | Navigation, filters, form steps, calculator, consent, analytics and portrait interaction |
 | `scripts/build.mjs` | Generates indexable pages, optimizes original portrait/certificate, creates a clean deployable `dist/` |
@@ -53,3 +54,5 @@ The build writes generated HTML to the repository root **and** to `dist/`, prese
 Edit the public configuration in `content/site.mjs`, then rebuild. It supports a public form endpoint, HTTPS booking/WhatsApp URLs, a real résumé asset, GA4 **or** GTM, Clarity, Google/Bing verification and approved currency-specific pricing. Never put private credentials in this file. Missing integrations remain hidden or use an honest email/custom-quote fallback.
 
 See [MARKETING.md](MARKETING.md), [SEO.md](SEO.md), [DEPLOYMENT.md](DEPLOYMENT.md), [TESTING.md](TESTING.md), [docs/AUDIT.md](docs/AUDIT.md) and [docs/DELIVERY.md](docs/DELIVERY.md) for setup, evidence and remaining configuration.
+
+Site-wide motion is documented in [docs/MOTION.md](docs/MOTION.md). The footer’s “Pause animations” control saves a device preference. System reduced motion always takes priority; page content remains available without scripts.

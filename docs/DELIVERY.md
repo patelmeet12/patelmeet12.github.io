@@ -2,6 +2,8 @@
 
 16 December 2026 · feature branch: `feature/marketing-website-upgrade` · baseline: `7f616e0`
 
+This report records the initial upgrade before its upload to `develop`. The later site-wide animation work and current motion-specific measurements are documented in [MOTION.md](MOTION.md).
+
 ## 1. Existing website audit
 
 The repository contained one 195,230-byte HTML file, existing portrait/social/certificate images, unused placeholder JPEGs and no README, framework, build tools, tests or CI. Existing sections were navigation, hero, about, skills/Upwork metrics, certification, projects and footer/contact. The email form only opened a mail client. Runtime Tailwind, unused Marked and icon/font CDNs, an artificial preloader, perpetual cursor animation, tiny labels, incomplete modal focus and missing dedicated SEO routes were the main issues. See AUDIT.md for the inventory and implementation plan.

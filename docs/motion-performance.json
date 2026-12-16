@@ -1,0 +1,32 @@
+{
+  "lighthouseVersion": "12.8.2",
+  "measuredAt": "2026-12-16T17:14:48.906Z",
+  "url": "http://127.0.0.1:4173/",
+  "mode": "mobile",
+  "throttlingMethod": "devtools",
+  "scores": {
+    "performance": 95,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+  },
+  "metrics": {
+    "largest-contentful-paint": {
+      "value": 2310.152,
+      "display": "2.3\u00a0s"
+    },
+    "total-blocking-time": {
+      "value": 49.952999999999975,
+      "display": "50\u00a0ms"
+    },
+    "cumulative-layout-shift": {
+      "value": 0,
+      "display": "0"
+    },
+    "speed-index": {
+      "value": 2534,
+      "display": "2.5\u00a0s"
+    }
+  },
+  "note": "Local production build with animations enabled; lab results are not production guarantees or field INP."
+}

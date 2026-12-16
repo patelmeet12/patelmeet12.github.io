@@ -2,6 +2,10 @@
 
 All results apply to the local production build on 16 December 2026. No deployed production audit, live provider receipt, physical device or manual screen-reader certification is claimed.
 
+The subsequent site-wide animation change is documented in [docs/MOTION.md](docs/MOTION.md), with its own motion tests and [measured mobile performance](docs/motion-performance.json). The original Lighthouse JSON reports below remain historical records of the initial upgrade.
+
+Current animated build: **39 browser tests passed** (32 existing plus 7 motion checks), **7 unit tests passed**, build/type checking passed, and static validation checked **822** local links and asset references. Motion checks include pointer-safe pause controls, preference persistence, live reduced-motion changes, section entrances, shared detail routes, reading progress, unsupported-browser fallback and touch-device behavior.
+
 ## Reproduce
 
 ```sh
