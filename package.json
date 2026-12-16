@@ -1,0 +1,25 @@
+{
+  "name": "meet-patel-portfolio",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "lint": "node scripts/check.mjs",
+    "typecheck": "tsc -p jsconfig.json",
+    "test": "node --test tests/unit.test.mjs",
+    "test:e2e": "playwright test",
+    "check": "npm run lint && npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "axe-core": "^4.11.0",
+    "lighthouse": "^12.8.2",
+    "sharp": "^0.34.5",
+    "typescript": "^5.9.3"
+  }
+}
