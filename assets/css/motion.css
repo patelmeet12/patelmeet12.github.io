@@ -1,0 +1,142 @@
+/* Shared motion layer. Every page remains fully visible without JavaScript. */
+:root {
+  --motion-ease: cubic-bezier(.22, 1, .36, 1);
+  --motion-fast: 220ms;
+  --motion-base: 420ms;
+}
+
+.reading-progress {
+  display: none;
+  position: fixed;
+  inset: 0 0 auto;
+  height: 3px;
+  z-index: 100;
+  background: linear-gradient(90deg, var(--accent-strong), var(--accent));
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+.motion-enabled .reading-progress { display: block; }
+.motion-enabled .site-header { transition: box-shadow var(--motion-base) ease; }
+.motion-enabled .site-header.is-scrolled { box-shadow: 0 8px 32px #00000014; }
+
+.hero, .detail-hero, .closing-cta { position: relative; isolation: isolate; }
+.hero::before, .detail-hero::before, .closing-cta::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 6% 0 auto 20%;
+  height: min(500px, 75%);
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--accent) 9%, transparent), transparent 68%);
+  opacity: .7;
+}
+.detail-hero::before, .closing-cta::before { inset-inline: 0; height: 100%; }
+.motion-enabled [data-motion-scene]::before {
+  animation: ambient-drift 16s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+.motion-enabled [data-motion-scene].is-scene-visible::before { animation-play-state: running; }
+.motion-enabled .portrait-stage.is-scene-visible .orbit-one { animation: orbit-breathe 9s ease-in-out infinite; }
+.motion-enabled .portrait-stage:not(.is-scene-visible) :is(.floating-stack, .floating-note) { animation-play-state: paused; }
+
+.motion-enabled #navigation a { position: relative; }
+.motion-enabled #navigation a::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 6px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--motion-base) var(--motion-ease);
+}
+.motion-enabled #navigation a:is(:hover, :focus-visible)::after { transform: scaleX(1); }
+.motion-enabled .button { position: relative; overflow: hidden; isolation: isolate; }
+.motion-enabled .button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 15%, #ffffff28 45%, transparent 75%);
+  transform: translateX(-150%);
+  transition: transform 650ms var(--motion-ease);
+}
+.motion-enabled .button:is(:hover, :focus-visible)::after { transform: translateX(150%); }
+.motion-enabled :is(.icon-button .icon, .service-icon, .credential-symbol, .details-plus) {
+  transition: transform var(--motion-base) var(--motion-ease);
+}
+.motion-enabled .icon-button:is(:hover, :focus-visible) .icon { transform: rotate(-10deg) scale(1.08); }
+.motion-enabled #theme-toggle:active .icon { transform: rotate(60deg) scale(.88); }
+.motion-enabled :is(.service-card, .ai-card):is(:hover, :focus-within) .service-icon { transform: translateY(-4px) rotate(-5deg); }
+.motion-enabled .certificate-card:is(:hover, :focus-within) .credential-symbol { transform: rotate(-8deg) scale(1.06); }
+
+@media (hover: hover) and (pointer: fine) {
+  .motion-enabled :is(.ai-card, .article-card, .portfolio-card, .engagement-card, .certificate-card) {
+    transition: translate var(--motion-base) var(--motion-ease), border-color var(--motion-fast) ease, box-shadow var(--motion-base) ease;
+  }
+  .motion-enabled :is(.ai-card, .article-card, .portfolio-card, .engagement-card, .certificate-card):is(:hover, :focus-within) {
+    translate: 0 -5px;
+    border-color: var(--accent);
+    box-shadow: 0 16px 35px #0000000d;
+  }
+  .motion-enabled .project-screen-preview img { transition: transform 650ms var(--motion-ease); }
+  .motion-enabled .featured-card:is(:hover, :focus-within) .project-screen-preview img:first-child { transform: rotate(-4deg) translateY(-5px); }
+  .motion-enabled .featured-card:is(:hover, :focus-within) .project-screen-preview img + img { transform: rotate(4deg) translateY(10px); }
+}
+
+.motion-enabled details[open] > p { animation: details-enter 320ms var(--motion-ease); }
+.motion-enabled dialog[open] { animation: dialog-enter 280ms var(--motion-ease); }
+.motion-enabled dialog[open]::backdrop { animation: backdrop-enter 250ms ease-out; }
+.motion-enabled #navigation.is-open { animation: navigation-enter 260ms var(--motion-ease); }
+.motion-enabled .choice { transition: border-color var(--motion-fast) ease; }
+.motion-enabled .choice .icon { transition: opacity var(--motion-fast) ease, transform var(--motion-fast) var(--motion-ease); }
+.motion-enabled .choice:not(:has(:checked)) .icon { transform: scale(.65); }
+.motion-enabled .choice:has(:checked) .icon { transform: scale(1); }
+.motion-enabled #estimate-bar { transition: width var(--motion-base) var(--motion-ease); }
+.motion-enabled :is(.portrait-hud, #email-fallback:not([hidden]), #copy-enquiry:not([hidden])) { animation: details-enter 280ms var(--motion-ease); }
+.motion-enabled .related-links a, .motion-enabled .about-links a { transition: translate var(--motion-fast) var(--motion-ease); }
+.motion-enabled .related-links a:hover, .motion-enabled .about-links a:hover { translate: 0 -2px; }
+.footer-bottom > div { flex-wrap: wrap; }
+#motion-toggle { white-space: nowrap; }
+#motion-toggle:disabled { opacity: 1; cursor: default; text-decoration: none; }
+
+/* No ambient loops on touch devices, data-saving connections or low-core devices. */
+:root[data-motion-quality="subtle"] [data-motion-scene]::before { animation: none; }
+:root[data-motion-quality="subtle"] .portrait-stage .orbit-one { animation: none; }
+.motion-page-hidden *, .motion-page-hidden *::before, .motion-page-hidden *::after { animation-play-state: paused !important; }
+
+/* A saved pause applies before the page's main script runs. */
+:root[data-motion="paused"], :root[data-motion="reduced"] { scroll-behavior: auto; }
+:root[data-motion="paused"] *, :root[data-motion="paused"] *::before, :root[data-motion="paused"] *::after,
+:root[data-motion="reduced"] *, :root[data-motion="reduced"] *::before, :root[data-motion="reduced"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+@keyframes ambient-drift {
+  from { transform: translate3d(-2%, 0, 0) scale(.97); }
+  to { transform: translate3d(2%, 3%, 0) scale(1.04); }
+}
+@keyframes orbit-breathe {
+  0%, 100% { opacity: .3; }
+  50% { opacity: .65; }
+}
+@keyframes details-enter {
+  from { opacity: .7; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes dialog-enter {
+  from { opacity: .75; transform: translateY(12px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes backdrop-enter { from { opacity: .5; } to { opacity: 1; } }
+@keyframes navigation-enter {
+  from { opacity: .8; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reading-progress { display: none !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

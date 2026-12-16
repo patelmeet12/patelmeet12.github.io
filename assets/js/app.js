@@ -1,4 +1,5 @@
 import { estimateScope, scopeSummary, safeCampaign, emailDraft } from './model.js';
+import { initMotion } from './motion.js';
 
 /** @returns {any} */
 const $ = selector => document.querySelector(selector);
@@ -116,7 +117,7 @@ if (portrait) {
   const finePointer = matchMedia('(pointer: fine)');
   let frame = 0;
   portrait.addEventListener('pointermove', event => {
-    if (!finePointer.matches || reducedMotion.matches || navigator.hardwareConcurrency < 4) return;
+    if (!finePointer.matches || reducedMotion.matches || navigator.hardwareConcurrency < 4 || document.documentElement.dataset.motion === 'paused') return;
     const bounds = portrait.getBoundingClientRect();
     const x = (event.clientX - bounds.left) / bounds.width - 0.5;
     const y = (event.clientY - bounds.top) / bounds.height - 0.5;
@@ -127,6 +128,7 @@ if (portrait) {
   portrait.addEventListener('pointerleave', resetTilt);
   reducedMotion.addEventListener('change', resetTilt);
   document.addEventListener('visibilitychange', resetTilt);
+  document.addEventListener('portfolio:motionchange', resetTilt);
   $('#photo-hud-toggle').addEventListener('click', () => {
     const panel = $('#photo-hud-panel'); panel.hidden = !panel.hidden;
     $('#photo-hud-toggle').setAttribute('aria-expanded', String(!panel.hidden));
@@ -145,6 +147,7 @@ if (projectCards.length) {
     $('#project-count').textContent = `${matching.length} ${matching.length === 1 ? 'project' : 'projects'} · ${Math.min(matching.length, showAll ? matching.length : 6)} shown`;
     more.hidden = showAll || matching.length <= 6;
     more.textContent = `Show all ${matching.length} projects`;
+    document.dispatchEvent(new CustomEvent('portfolio:contentchange', { detail: { container: $('.portfolio-grid'), kind: 'cards' } }));
   }
   $$('[data-filter]').forEach(button => button.addEventListener('click', () => {
     category = button.dataset.filter; showAll = false;
@@ -182,7 +185,8 @@ function wizard(form, selector, previous, next, progress, submit = null) {
     if (focus) {
       const legend = steps[step].querySelector('legend');
       legend.tabIndex = -1; legend.focus({ preventScroll: true });
-      steps[step].scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'nearest' });
+      steps[step].scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.motion === 'paused' ? 'instant' : 'smooth', block: 'nearest' });
+      document.dispatchEvent(new CustomEvent('portfolio:contentchange', { detail: { container: steps[step], kind: 'step' } }));
     }
   }
   function validCurrent() {
@@ -328,3 +332,5 @@ if ($('#share-article')) $('#share-article').addEventListener('click', async () 
     else { await navigator.clipboard.writeText(url); $('#share-status').textContent = 'Article link copied.'; }
   } catch (error) { if (error.name !== 'AbortError') $('#share-status').textContent = 'Sharing is unavailable. Copy the address from your browser.'; }
 });
+
+initMotion();

@@ -38,7 +38,7 @@ for (const file of files.filter(f=>f.endsWith('.html'))) {
     } catch {errors.push(`${file}: missing local destination ${url}`);}
   }
 }
-for(const file of ['assets/js/app.js','assets/js/model.js','assets/js/theme.js','scripts/templates.mjs','scripts/build.mjs','scripts/serve.mjs']) {
+for(const file of ['assets/js/app.js','assets/js/motion.js','assets/js/model.js','assets/js/theme.js','scripts/templates.mjs','scripts/build.mjs','scripts/serve.mjs']) {
  const r=spawnSync(process.execPath,['--check',file],{encoding:'utf8'});if(r.status!==0)errors.push(r.stderr);
 }
 if(errors.length){console.error(errors.join('\n'));process.exit(1);}

@@ -126,6 +126,8 @@ for (const route of routes) test(`static page, metadata and WCAG automated scan:
  await page.addScriptTag({content:axe});
  // Render deferred sections for a complete document scan, including offscreen controls.
  await page.addStyleTag({content:'main>.section{content-visibility:visible!important}'});
+ // Color/semantics are checked at the settled state; motion behavior has its own tests.
+ await page.evaluate(() => Promise.all(document.getAnimations().filter(animation => animation.effect?.getTiming().iterations !== Infinity).map(animation => animation.finished.catch(() => {}))));
  for(const theme of ['dark','light']) {
   await page.locator('html').evaluate((el,t)=>el.setAttribute('data-theme',t),theme);
   const violations=await page.evaluate(async()=>{const r=await window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa','wcag22aa']}});return r.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target)}));});
