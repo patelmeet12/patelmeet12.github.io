@@ -2,7 +2,7 @@
 
 ## Current state
 
-The production origin remains `https://patelmeet12.github.io`. No custom domain, publish action, push, merge, release or GitHub Pages setting was changed. Work is on `feature/marketing-website-upgrade` for review. The remote default branch is `main`; the local starting branch was `develop`.
+GitHub Pages publishes the root of `main`. The custom domain is `meetpatel.cv`. Validation on `develop` does not change production.
 
 ## Build and review
 
@@ -31,15 +31,12 @@ If the owner later chooses GitHub Actions as the Pages source, add a separately 
 - Use HTTPS for configured providers and links. GitHub Pages controls response headers and TLS; the project does not claim server-side header enforcement.
 - The preview server supports gzip to resemble compressed static hosting. Production compression/cache behavior is controlled by GitHub Pages and should be measured again after deployment.
 
-## Future custom domain
+## Custom domain
 
-Only after confirming ownership and approval:
-
-1. Add the actual domain in repository Pages settings and configure its DNS according to current GitHub documentation.
-2. Put that approved domain in a root `CNAME` and ensure the deployment includes it. No CNAME is currently created.
-3. Update `site.url`, keep the correct base path, rebuild and review canonical/OG/sitemap URLs.
-4. Verify DNS/TLS and enable Enforce HTTPS after the certificate is ready.
-5. Verify the new Search Console property, resubmit the sitemap and check redirects and direct detail-page visits.
+1. Verify ownership at https://github.com/settings/pages using GitHub's TXT record.
+2. Publish the root CNAME on main and confirm `meetpatel.cv` in repository Settings → Pages. Keep content/site.mjs in sync with CNAME.
+3. Replace parking records at the apex with four A records, one each for 185.199.108.153, 185.199.109.153, 185.199.110.153 and 185.199.111.153. Set www to a single CNAME targeting patelmeet12.github.io. Preserve mail and verification records.
+4. Check both hosts, enable Enforce HTTPS when available and submit https://meetpatel.cv/sitemap.xml to Search Console.
 
 ## Owner configuration before public release
 

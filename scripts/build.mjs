@@ -20,6 +20,10 @@ for (const [key,pattern] of [['ga4',/^G-[A-Z0-9]+$/],['gtm',/^GTM-[A-Z0-9]+$/],[
 if (site.analytics.ga4 && site.analytics.gtm) throw new Error('Configure GA4 directly OR through GTM to avoid duplicate events.');
 if (site.resumePath) await stat(resolve(root, site.resumePath.replace(/^\//,'')));
 
+if ((await readFile('CNAME', 'utf8')).trim() !== new URL(site.url).hostname) {
+  throw new Error('The GitHub Pages CNAME must match site.url.');
+}
+
 await mkdir('assets/fonts', {recursive:true});
 await sharp('profile.jpg').resize({width:460,withoutEnlargement:true}).webp({quality:82,effort:6}).toFile('assets/profile.webp');
 await sharp('promptwars_certificate.png').resize({width:1140,withoutEnlargement:true}).webp({quality:85,effort:6}).toFile('assets/certificate.webp');
@@ -45,7 +49,7 @@ await writeFile('docs/generated-files.json', JSON.stringify([...generated,'robot
 const dist = resolve(root, 'dist');
 await rm(dist, {recursive:true,force:true});
 await mkdir(dist, {recursive:true});
-for (const file of [...generated,'robots.txt','sitemap.xml','.nojekyll','og-preview.png','profile.jpg']) {
+for (const file of [...generated,'robots.txt','sitemap.xml','.nojekyll','CNAME','og-preview.png','profile.jpg']) {
   await mkdir(dirname(resolve(dist,file)), {recursive:true});
   await copyFile(file,resolve(dist,file));
 }
