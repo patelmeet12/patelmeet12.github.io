@@ -2,7 +2,7 @@
 export const site = {
   name: 'Meet Patel',
   title: 'Senior iOS, Flutter & Mobile App Developer',
-  url: 'https://patelmeet12.github.io',
+  url: 'https://meetpatel.cv',
   basePath: '', // e.g. '/portfolio' for a project site; leave empty for this user site.
   email: 'patelmeet0809@gmail.com',
   location: 'Ahmedabad, Gujarat, India',

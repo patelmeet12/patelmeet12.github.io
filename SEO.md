@@ -11,9 +11,9 @@
 
 ## Search Console and Bing
 
-1. Add the actual `https://patelmeet12.github.io/` URL-prefix property to Google Search Console. A domain property requires a domain you control; a GitHub-owned domain is not yours to verify with DNS.
+1. After HTTPS is active, add the `https://meetpatel.cv/` URL-prefix property to Google Search Console.
 2. Put the provided HTML-tag verification value into `site.verification.google`; for Bing use `site.verification.bing`. Rebuild and deploy before verifying. Never invent a token.
-3. Submit `https://patelmeet12.github.io/sitemap.xml` and inspect the home, a service, a case study and an article.
+3. Submit `https://meetpatel.cv/sitemap.xml` and inspect the home, a service, a case study and an article.
 4. Use the platforms’ rendered-page and structured-data tools after deployment. Local JSON parsing verifies syntax, not search eligibility or indexing.
 
 ## Custom domain and base path

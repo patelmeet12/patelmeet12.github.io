@@ -122,7 +122,7 @@ for (const width of [320,375,390,768,1024,1440,1920]) test(`responsive home has 
 
 for (const route of routes) test(`static page, metadata and WCAG automated scan: ${route}`,async({page})=>{
  const response=await page.goto(route);expect(response.status()).toBe(200);await expect(page.locator('h1')).toHaveCount(1);
- await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href',/^https:\/\/patelmeet12.github.io\//);
+ await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href',/^https:\/\/meetpatel\.cv\//);
  await page.addScriptTag({content:axe});
  // Render deferred sections for a complete document scan, including offscreen controls.
  await page.addStyleTag({content:'main>.section{content-visibility:visible!important}'});
