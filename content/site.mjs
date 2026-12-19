@@ -12,7 +12,7 @@ export const site = {
   resumePath: '',
   form: { endpoint: '', timeoutMs: 15000 }, // HTTPS JSON POST endpoint supporting CORS.
   analytics: { ga4: '', gtm: '', clarity: '' },
-  verification: { google: '', bing: '' },
+  verification: { google: 'zQuhrc0GDr3YjDPvQVQ0WD6gMSSTRTzNZwhstID_EQo', bing: '' },
   social: {
     LinkedIn: 'https://www.linkedin.com/in/patelmeet12',
     GitHub: 'https://github.com/patelmeet12',
