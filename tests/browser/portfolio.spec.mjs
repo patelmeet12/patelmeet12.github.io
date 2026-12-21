@@ -13,6 +13,10 @@ async function mockConfig(page,patch) {
   await route.fulfill({response,body:html});
  });
 }
+// Never send automated test enquiries to the live inbox.
+test.beforeEach(async ({context})=>{
+ await context.route('https://formspree.io/**', route=>route.abort());
+});
 async function fillEnquiry(page) {
  await page.locator('#contact-form [name=name]').fill('Test Visitor');
  await page.locator('#contact-form [name=email]').fill('visitor@example.test');
@@ -65,6 +69,7 @@ test('five-step scope builder transfers choices, supports currency and resets',a
  await page.locator('#estimate-reset').click();await expect(page.locator('#estimate-progress')).toHaveText('Step 1 of 5');await expect(page.locator('#enquiry-scope')).toHaveValue('');
 });
 test('contact validates visible steps, consent and never simulates delivery',async({page})=>{
+ await mockConfig(page,{form:{endpoint:'',timeoutMs:15000}});
  await page.goto('/');await page.locator('#contact-next').click();await expect(page.locator('#contact-progress')).toHaveText('Step 1 of 3');
  await fillEnquiry(page);await page.locator('#contact-submit').click();
  await expect(page.locator('#contact-status')).toContainText('No enquiry has been submitted');
@@ -142,6 +147,7 @@ test('all static text remains available without JavaScript',async({browser})=>{
 });
 
 test('multiple services are retained in the real email draft',async({page})=>{
+ await mockConfig(page,{form:{endpoint:'',timeoutMs:15000}});
  await page.goto('/');await fillEnquiry(page);
  await page.locator('#contact-back').click();await page.locator('[name=service]').selectOption(['flutter-app-development','backend-cloud-integration']);
  await page.locator('#contact-next').click();await page.locator('#contact-submit').click();
@@ -168,12 +174,12 @@ test('capture final desktop and mobile review previews',async({page})=>{
  await page.setViewportSize({width:390,height:1000});await page.screenshot({path:'docs/preview-mobile.png'});
 });
 
-for (const delivery of ['draft','rejected','accepted']) {
+for (const delivery of ['draft','rejected','challenge','accepted']) {
  test('analytics separates email intent and confirmed leads - '+delivery,async({page})=>{
   const endpoint=delivery==='draft'?'':'https://forms.example.test/submit';
   await mockConfig(page,{analytics:{ga4:'G-TEST123',gtm:'',clarity:''},form:{endpoint,timeoutMs:2000}});
   await page.route('https://www.googletagmanager.com/**',r=>r.fulfill({body:''}));
-  if(endpoint) await page.route(endpoint,r=>r.fulfill({status:delivery==='accepted'?200:503,json:{ok:delivery==='accepted'}}));
+  if(endpoint) await page.route(endpoint,r=>r.fulfill({status:delivery==='rejected'?503:200,json:delivery==='challenge'?{ok:false,errors:[{message:'Verification required'}]}:{ok:delivery==='accepted'}}));
   await page.goto('/?utm_source=linkedin&utm_medium=social&utm_campaign=portfolio',{referer:'https://example.org/private?secret=123'});
   await page.locator('#accept-analytics').click();
   await fillEnquiry(page);

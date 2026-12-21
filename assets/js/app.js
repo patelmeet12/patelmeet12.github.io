@@ -319,10 +319,15 @@ if (contact) {
     status.textContent = 'Sending your enquiry…';
     const controller = new AbortController(); const timeout = setTimeout(() => controller.abort(), config.form.timeoutMs);
     try {
-      const response = await fetch(config.form.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ ...data, consent: true, _subject: 'Portfolio project enquiry' }), signal: controller.signal, credentials: 'omit', referrerPolicy: 'no-referrer' });
-      if (!response.ok) throw new Error('provider');
+      const response = await fetch(config.form.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ ...data, consent: true, _subject: 'Portfolio project enquiry' }), signal: controller.signal, credentials: 'omit', referrerPolicy: 'origin' });
+      if (!response.ok || response.redirected) throw new Error('provider');
+      // A challenge or error page must never count as an accepted enquiry.
+      if (response.status !== 204) {
+        const result = await response.json();
+        if (result?.ok !== true || result.errors?.length || result.error) throw new Error('provider');
+      }
       status.textContent = 'Your enquiry was accepted by the form service. Thank you — Meet will review your project details and respond by email.';
-      track('generate_lead'); contact.reset(); contactWizard.reset(); openedAt = Date.now();
+      track('generate_lead'); contact.reset(); contactWizard.reset(); draft = ''; $('#email-fallback').removeAttribute('href'); started = false; openedAt = Date.now();
       $('#email-fallback').hidden = true; $('#copy-enquiry').hidden = true;
     } catch (error) {
       status.textContent = error.name === 'AbortError' ? 'The service took too long to respond. Delivery is unconfirmed. Your details are still here; use the email draft below or try again.' : 'The service could not confirm your enquiry. Your details are still here. Try again, or use the email draft below.';

@@ -8,9 +8,9 @@ No fabricated testimonials, ratings, delivery guarantees or unapproved rates are
 
 ## Contact form setup
 
-By default, the three-step form **prepares an email draft** for `patelmeet0809@gmail.com`. The visitor opens, reviews and sends it. An alternative copies the text. This website cannot confirm mailto delivery and never counts preparing a draft as `generate_lead`.
+The three-step form posts to [Formspree](https://formspree.io/forms/mbgyzqlg/submissions) for notification at `patelmeet0809@gmail.com`. Failed requests preserve the form and offer an email draft or copy option. Neither fallback counts as `generate_lead`.
 
-To receive direct submissions:
+To replace the submission endpoint:
 
 1. Create a form-provider account or your own server endpoint. Do not add a fake backend to GitHub Pages.
 2. Use a public HTTPS endpoint accepting JSON POST with CORS for the site origin. It must return a successful 2xx response only after accepting the enquiry; errors must return non-2xx. The default timeout is 15 seconds.
@@ -19,7 +19,7 @@ To receive direct submissions:
 5. Configure server-side validation, origin restrictions, rate limits, spam controls, authorized recipients, retention and provider-specific verification. Client honeypot/minimum completion time are friction, not a security boundary. Add a CAPTCHA only if the chosen provider requires it; none is configured here.
 6. Test a real submission in the owner’s account, check receipt, provider errors, timeouts and mobile behavior. Mocked browser tests verify the protocol but do not establish a working third-party account.
 
-The form retains values on errors and offers an email fallback. A 2xx response confirms provider acceptance, not email inbox delivery. No contact text is injected as HTML or sent to analytics.
+The form retains values on errors and offers an email fallback. The site requires an HTTP 204 or a successful JSON response with `ok: true` and no errors. Confirm inbox delivery separately. No contact text is injected as HTML or sent to analytics.
 
 ## Booking, WhatsApp and résumé
 
@@ -61,7 +61,7 @@ For GA4, **disable Enhanced Measurement** events (especially form interactions, 
 | `email_click` | Direct email link, excluding consultation CTAs and drafts |
 | `enquiry_copy` | Successful copy of enquiry text |
 | `enquiry_draft_click` | Prepared email link clicked, a key event counted once per session. Delivery is unknown. |
-| `generate_lead` | Key event counted per successful provider response. Inactive until a form endpoint is configured. |
+| `generate_lead` | Key event counted per successful provider response. Requires analytics consent. |
 | `whatsapp_click` | Configured floating WhatsApp CTA |
 | `portfolio_view` | Portfolio enters the viewport |
 | `project_estimate_complete` | Scope handed to enquiry |
