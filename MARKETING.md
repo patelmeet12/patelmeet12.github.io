@@ -50,7 +50,7 @@ The base range is multiplied by the platform factor, then selected feature range
 
 ## Analytics setup
 
-Configure `site.analytics.ga4` (`G-…`) **or** `gtm` (`GTM-…`), plus optional `clarity`. No IDs were provided. The build prevents simultaneous direct GA4 and GTM to avoid duplicate installations. The footer opens preferences when analytics are configured. Analytics load only after consent; Do Not Track and Global Privacy Control prevent loading. Rejection after loading reloads the page to stop tools.
+Configure `site.analytics.ga4` (`G-…`) **or** `gtm` (`GTM-…`), plus optional `clarity`. Production uses direct GA4 stream `G-957J2NXEEY` in [meetpatel.cv](https://analytics.google.com/analytics/web/#/a421695216p571218805/admin/events/hub). Enhanced Measurement is off. The build prevents simultaneous direct GA4 and GTM to avoid duplicate installations. The footer opens preferences when analytics are configured. Analytics load only after consent; Do Not Track and Global Privacy Control prevent loading. Rejection after loading reloads the page to stop tools.
 
 For GA4, **disable Enhanced Measurement** events (especially form interactions, site search and history-based page changes) in the stream. This implementation deliberately sends sanitized manual page/conversion events. For GTM, publish only audited tags that respect consent, do not read forms, do not infer ad consent and use sanitized `page_location`. Container administrators remain responsible for any newly added tag. For Clarity, use strict masking in the account and preserve `data-clarity-mask` on calculator, summary and enquiry; review masking with synthetic data before enabling.
 
@@ -58,14 +58,17 @@ For GA4, **disable Enhanced Measurement** events (especially form interactions, 
 | --- | --- |
 | `consultation_click` | Consultation CTA or arrange-by-email link |
 | `contact_form_start` | First form input |
-| `generate_lead` | Successful configured provider response only |
+| `email_click` | Direct email link, excluding consultation CTAs and drafts |
+| `enquiry_copy` | Successful copy of enquiry text |
+| `enquiry_draft_click` | Prepared email link clicked, a key event counted once per session. Delivery is unknown. |
+| `generate_lead` | Key event counted per successful provider response. Inactive until a form endpoint is configured. |
 | `whatsapp_click` | Configured floating WhatsApp CTA |
 | `portfolio_view` | Portfolio enters the viewport |
 | `project_estimate_complete` | Scope handed to enquiry |
 | `resume_download` | Configured résumé download |
 | `external_project_click` | Store or public source click |
 
-Payloads contain only event names, approved project identifiers and campaign codes. UTM source/medium/campaign accept 1–64 characters from letters, digits, underscore and hyphen. URL query strings are removed before optional providers load. Campaign codes are kept in sessionStorage only after consent. Never encode a person, email or confidential project in a campaign code. Form descriptions, budgets, names, country and contact data are never analytics fields.
+Custom event parameters use project identifiers and campaign codes. Page attribution uses the referring origin and excludes its path and query. UTM source/medium/campaign accept 1–64 characters from letters, digits, underscore and hyphen. URL query strings are removed before optional providers load. Campaign codes are kept in sessionStorage only after consent. Never encode a person, email or confidential project in a campaign code. Form descriptions, budgets, names, country and contact data are never analytics fields.
 
 ## Next marketing work
 

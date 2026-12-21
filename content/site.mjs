@@ -11,7 +11,7 @@ export const site = {
   whatsappUrl: '',
   resumePath: '',
   form: { endpoint: '', timeoutMs: 15000 }, // HTTPS JSON POST endpoint supporting CORS.
-  analytics: { ga4: '', gtm: '', clarity: '' },
+  analytics: { ga4: 'G-957J2NXEEY', gtm: '', clarity: '' },
   verification: { google: 'zQuhrc0GDr3YjDPvQVQ0WD6gMSSTRTzNZwhstID_EQo', bing: '' },
   social: {
     LinkedIn: 'https://www.linkedin.com/in/patelmeet12',

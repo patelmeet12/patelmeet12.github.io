@@ -49,7 +49,7 @@ const privacySignal = navigator.doNotTrack === '1' || /** @type {any} */(navigat
 if (privacySignal) consent = 'deny';
 const analyticsConfigured = Object.values(config.analytics).some(Boolean);
 const consentBanner = $('#consent-banner');
-const eventNames = new Set(['consultation_click', 'contact_form_start', 'generate_lead', 'whatsapp_click', 'portfolio_view', 'project_estimate_complete', 'resume_download', 'external_project_click']);
+const eventNames = new Set(['consultation_click', 'contact_form_start', 'email_click', 'enquiry_draft_click', 'enquiry_copy', 'generate_lead', 'whatsapp_click', 'portfolio_view', 'project_estimate_complete', 'resume_download', 'external_project_click']);
 let analyticsLoaded = false;
 
 function loadScript(src) { const script = document.createElement('script'); script.src = src; script.async = true; document.head.append(script); }
@@ -63,12 +63,23 @@ function loadAnalytics() {
     sessionStorage.setItem('meet-campaign', JSON.stringify(campaign));
   } catch { /* Storage may be unavailable. */ }
   const pageLocation = location.origin + location.pathname;
+  // Keep acquisition sources without forwarding referring paths or query strings.
+  let referrer = '';
+  try {
+    const source = new URL(document.referrer);
+    if (['https:', 'http:'].includes(source.protocol)) referrer = source.origin + '/';
+  } catch { /* Direct visit */ }
+  const attribution = {
+    ...(campaign.utm_source && { campaign_source: campaign.utm_source }),
+    ...(campaign.utm_medium && { campaign_medium: campaign.utm_medium }),
+    ...(campaign.utm_campaign && { campaign_name: campaign.utm_campaign })
+  };
   if (config.analytics.ga4) {
     browser.gtag = function () { browser.dataLayer.push(arguments); };
     browser.gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
     browser.gtag('js', new Date());
-    browser.gtag('config', config.analytics.ga4, { send_page_view: false, page_location: pageLocation, page_referrer: '', allow_google_signals: false, allow_ad_personalization_signals: false });
-    browser.gtag('event', 'page_view', { page_location: pageLocation, page_referrer: '', ...campaign });
+    browser.gtag('config', config.analytics.ga4, { send_page_view: false, page_location: pageLocation, page_referrer: referrer, ...attribution, allow_google_signals: false, allow_ad_personalization_signals: false });
+    browser.gtag('event', 'page_view', { page_location: pageLocation, page_referrer: referrer, ...attribution });
     loadScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(config.analytics.ga4)}`);
   }
   if (config.analytics.gtm) {
@@ -106,8 +117,12 @@ if (consentBanner) {
 }
 loadAnalytics();
 document.addEventListener('click', event => {
-  const link = event.target instanceof Element ? /** @type {HTMLElement} */ (event.target.closest('[data-track]')) : null;
-  if (link) track(link.dataset.track, link.dataset.projectId || '');
+  const link = event.target instanceof Element ? /** @type {HTMLElement} */ (event.target.closest('[data-track], a[href^="mailto:"]')) : null;
+  if (!link) return;
+  // Never pass mailto URLs or draft contents into Analytics.
+  if (link.id === 'email-fallback') track('enquiry_draft_click');
+  else if (link.dataset.track) track(link.dataset.track, link.dataset.projectId || '');
+  else track('email_click');
 });
 
 // Original perspective portrait, updated only while the pointer moves. No permanent render loop.
@@ -275,6 +290,7 @@ if (contact) {
   $('#copy-enquiry').addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(decodeURIComponent(draft.split('&body=')[1] || ''));
+      track('enquiry_copy');
       $('#contact-status').textContent = 'Enquiry copied. Paste it into an email to ' + config.email + ' and send it when ready.';
     } catch { $('#contact-status').textContent = 'Clipboard access is unavailable. Use the email draft link or select and copy your form details.'; }
   });

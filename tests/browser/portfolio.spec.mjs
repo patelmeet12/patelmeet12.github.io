@@ -87,6 +87,7 @@ test('provider rejection retains enquiry and exposes a real email fallback',asyn
  await expect(page.locator('#contact-form [name=email]')).toHaveValue('visitor@example.test');await expect(page.locator('#contact-submit')).toBeEnabled();
 });
 test('analytics makes no third-party requests with empty IDs',async({page})=>{
+ await mockConfig(page,{analytics:{ga4:'',gtm:'',clarity:''}});
  const requests=[];page.on('request',r=>{if(!r.url().startsWith('http://127.0.0.1'))requests.push(r.url());});
  await page.goto('/');await page.locator('#contact-form [name=name]').fill('Private person');expect(requests).toEqual([]);
  await expect(page.locator('#consent-banner')).toHaveCount(0);
@@ -166,3 +167,28 @@ test('capture final desktop and mobile review previews',async({page})=>{
  await page.screenshot({path:'docs/preview-desktop.png'});
  await page.setViewportSize({width:390,height:1000});await page.screenshot({path:'docs/preview-mobile.png'});
 });
+
+for (const delivery of ['draft','rejected','accepted']) {
+ test('analytics separates email intent and confirmed leads - '+delivery,async({page})=>{
+  const endpoint=delivery==='draft'?'':'https://forms.example.test/submit';
+  await mockConfig(page,{analytics:{ga4:'G-TEST123',gtm:'',clarity:''},form:{endpoint,timeoutMs:2000}});
+  await page.route('https://www.googletagmanager.com/**',r=>r.fulfill({body:''}));
+  if(endpoint) await page.route(endpoint,r=>r.fulfill({status:delivery==='accepted'?200:503,json:{ok:delivery==='accepted'}}));
+  await page.goto('/?utm_source=linkedin&utm_medium=social&utm_campaign=portfolio',{referer:'https://example.org/private?secret=123'});
+  await page.locator('#accept-analytics').click();
+  await fillEnquiry(page);
+  await page.locator('#contact-submit').click();
+  if(delivery==='accepted') await expect(page.locator('#contact-status')).toContainText('accepted by the form service');
+  else {
+   await expect(page.locator('#email-fallback')).toBeVisible();
+   await page.locator('#email-fallback').evaluate(a=>{a.addEventListener('click',e=>e.preventDefault());a.click();});
+  }
+  const commands=await page.evaluate(()=>window.dataLayer.map(entry=>Array.from(entry)));
+  const events=commands.filter(c=>c[0]==='event').map(c=>c[1]);
+  expect(events.filter(e=>e==='generate_lead')).toHaveLength(delivery==='accepted'?1:0);
+  expect(events.filter(e=>e==='enquiry_draft_click')).toHaveLength(delivery==='accepted'?0:1);
+  expect(events.filter(e=>e==='contact_form_start')).toHaveLength(1);
+  expect(commands.find(c=>c[0]==='config')[2]).toMatchObject({campaign_source:'linkedin',campaign_medium:'social',campaign_name:'portfolio',page_referrer:'https://example.org/'});
+  expect(JSON.stringify(commands)).not.toMatch(/Test Visitor|visitor@example|private|secret|mailto:|small product team/);
+ });
+}
