@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-import { site } from '../../content/site.mjs';
+import { site, services } from '../../content/site.mjs';
 import { home } from '../../scripts/templates.mjs';
 const axe=readFileSync('node_modules/axe-core/axe.min.js','utf8');
 const routes=['/','/services/ios-app-development/','/services/ai-app-development/','/work/neuro-physio-rx/','/lab/planora-ai/','/blog/','/blog/swiftui-vs-flutter/','/privacy/','/404.html'];
@@ -32,7 +32,7 @@ async function fillEnquiry(page) {
 test('navigation, real assets and theme persistence have no runtime errors',async({page})=>{
  const errors=[];page.on('pageerror',error=>errors.push(error.message));
  const bad=[];page.on('response',r=>{if(r.url().startsWith('http://127.0.0.1')&&r.status()>=400)bad.push(r.url());});
- await page.goto('/');await expect(page.locator('h1')).toContainText('Turning your ideas');
+ await page.goto('/');await expect(page.locator('h1')).toContainText('iOS and Flutter');
  await expect(page.locator('#hero-photo-card img')).toHaveJSProperty('naturalWidth',460);
  const before=await page.locator('html').getAttribute('data-theme');await page.locator('#theme-toggle').click();
  const after=await page.locator('html').getAttribute('data-theme');expect(after).not.toBe(before);
@@ -198,3 +198,32 @@ for (const delivery of ['draft','rejected','challenge','accepted']) {
   expect(JSON.stringify(commands)).not.toMatch(/Test Visitor|visitor@example|private|secret|mailto:|small product team/);
  });
 }
+
+test('service enquiries keep the chosen service and clean up the URL on mobile',async({page})=>{
+ await page.setViewportSize({width:360,height:800});
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.goto('/services/flutter-app-development/');
+ await page.locator('#reject-analytics').click();
+ await page.locator('.detail-hero .hero-buttons a').first().click();
+ await expect(page).toHaveURL(/\/#contact$/);
+ await expect(page.locator('#contact-form [name=service]')).toHaveValues(['flutter-app-development']);
+ await page.goto('/lab/legallens-ai/');
+ await page.locator('.closing-cta a').click();
+ await expect(page.locator('#contact-form [name=service]')).toHaveValues(['ai-app-development']);
+ await expect(page.locator('#contact-form [name=projectType]')).toHaveValue('AI prototype or integration');
+ await page.goto('/?service=unknown#contact');
+ await expect(page.locator('#contact-form [name=service]')).toHaveValues(['multiple']);
+});
+
+test('service pages fit narrow phones and link to the right enquiry',async({page})=>{
+ await page.setViewportSize({width:320,height:680});
+ await page.emulateMedia({reducedMotion:'reduce'});
+ for(const {slug} of services){
+  await page.goto('/services/'+slug+'/');
+  await page.evaluate(()=>document.fonts.ready);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth),slug).toBeLessThanOrEqual(320);
+  for(const selector of ['.nav-cta','.detail-hero .hero-buttons a:first-child','.closing-cta a']){
+   await expect(page.locator(selector)).toHaveAttribute('href','/?service='+slug+'#contact');
+  }
+ }
+});

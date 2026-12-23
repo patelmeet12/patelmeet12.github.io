@@ -2,12 +2,18 @@
 
 ## Implemented
 
-- 24 static, indexable HTML documents: home, eight services, three mobile project records, four AI projects, blog index, five articles, privacy and custom 404.
+- 24 static HTML documents (23 indexable pages): home, eight services, three mobile project records, four AI projects, blog index, five articles, privacy and custom 404.
 - Unique titles/descriptions, self-canonical URLs, semantic landmarks, single h1, hierarchical headings, image dimensions/alt, internal links and breadcrumbs.
 - Open Graph and Twitter/X summary cards using the existing 1200×630 preview asset.
 - Home Person/WebSite/ProfilePage, service Service, article BlogPosting and detail-page BreadcrumbList JSON-LD. No fabricated reviews, offices, prices or result claims.
 - Sitemap excludes the noindexed 404; robots.txt points to the canonical sitemap. Content remains readable without JavaScript; there is no SPA fallback or client-only content route.
 - Natural service/location copy for native iOS, SwiftUI, Flutter, MVP development, AI integrations, Firebase/cloud, maintenance and remote collaboration from Ahmedabad.
+
+## Reviewing enquiry performance
+
+Compare consecutive 28-day windows in Search Console, with Web selected. Review clicks and impressions by landing page for the homepage, blog and each service. Separate searches for Meet Patel from searches for an iOS or Flutter developer. A handful of impressions is too little to judge a title change.
+
+In GA4, compare organic landing pages with consultation clicks and accepted enquiries. The public service identifier travels as `content_id` on service enquiry links and on consented `generate_lead` events. Multiple selections use `multiple`. Check actual project fit in Formspree separately. Visitors who decline analytics can still send an enquiry.
 
 ## Search Console and Bing
 

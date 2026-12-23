@@ -44,7 +44,7 @@ for (const [route, html] of pages) {
 const modified = new Map([
   ['/', '2026-12-23'],
   ['/blog/', '2026-12-23'],
-  ['/privacy/', '2026-12-21'],
+  ['/privacy/', '2026-12-23'],
   ['/services/ios-app-development/', '2026-12-23'],
   ['/services/flutter-app-development/', '2026-12-23'],
   ['/services/ai-app-development/', '2026-12-23'],

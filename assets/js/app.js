@@ -282,7 +282,11 @@ if (contact) {
   // Native validation is handled per visible step; submission still validates every field.
   contact.noValidate = true;
   const contactWizard = wizard(contact, '[data-contact-step]', $('#contact-back'), $('#contact-next'), $('#contact-progress'), $('#contact-submit'));
-  if (requestedService && Array.from(contact.elements.service.options).some(option => option.value === requestedService)) contact.elements.service.value = requestedService;
+  const selected = Array.from(contact.elements.service.options).find(option => option.value === requestedService);
+  if (selected) {
+    contact.elements.service.value = selected.value;
+    if (selected.dataset.type) contact.elements.projectType.value = selected.dataset.type;
+  }
   let started = false; let submitting = false; let draft = '';
   let openedAt = Date.now();
   contact.addEventListener('input', () => { if (!started) { started = true; track('contact_form_start'); } });
@@ -327,7 +331,7 @@ if (contact) {
         if (result?.ok !== true || result.errors?.length || result.error) throw new Error('provider');
       }
       status.textContent = 'Your enquiry was accepted by the form service. Thank you — Meet will review your project details and respond by email.';
-      track('generate_lead'); contact.reset(); contactWizard.reset(); draft = ''; $('#email-fallback').removeAttribute('href'); started = false; openedAt = Date.now();
+      track('generate_lead', contact.elements.service.selectedOptions.length === 1 ? contact.elements.service.value : 'multiple'); contact.reset(); contactWizard.reset(); draft = ''; $('#email-fallback').removeAttribute('href'); started = false; openedAt = Date.now();
       $('#email-fallback').hidden = true; $('#copy-enquiry').hidden = true;
     } catch (error) {
       status.textContent = error.name === 'AbortError' ? 'The service took too long to respond. Delivery is unconfirmed. Your details are still here; use the email draft below or try again.' : 'The service could not confirm your enquiry. Your details are still here. Try again, or use the email draft below.';

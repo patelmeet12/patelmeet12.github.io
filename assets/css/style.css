@@ -33,3 +33,7 @@ select[multiple]{background-image:none;min-height:150px;padding:8px}select[multi
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.portrait-card{transform:none!important}html{scroll-behavior:auto}}
 @media(prefers-reduced-data:reduce){.floating-stack,.floating-note{animation:none}}
 @media print{.site-header,.site-footer,.hero-buttons,.article-share,.article-toc,.closing-cta,.consent-banner{display:none}body{background:#fff;color:#111}.container{width:100%}p{color:#333}.article-prose{max-width:none}a{text-decoration:underline}}
+
+.closing-cta .brief-prompt{max-width:56ch;margin:0 auto 28px;line-height:1.65}
+.article-prose .related-links{margin:0 0 28px}
+.detail-hero h1,.section-heading h2,.closing-cta h2{overflow-wrap:anywhere}
