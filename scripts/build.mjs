@@ -40,7 +40,33 @@ for (const [route, html] of pages) {
   await writeFile(file, html.replaceAll('/promptwars_certificate.png', '/assets/certificate.webp'));
   generated.push(file);
 }
-await writeFile('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...pages.keys()].filter(p=>p!=='/404.html').map(route=>`\n  <url><loc>${absolute(route)}</loc></url>`).join('')}\n</urlset>\n`);
+// Editorial dates stay fixed across builds. Omit dates for new, undated routes.
+const modified = new Map([
+  ['/', '2026-12-23'],
+  ['/blog/', '2026-12-23'],
+  ['/privacy/', '2026-12-21'],
+  ['/services/ios-app-development/', '2026-12-23'],
+  ['/services/flutter-app-development/', '2026-12-23'],
+  ['/services/ai-app-development/', '2026-12-23'],
+  ['/services/startup-mvp-development/', '2026-12-23'],
+  ['/services/app-maintenance/', '2026-12-23'],
+  ['/services/backend-cloud-integration/', '2026-12-23'],
+  ['/services/app-store-deployment/', '2026-12-23'],
+  ['/services/technical-consulting/', '2026-12-23'],
+  ['/work/neuro-physio-rx/', '2026-12-23'],
+  ['/work/tradeasia/', '2026-12-23'],
+  ['/work/polstrat-cadre/', '2026-12-23'],
+  ['/lab/stadiumpilot-ai/', '2026-12-23'],
+  ['/lab/legallens-ai/', '2026-12-23'],
+  ['/lab/clearair-ai/', '2026-12-23'],
+  ['/lab/planora-ai/', '2026-12-23'],
+  ['/blog/mobile-app-development-cost/', '2026-12-23'],
+  ['/blog/swiftui-vs-flutter/', '2026-12-23'],
+  ['/blog/scalable-mobile-app-mvp/', '2026-12-23'],
+  ['/blog/ai-in-mobile-applications/', '2026-12-23'],
+  ['/blog/hire-freelance-mobile-app-developer/', '2026-12-23'],
+]);
+await writeFile('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...pages.keys()].filter(p=>p!=='/404.html').map(route=>`\n  <url><loc>${absolute(route)}</loc>${modified.has(route) ? `<lastmod>${modified.get(route)}</lastmod>` : ''}</url>`).join('')}\n</urlset>\n`);
 await writeFile('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${absolute('/sitemap.xml')}\n`);
 await writeFile('.nojekyll', '');
 await writeFile('docs/generated-files.json', JSON.stringify([...generated,'robots.txt','sitemap.xml','.nojekyll'],null,2)+'\n');
