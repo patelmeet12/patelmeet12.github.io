@@ -172,7 +172,7 @@ if (projectCards.length) {
   more.addEventListener('click', () => {
     showAll = true; renderProjects();
     const card = projectCards.filter(card => !card.hidden)[6];
-    if (card) card.querySelector('a')?.focus({ preventScroll: true });
+    if (card) card.querySelector('button:not([hidden]), a')?.focus({ preventScroll: true });
   });
   renderProjects();
   if ('IntersectionObserver' in window) {
@@ -339,6 +339,41 @@ if (contact) {
     } finally {
       clearTimeout(timeout); submitting = false; $('#contact-submit').disabled = false; contact.removeAttribute('aria-busy');
     }
+  });
+}
+
+// The inert templates keep screenshot requests out of the initial page load.
+const projectDialog = $('#project-dialog');
+if (projectDialog?.showModal) {
+  const detail = projectDialog.querySelector('.app-detail');
+  for (const card of projectCards) {
+    const trigger = card.querySelector('.project-open');
+    trigger.hidden = false;
+    trigger.addEventListener('click', () => {
+      detail.replaceChildren(card.querySelector('template').content.cloneNode(true));
+      detail.querySelector('h3').id = 'project-title';
+      detail.querySelector('.app-description').id = 'project-summary';
+      projectDialog.showModal();
+      projectDialog.scrollTop = 0;
+      const screens = detail.querySelector('.app-screens');
+      const controls = detail.querySelector('.screen-controls');
+      if (!controls) return;
+      const count = screens.children.length;
+      const position = () => Math.round(screens.scrollLeft / screens.clientWidth);
+      screens.addEventListener('scroll', () => {
+        controls.querySelector('span').textContent = `${position() + 1} / ${count}`;
+      }, { passive: true });
+      controls.addEventListener('click', event => {
+        const action = event.target.closest('[data-move]');
+        if (!action) return;
+        const next = (position() + Number(action.dataset.move) + count) % count;
+        screens.scrollTo({ left: next * screens.clientWidth });
+      });
+    });
+  }
+  projectDialog.querySelector('.app-bar button').addEventListener('click', () => projectDialog.close());
+  projectDialog.addEventListener('click', event => {
+    if (event.target === projectDialog) projectDialog.close();
   });
 }
 

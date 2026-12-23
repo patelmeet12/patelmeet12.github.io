@@ -72,6 +72,294 @@
       "path": "/assets/projects/polstrat-cadre-3.webp",
       "width": 221,
       "height": 480
+    },
+    {
+      "slug": "angel-reward",
+      "index": 1,
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource116/v4/c9/29/19/c929199f-8e4d-cd28-bf04-fd1d2cd7d6aa/4369f5f8-2f28-4399-8cd7-a0f09a26d688_Simulator_Screenshot_-_iPhone_15_Pro_Max_-_2023-11-23_at_23.35.30.png/300x650bb.webp",
+      "path": "/assets/projects/angel-reward-1.webp",
+      "width": 300,
+      "height": 650,
+      "captured": "2026-12-23"
+    },
+    {
+      "slug": "angel-reward",
+      "index": 2,
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource126/v4/52/69/b0/5269b046-15f8-a633-f0dd-1730a0800d0c/8af682cb-44f0-4d5b-94dc-5db44a73332d_Simulator_Screenshot_-_iPhone_15_Pro_Max_-_2023-11-23_at_23.36.11.png/300x650bb.webp",
+      "path": "/assets/projects/angel-reward-2.webp",
+      "width": 300,
+      "height": 650,
+      "captured": "2026-12-23"
+    },
+    {
+      "slug": "angel-reward",
+      "index": 3,
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource116/v4/b2/d1/bc/b2d1bcfb-cf51-cfcc-1bcf-a4923bb26e73/f8adff9d-7083-4900-90ab-d6ce62fa2f25_Simulator_Screenshot_-_iPhone_15_Pro_Max_-_2023-11-23_at_23.38.00.png/300x650bb.webp",
+      "path": "/assets/projects/angel-reward-3.webp",
+      "width": 300,
+      "height": 650,
+      "captured": "2026-12-23"
+    },
+    {
+      "slug": "cintona",
+      "index": 1,
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource124/v4/77/af/ef/77afefd5-ea1f-9576-742c-926d791aaac1/97e8119a-6a0c-455e-987a-f7569bb274d8_Simulator_Screen_Shot_-_iPhone_11_Pro_Max_-_2021-02-22_at_21.08.57.png/300x650bb.webp",
+      "path": "/assets/projects/cintona-1.webp",
+      "width": 300,
+      "height": 649,
+      "captured": "2026-12-23"
+    },
+    {
+      "slug": "cintona",
+      "index": 2,
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource124/v4/dc/91/69/dc9169d7-fd28-3678-203c-d38de1864c51/5149afdb-008b-4fa7-bbbf-307863331325_Simulator_Screen_Shot_-_iPhone_11_Pro_Max_-_2021-02-22_at_21.09.06.png/300x650bb.webp",
+      "path": "/assets/projects/cintona-2.webp",
+      "width": 300,
+      "height": 649,
+      "captured": "2026-12-23"
+    },
+    {
+      "slug": "cintona",
+      "index": 3,
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource124/v4/8a/56/02/8a56020a-1b6e-862c-eced-5cebe2f0983b/488ee8f8-66cb-4411-9a71-538f5f4d73c0_Simulator_Screen_Shot_-_iPhone_11_Pro_Max_-_2021-02-22_at_21.11.31.png/300x650bb.webp",
+      "path": "/assets/projects/cintona-3.webp",
+      "width": 300,
+      "height": 649,
+      "captured": "2026-12-23"
+    },
+    {
+      "slug": "dingr",
+      "index": 1,
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/16/d6/b6/16d6b6a0-7d75-1404-1ee1-4a04b4cba37d/DiNGr_App_Store_1.png/300x667bb.webp",
+      "path": "/assets/projects/dingr-1.webp",
+      "width": 300,
+      "height": 650,
+      "captured": "2026-12-23"
+    },
+    {
+      "slug": "dingr",
+      "index": 2,
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/b9/69/df/b969df14-968c-b53d-fca0-f51d7d70ca73/DiNGr_App_Store_2.png/300x667bb.webp",
+      "path": "/assets/projects/dingr-2.webp",
+      "width": 300,
+      "height": 650,
+      "captured": "2026-12-23"
+    },
+    {
+      "slug": "dingr",
+      "index": 3,
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/41/c4/1d/41c41d58-a704-d8a3-8343-aa5e3efd4f6a/DiNGr_App_Store_3.png/300x667bb.webp",
+      "path": "/assets/projects/dingr-3.webp",
+      "width": 300,
+      "height": 650,
+      "captured": "2026-12-23"
+    },
+    {
+      "slug": "fingertips-app",
+      "index": 1,
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/75/4d/33/754d3359-8d2c-0e1a-e8f7-26e6dcdba1bd/02-dashboard-6.5.png/300x650bb.webp",
+      "path": "/assets/projects/fingertips-app-1.webp",
+      "width": 300,
+      "height": 649,
+      "captured": "2026-12-23"
+    },
+    {
+      "slug": "fingertips-app",
+      "index": 2,
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/93/3d/ac/933dac2b-c929-0e17-bda6-d71cc5929e69/01-login-6.5.png/300x650bb.webp",
+      "path": "/assets/projects/fingertips-app-2.webp",
+      "width": 300,
+      "height": 649,
+      "captured": "2026-12-23"
+    },
+    {
+      "slug": "formzi",
+      "index": 1,
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/17/f9/24/17f924f4-7eb9-e5e5-86dc-8f7927af2f3b/IMG_0035.PNG/300x650bb.webp",
+      "path": "/assets/projects/formzi-1.webp",
+      "width": 299,
+      "height": 650,
+      "captured": "2026-12-23"
+    },
+    {
+      "slug": "formzi",
+      "index": 2,
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/43/ae/a9/43aea96d-eb4b-8381-5ac4-d394e02c6e33/IMG_0036.PNG/300x650bb.webp",
+      "path": "/assets/projects/formzi-2.webp",
+      "width": 299,
+      "height": 650,
+      "captured": "2026-12-23"
+    },
+    {
+      "slug": "formzi",
+      "index": 3,
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/4b/bf/29/4bbf2944-3b94-575b-6e46-ab2f39233d7d/IMG_0037.PNG/300x650bb.webp",
+      "path": "/assets/projects/formzi-3.webp",
+      "width": 299,
+      "height": 650,
+      "captured": "2026-12-23"
+    },
+    {
+      "slug": "idlog",
+      "index": 1,
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/a8/e8/86/a8e886e5-ab68-41eb-03f7-5641e9f21dca/Project_v12.png/300x650bb.webp",
+      "path": "/assets/projects/idlog-1.webp",
+      "width": 300,
+      "height": 649,
+      "captured": "2026-12-23"
+    },
+    {
+      "slug": "k-go",
+      "index": 1,
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/97/c6/8b/97c68bac-9ca6-30de-166e-25ca0952c07a/Simulator_Screenshot_-_iPhone_14_Plus_-_2025-10-15_at_14.47.08.png/300x650bb.webp",
+      "path": "/assets/projects/k-go-1.webp",
+      "width": 300,
+      "height": 649,
+      "captured": "2026-12-23"
+    },
+    {
+      "slug": "k-go",
+      "index": 2,
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/11/b5/09/11b509b1-9f15-b13d-4b79-fe1a3326384f/Simulator_Screenshot_-_iPhone_14_Plus_-_2025-10-15_at_14.49.01.png/300x650bb.webp",
+      "path": "/assets/projects/k-go-2.webp",
+      "width": 300,
+      "height": 649,
+      "captured": "2026-12-23"
+    },
+    {
+      "slug": "k-go",
+      "index": 3,
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/57/93/fe/5793fe1c-5dbc-20b2-d820-6695cab417b7/Simulator_Screenshot_-_iPhone_14_Plus_-_2025-10-15_at_14.49.11.png/300x650bb.webp",
+      "path": "/assets/projects/k-go-3.webp",
+      "width": 300,
+      "height": 649,
+      "captured": "2026-12-23"
+    },
+    {
+      "slug": "malpack-toolbox",
+      "index": 1,
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ad/9c/f3/ad9cf355-c86f-4d47-63bf-9edb3dbde8b8/71d9ba37-6931-4359-802b-28ff170050de_Malpack_1.jpg/300x650bb.webp",
+      "path": "/assets/projects/malpack-toolbox-1.webp",
+      "width": 300,
+      "height": 649,
+      "captured": "2026-12-23"
+    },
+    {
+      "slug": "malpack-toolbox",
+      "index": 2,
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/47/0f/ba/470fbaa5-ade0-7ead-49ed-8c4c569390ef/4cbec244-8b7c-465c-a5a8-8e70cae9b59f_Malpack_2.jpg/300x650bb.webp",
+      "path": "/assets/projects/malpack-toolbox-2.webp",
+      "width": 300,
+      "height": 649,
+      "captured": "2026-12-23"
+    },
+    {
+      "slug": "malpack-toolbox",
+      "index": 3,
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/29/d3/3f/29d33f6e-6b5d-f326-f7c9-98b4303fdc6d/8929c0e4-0a23-4e8b-ade0-b1e769d52a8b_Malpack_6.jpg/300x650bb.webp",
+      "path": "/assets/projects/malpack-toolbox-3.webp",
+      "width": 300,
+      "height": 649,
+      "captured": "2026-12-23"
+    },
+    {
+      "slug": "one-dish",
+      "index": 1,
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/cc/32/7b/cc327be0-0499-434b-a07f-2401428ba9f8/WhatsApp_Image_2026-02-05_at_20.30.54__U00281_U0029.jpeg/300x650bb.webp",
+      "path": "/assets/projects/one-dish-1.webp",
+      "width": 300,
+      "height": 649,
+      "captured": "2026-12-23"
+    },
+    {
+      "slug": "one-dish",
+      "index": 2,
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/87/c1/5e/87c15e33-2567-db2a-b0c0-eead5db162e6/WhatsApp_Image_2026-02-05_at_20.30.55__U00281_U0029.jpeg/300x650bb.webp",
+      "path": "/assets/projects/one-dish-2.webp",
+      "width": 300,
+      "height": 649,
+      "captured": "2026-12-23"
+    },
+    {
+      "slug": "shoppywhere",
+      "index": 1,
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/25/3c/8e/253c8e0e-0295-9dbc-44ab-b916fbebde47/screenshot_1.png/300x650bb.webp",
+      "path": "/assets/projects/shoppywhere-1.webp",
+      "width": 300,
+      "height": 649,
+      "captured": "2026-12-23"
+    },
+    {
+      "slug": "shoppywhere",
+      "index": 2,
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/35/4c/8a/354c8a04-c4a0-348f-a6a3-23af0a596185/screenshot_2.png/300x650bb.webp",
+      "path": "/assets/projects/shoppywhere-2.webp",
+      "width": 300,
+      "height": 649,
+      "captured": "2026-12-23"
+    },
+    {
+      "slug": "shoppywhere",
+      "index": 3,
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/9d/bd/ec/9dbdecbc-e130-3b46-26b2-f9d3522c5a6b/screenshot_3.png/300x650bb.webp",
+      "path": "/assets/projects/shoppywhere-3.webp",
+      "width": 300,
+      "height": 649,
+      "captured": "2026-12-23"
+    },
+    {
+      "slug": "stable-hub",
+      "index": 1,
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/3c/31/81/3c31814e-a8bc-5b49-28da-3c8ff5ce0ba6/b5b429e4-f007-40ae-9e96-25b250232bdd_Notification.jpg/300x650bb.webp",
+      "path": "/assets/projects/stable-hub-1.webp",
+      "width": 300,
+      "height": 649,
+      "captured": "2026-12-23"
+    },
+    {
+      "slug": "stable-hub",
+      "index": 2,
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/ea/6f/74/ea6f74d1-7c7a-96ed-41df-c982fa86cfeb/c5f603d4-80c9-43d2-a7a7-6b9a5ae603de_Suplash.jpg/300x650bb.webp",
+      "path": "/assets/projects/stable-hub-2.webp",
+      "width": 300,
+      "height": 649,
+      "captured": "2026-12-23"
+    },
+    {
+      "slug": "stable-hub",
+      "index": 3,
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/00/6a/16/006a1671-78d3-d91d-937e-947b90ca2a51/35eb740c-2abf-47b3-9d3f-eda824b2e5a5_Reminder.jpg/300x650bb.webp",
+      "path": "/assets/projects/stable-hub-3.webp",
+      "width": 300,
+      "height": 649,
+      "captured": "2026-12-23"
+    },
+    {
+      "slug": "travel-wallet",
+      "index": 1,
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource116/v4/24/6c/2e/246c2e76-a55c-e1db-018e-9d88578994d2/1e064df2-da57-4bd4-9017-d8fddafdaa8d_1.png/300x650bb.webp",
+      "path": "/assets/projects/travel-wallet-1.webp",
+      "width": 300,
+      "height": 649,
+      "captured": "2026-12-23"
+    },
+    {
+      "slug": "travel-wallet",
+      "index": 2,
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource116/v4/1a/75/d9/1a75d94f-5f20-bcfa-ba4f-0e22034c8069/1460f82e-fb47-49ee-b8ac-8a748ab2b40f_2.png/300x650bb.webp",
+      "path": "/assets/projects/travel-wallet-2.webp",
+      "width": 300,
+      "height": 649,
+      "captured": "2026-12-23"
+    },
+    {
+      "slug": "travel-wallet",
+      "index": 3,
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource126/v4/79/b1/02/79b102e1-13ba-4218-50a6-d47d554bd0ab/2807872a-625e-48ba-92e5-580dcef8c8c3_3.png/300x650bb.webp",
+      "path": "/assets/projects/travel-wallet-3.webp",
+      "width": 300,
+      "height": 649,
+      "captured": "2026-12-23"
     }
   ],
   "note": "Screenshots published by the respective app owners through Apple App Store. Portfolio display only; ownership remains with the publishers."

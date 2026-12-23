@@ -37,3 +37,55 @@ select[multiple]{background-image:none;min-height:150px;padding:8px}select[multi
 .closing-cta .brief-prompt{max-width:56ch;margin:0 auto 28px;line-height:1.65}
 .article-prose .related-links{margin:0 0 28px}
 .detail-hero h1,.section-heading h2,.closing-cta h2{overflow-wrap:anywhere}
+
+/* The overview button extends over the card. Store links stay independent. */
+.portfolio-card { position: relative; display: flex; flex-direction: column; }
+.portfolio-card > p { margin-bottom: 12px; }
+.project-open {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 10px;
+  background: none; border: 0; padding: 0; min-height: 44px; margin-top: auto;
+  font-size: .9rem; font-weight: 600; color: var(--accent);
+}
+/* Keep the stretched hit area relative to the card during pointerdown. */
+.project-open:active { transform: none; }
+.project-open::after { content: ''; position: absolute; inset: 0; border-radius: 8px; }
+.project-open span { font-size: 1.2rem; transition: translate .25s; }
+.project-open:is(:hover,:focus-visible) span { translate: 5px 0; }
+.portfolio-card > .store-links, .portfolio-card > .fine-print {
+  border-top: 1px solid var(--line); margin-top: 10px; padding-top: 14px;
+}
+.portfolio-card > .store-links a { position: relative; z-index: 1; }
+#project-dialog { width: min(810px, 94vw); padding: 0; overscroll-behavior: contain; }
+#project-dialog:not(:has(.app-gallery)) { width: min(560px, 94vw); }
+.app-bar, .screen-controls { display: flex; align-items: center; justify-content: space-between; }
+.app-bar {
+  position: sticky; top: 0; z-index: 2; padding: 10px 18px 10px 28px;
+  border-bottom: 1px solid var(--line); background: var(--surface);
+}
+.app-bar .eyebrow, .app-copy .eyebrow { margin: 0; }
+.app-detail { display: flex; align-items: center; }
+.app-copy { flex: 1; min-width: 0; padding: clamp(24px, 4vw, 44px); }
+.app-copy h3 { font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.1; margin: 14px 0 20px; overflow-wrap: anywhere; }
+.app-description { font-size: 1rem; line-height: 1.75; margin-top: 24px; }
+.app-gallery {
+  align-self: stretch; width: 43%; display: grid; justify-items: center; align-content: center;
+  padding: 26px 12px 16px; gap: 14px;
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--accent) 23%, transparent), transparent 75%), var(--surface-2);
+}
+.app-screens {
+  width: min(224px, 28dvh, 65vw); display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+  scrollbar-width: none; overscroll-behavior-x: contain; border-radius: 24px;
+  box-shadow: 0 0 0 5px #161b26, 0 0 0 6px #646d7c, 0 16px 34px #0003;
+}
+.app-screens img { flex: 0 0 100%; width: 100%; height: auto; scroll-snap-align: center; object-fit: contain; background: #101722; }
+.motion-enabled .app-screens { scroll-behavior: smooth; }
+.screen-controls { width: min(100%, 216px); font-size: .875rem; font-variant-numeric: tabular-nums; }
+.screen-controls button { font-size: 1.2rem; }
+@media (max-width: 640px) {
+  .app-bar { padding: 8px 14px 8px 20px; }
+  .app-detail { flex-direction: column; align-items: stretch; }
+  .app-copy { flex: none; padding: 22px; }
+  .app-description { margin-top: 16px; font-size: .94rem; }
+  .app-gallery { width: 100%; }
+  .app-screens { width: min(225px, 55vw); }
+}

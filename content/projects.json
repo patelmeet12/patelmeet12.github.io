@@ -7,7 +7,8 @@
     ],
     "slug": "idlog",
     "tech": "SwiftUI",
-    "domain": "Utilities"
+    "domain": "Utilities",
+    "description": "IdLog helps reunite people with lost identification. A finder can report a document, and the owner can get a notification that it has been found."
   },
   {
     "category": "flutter",
@@ -21,7 +22,8 @@
     "domain": "Legal management",
     "unavailableLinks": [
       "https://play.google.com/store/apps/details?id=com.touchstonepartners.fingertips"
-    ]
+    ],
+    "description": "Lawyers and staff at Touchstone Partners can check a matter between meetings. They can see the client, the team handling the work and its current status in one place."
   },
   {
     "category": "flutter",
@@ -32,7 +34,8 @@
     ],
     "slug": "angel-reward",
     "tech": "Dart",
-    "domain": "Lifestyle & rewards"
+    "domain": "Lifestyle & rewards",
+    "description": "Angel Reward recognises people who give their time, money or useful items to a cause. Donors and volunteers earn virtual rewards they can share with friends."
   },
   {
     "category": "ios",
@@ -42,7 +45,8 @@
     ],
     "slug": "formzi",
     "tech": "Swift",
-    "domain": "Data collection"
+    "domain": "Data collection",
+    "description": "Teams create custom forms for fieldwork and collect responses on a phone or tablet. A campaign code opens the right form, keeping submissions together for analysis."
   },
   {
     "category": "ios",
@@ -52,7 +56,11 @@
     ],
     "slug": "polstrat-cadre",
     "tech": "Swift",
-    "domain": "Management"
+    "domain": "Management",
+    "description": "Organisers assign tasks to teams and volunteers for specific times. Each person can see which activities need their attention and when.",
+    "unavailableLinks": [
+      "https://apps.apple.com/us/app/polstrat-cadre-app/id6739358828"
+    ]
   },
   {
     "category": "flutter",
@@ -63,7 +71,8 @@
     ],
     "slug": "neuro-physio-rx",
     "tech": "Dart",
-    "domain": "Healthcare"
+    "domain": "Healthcare",
+    "description": "People following a physiotherapy routine can look up exercise instructions, follow a personalised plan at home and track their progress between sessions."
   },
   {
     "category": "react",
@@ -74,7 +83,8 @@
     ],
     "slug": "shoppywhere",
     "tech": "JS",
-    "domain": "E-commerce"
+    "domain": "E-commerce",
+    "description": "Collectors can take video tours of real shops, examine individual items on video and order the pieces they want without visiting the store."
   },
   {
     "category": "react",
@@ -85,7 +95,8 @@
     ],
     "slug": "k-go",
     "tech": "JS",
-    "domain": "Transport"
+    "domain": "Transport",
+    "description": "Parents can book rides for children aged 5 to 17, from the morning school run to after-school activities. Trip updates help families follow the ride."
   },
   {
     "category": "flutter",
@@ -96,7 +107,8 @@
     ],
     "slug": "dingr",
     "tech": "Dart",
-    "domain": "Social"
+    "domain": "Social sports",
+    "description": "Sports fans predict who will score a goal or hit a home run each day. Friends can compare their picks and follow the standings as games unfold."
   },
   {
     "category": "flutter",
@@ -107,7 +119,8 @@
     ],
     "slug": "tradeasia",
     "tech": "Dart",
-    "domain": "B2B"
+    "domain": "B2B",
+    "description": "Business buyers can request a quote, check where a shipment is and ask for help while away from their desks."
   },
   {
     "category": "ios",
@@ -117,7 +130,8 @@
     ],
     "slug": "stable-hub",
     "tech": "Swift",
-    "domain": "Equestrian"
+    "domain": "Equestrian",
+    "description": "Horse trainers can send private updates to owners, including photos, videos and voice messages. Owners can follow their horse’s progress between visits to the stable."
   },
   {
     "category": "flutter",
@@ -128,7 +142,8 @@
     ],
     "slug": "one-dish",
     "tech": "Dart",
-    "domain": "Food & drink"
+    "domain": "Food & drink",
+    "description": "Customers browse meals from independent chefs and place an order for pickup. A map shows the location the chef has shared so customers know where to collect their food."
   },
   {
     "category": "react",
@@ -139,7 +154,8 @@
     ],
     "slug": "malpack-toolbox",
     "tech": "JS",
-    "domain": "Tools"
+    "domain": "Tools",
+    "description": "Packaging teams can compare stretch films, run calculations and check product guides while choosing a film for a particular load."
   },
   {
     "category": "ios",
@@ -149,10 +165,12 @@
     ],
     "slug": "littlesouls",
     "tech": "Swift",
-    "domain": "Charity",
+    "domain": "Kids’ mindfulness",
     "unavailableLinks": [
       "https://apps.apple.com/ca/app/littlesouls/id1553078697"
-    ]
+    ],
+    "description": "Children can practise breathing, follow short yoga sessions and play mindfulness games. Calming music gives families another way to build a quiet moment into the day.",
+    "descriptionSource": "https://appshunter.io/ios/app/littlesouls/id1553078697"
   },
   {
     "category": "ios",
@@ -162,10 +180,12 @@
     ],
     "slug": "mindmapping",
     "tech": "Swift",
-    "domain": "Productivity",
+    "domain": "Personal reports",
     "unavailableLinks": [
       "https://apps.apple.com/us/app/mindmapping-resilience/id1626979283"
-    ]
+    ],
+    "description": "MindMapping displayed a personal resilience report prepared from a lab analysis. It gave participants a way to review their results on an iPhone.",
+    "descriptionSource": "https://appshunter.io/ios/app/1626979283"
   },
   {
     "category": "ios",
@@ -175,7 +195,8 @@
     ],
     "slug": "cintona",
     "tech": "Swift",
-    "domain": "Business"
+    "domain": "Business",
+    "description": "Conference attendees find people with matching interests, arrange meetings and build a personal schedule around talks and workshops. They can meet in person or by video."
   },
   {
     "category": "ios",
@@ -185,7 +206,8 @@
     ],
     "slug": "travel-wallet",
     "tech": "Swift",
-    "domain": "Finance"
+    "domain": "Travel deals",
+    "description": "Visitors to Ontario can use a map to find nearby two-for-one offers on meals, places to stay and attractions, then choose a deal for their trip."
   },
   {
     "category": "ios",
@@ -198,7 +220,9 @@
     "domain": "Social",
     "unavailableLinks": [
       "https://apps.apple.com/ca/app/doggy-date-by-dog-days/id1462254114"
-    ]
+    ],
+    "description": "Dog and cat owners share photos and videos of their pets and meet other animal lovers. A breed search helps people find owners with similar interests.",
+    "descriptionSource": "https://doggy-date-dog-days.appstor.io/"
   },
   {
     "category": "ios",
@@ -208,10 +232,12 @@
     ],
     "slug": "nazaray",
     "tech": "Swift",
-    "domain": "Lifestyle",
+    "domain": "Horse racing",
     "unavailableLinks": [
       "https://apps.apple.com/in/app/nazaray/id6443620350"
-    ]
+    ],
+    "description": "Horse racing fans can follow channels and watch horses prepare for race day. Creators can post behind-the-scenes clips or broadcast live from the racing community.",
+    "descriptionSource": "https://nazaray.appstor.io/"
   },
   {
     "category": "ios",
@@ -224,7 +250,9 @@
     "domain": "Food delivery",
     "unavailableLinks": [
       "https://apps.apple.com/us/app/added-food-delivery/id1626500994"
-    ]
+    ],
+    "description": "A group can order from several nearby restaurants in one delivery. Customers start with one restaurant and add stops within the delivery area.",
+    "descriptionSource": "https://added-food-delivery.appstor.io/"
   },
   {
     "category": "ios",
@@ -237,7 +265,9 @@
     "domain": "Logistics",
     "unavailableLinks": [
       "https://apps.apple.com/us/app/added-driver/id1626500465"
-    ]
+    ],
+    "description": "The driver app connects the pickups in an Added delivery. A courier collects food from the participating restaurants and brings the combined order to the customer.",
+    "descriptionSource": "https://added-driver.appstor.io/"
   },
   {
     "category": "ios",
@@ -250,6 +280,8 @@
     "domain": "Business",
     "unavailableLinks": [
       "https://apps.apple.com/us/app/added-restaurant/id1626786117"
-    ]
+    ],
+    "description": "The restaurant app covers the kitchen’s part of a shared delivery. Each restaurant handles its portion of the order for pickup by the driver.",
+    "descriptionSource": "https://added-restaurant.appstor.io/"
   }
 ]
