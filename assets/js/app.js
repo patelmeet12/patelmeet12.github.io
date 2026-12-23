@@ -43,7 +43,47 @@ matchMedia('(min-width:601px)').addEventListener('change', closeMenu);
 const params = new URLSearchParams(location.search);
 let campaign = safeCampaign(params);
 const requestedService = params.get('service');
-if (location.search) history.replaceState(null, '', location.pathname + location.hash);
+// Keep real anchor destinations for copied links, new tabs and no-script visitors.
+// On arrival let the browser position the fragment before cleaning the address.
+if (location.search) history.replaceState(history.state, '', location.pathname + location.hash);
+// Smooth scrolling needs real section heights, especially on narrow screens
+// where the portfolio is much taller than its deferred layout estimate.
+function prepareSectionNavigation() {
+  $('#main').classList.add('section-navigation');
+}
+if (location.hash) prepareSectionNavigation();
+function cleanSectionAddress() {
+  if (location.hash && document.getElementById(location.hash.slice(1))) {
+    history.replaceState(history.state, '', location.pathname + location.search);
+  }
+}
+if (document.readyState === 'complete') cleanSectionAddress();
+else window.addEventListener('load', cleanSectionAddress, { once: true });
+window.addEventListener('hashchange', cleanSectionAddress);
+
+function visitSection(section, focusTarget = section) {
+  // Separate entries preserve Back/Forward scroll restoration without showing a hash.
+  prepareSectionNavigation();
+  history.pushState(null, '', location.pathname + location.search);
+  if (!focusTarget.hasAttribute('tabindex') && focusTarget.tabIndex < 0) {
+    focusTarget.tabIndex = -1;
+    focusTarget.addEventListener('blur', () => focusTarget.removeAttribute('tabindex'), { once: true });
+  }
+  focusTarget.focus({ preventScroll: true });
+  section.scrollIntoView({ block: 'start' });
+}
+
+document.addEventListener('click', event => {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const link = event.target instanceof Element && event.target.closest('a[href]');
+  if (!(link instanceof HTMLAnchorElement) || link.target || link.hasAttribute('download') || !link.hash) return;
+  if (link.origin !== location.origin || link.pathname !== location.pathname || link.search !== location.search) return;
+  const section = document.getElementById(link.hash.slice(1));
+  if (!section) return;
+  event.preventDefault();
+  visitSection(section);
+});
+
 let consent = storage.get('meet-analytics');
 const privacySignal = navigator.doNotTrack === '1' || /** @type {any} */(navigator).globalPrivacyControl === true;
 if (privacySignal) consent = 'deny';
@@ -264,7 +304,7 @@ if (estimator) {
   estimator.addEventListener('input', updateEstimate);
   estimator.addEventListener('change', updateEstimate);
   estimator.addEventListener('submit', event => event.preventDefault());
-  estimator.addEventListener('wizardcomplete', () => { transferScope(); location.hash = 'contact'; $('#contact-form input[name=name]').focus({ preventScroll: true }); });
+  estimator.addEventListener('wizardcomplete', () => { transferScope(); visitSection($('#contact'), $('#contact-form input[name=name]')); });
   $('#estimate-quote').addEventListener('click', event => {
     if (!estimateWizard.revealInvalid()) { event.preventDefault(); return; }
     transferScope();

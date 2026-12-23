@@ -5,6 +5,11 @@ import { home } from '../../scripts/templates.mjs';
 const axe=readFileSync('node_modules/axe-core/axe.min.js','utf8');
 const routes=['/','/services/ios-app-development/','/services/ai-app-development/','/work/neuro-physio-rx/','/lab/planora-ai/','/blog/','/blog/swiftui-vs-flutter/','/privacy/','/404.html'];
 
+async function expectSection(page,id,path='/') {
+ await expect(page).toHaveURL(path);
+ await expect.poll(()=>page.locator('#'+id).evaluate(el=>Math.abs(el.getBoundingClientRect().top-120))).toBeLessThan(100);
+}
+
 async function mockConfig(page,patch) {
  await page.route(/^http:\/\/127\.0\.0\.1:4173\/(?:\?.*)?$/,async route=>{
   const response=await route.fetch();let html=await response.text();
@@ -38,7 +43,7 @@ test('navigation, real assets and theme persistence have no runtime errors',asyn
  await expect(page.locator('html')).not.toHaveAttribute('data-theme',before);
  const after=await page.locator('html').getAttribute('data-theme');expect(after).not.toBe(before);
  await page.reload();await expect(page.locator('html')).toHaveAttribute('data-theme',after);
- await page.getByRole('link',{name:'Services',exact:true}).first().click();await expect(page).toHaveURL(/#services$/);
+ await page.getByRole('link',{name:'Services',exact:true}).first().click();await expectSection(page,'services');
  expect(errors).toEqual([]);expect(bad).toEqual([]);
 });
 test('mobile menu works with keyboard and removes collapsed links from navigation',async({page})=>{
@@ -47,7 +52,7 @@ test('mobile menu works with keyboard and removes collapsed links from navigatio
  await page.locator('#menu-toggle').click();await expect(page.locator('#navigation')).toBeVisible();
  await page.keyboard.press('Escape');await expect(page.locator('#navigation')).toBeHidden();await expect(page.locator('#menu-toggle')).toBeFocused();
  await page.locator('#menu-toggle').click();await page.locator('#navigation').getByRole('link',{name:'AI Lab'}).click();
- await expect(page).toHaveURL(/#ai-lab$/);await expect(page.locator('#navigation')).toBeHidden();
+ await expectSection(page,'ai-lab');await expect(page.locator('#navigation')).toBeHidden();
 });
 test('portfolio filters use all preserved projects and show more correctly',async({page})=>{
  await page.goto('/');await expect(page.locator('[data-project]:visible')).toHaveCount(6);
@@ -207,7 +212,7 @@ test('service enquiries keep the chosen service and clean up the URL on mobile',
  await page.goto('/services/flutter-app-development/');
  await page.locator('#reject-analytics').click();
  await page.locator('.detail-hero .hero-buttons a').first().click();
- await expect(page).toHaveURL(/\/#contact$/);
+ await expectSection(page,'contact');
  await expect(page.locator('#contact-form [name=service]')).toHaveValues(['flutter-app-development']);
  await page.goto('/lab/legallens-ai/');
  await page.locator('.closing-cta a').click();
@@ -228,4 +233,27 @@ test('service pages fit narrow phones and link to the right enquiry',async({page
    await expect(page.locator(selector)).toHaveAttribute('href','/?service='+slug+'#contact');
   }
  }
+});
+
+test('old section links, cross-page navigation and keyboard links keep clean addresses',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.goto('/#services');
+ await expectSection(page,'services');
+ // Focusing a sticky header link programmatically can itself scroll the page.
+ await page.locator('#navigation a[href="/#work"]').evaluate(link=>link.focus({preventScroll:true}));
+ await page.keyboard.press('Enter');
+ await expectSection(page,'work');
+ await expect(page.locator('#work')).toBeFocused();
+ await page.goBack();
+ await expectSection(page,'services');
+ await page.goForward();
+ await expectSection(page,'work');
+ await page.goto('/blog/swiftui-vs-flutter/');
+ await page.locator('a[href="#section-2"]').click();
+ await expectSection(page,'section-2','/blog/swiftui-vs-flutter/');
+ await page.locator('#navigation a[href="/#ai-lab"]').click();
+ await expectSection(page,'ai-lab');
+ await page.locator('.skip-link').press('Enter');
+ await expect(page.locator('#main')).toBeFocused();
+ await expect(page).toHaveURL('/');
 });
