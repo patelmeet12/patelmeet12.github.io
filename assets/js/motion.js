@@ -20,18 +20,18 @@ function enter(element, delay = 0, kind = 'reveal') {
   const subtle = root.dataset.motionQuality === 'subtle';
   // Keep the main heading opaque for LCP, and never fade a focused control.
   const opaque = kind === 'headline' || element.contains(document.activeElement);
-  const distance = kind === 'step' ? 10 : subtle ? 12 : 22;
+  const distance = kind === 'step' ? 14 : subtle ? 18 : 34;
   const animation = element.animate([
-    { opacity: opaque ? 1 : kind === 'step' ? 0.7 : 0, transform: `translate3d(0, ${distance}px, 0)` },
+    { opacity: opaque ? 1 : kind === 'step' ? 0.7 : 0, transform: `translate3d(0, ${distance}px, 0) scale(${opaque || subtle ? 1 : .975})` },
     { opacity: 1, transform: 'translate3d(0, 0, 0)' }
-  ], { duration: kind === 'step' ? 280 : subtle ? 420 : 620, delay, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' });
+  ], { duration: kind === 'step' ? 340 : subtle ? 520 : 760, delay, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' });
   running.set(element, animation);
   animation.onfinish = () => { if (running.get(element) === animation) running.delete(element); };
 }
 
 export function initMotion() {
   const button = /** @type {HTMLButtonElement} */ (document.getElementById('motion-toggle'));
-  if (!button || !('IntersectionObserver' in window) || typeof Element.prototype.animate !== 'function') return;
+  if (!('IntersectionObserver' in window) || typeof Element.prototype.animate !== 'function') return;
   let paused = root.dataset.motion === 'paused';
   const connection = /** @type {Navigator & {connection?: {saveData?: boolean}}} */ (navigator).connection;
   root.dataset.motionQuality = matchMedia('(pointer: coarse)').matches || (navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency < 4) || connection?.saveData ? 'subtle' : 'full';
@@ -74,6 +74,18 @@ export function initMotion() {
   }, { rootMargin: '40px' });
   scenes.forEach(scene => scene.setAttribute('data-motion-scene', ''));
 
+  if (root.dataset.motionQuality === 'full') {
+    document.querySelectorAll('.service-card, .ai-card, .engagement-card').forEach(node => {
+      const card = /** @type {HTMLElement} */ (node);
+      card.addEventListener('pointermove', event => {
+        if (!enabled || event.pointerType !== 'mouse') return;
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--light-x', `${event.clientX - rect.left}px`);
+        card.style.setProperty('--light-y', `${event.clientY - rect.top}px`);
+      }, { passive: true });
+    });
+  }
+
   // One passive scroll handler, one scheduled frame; no permanent JavaScript loop.
   const progress = document.querySelector('.reading-progress');
   let scrollFrame = 0;
@@ -96,11 +108,13 @@ export function initMotion() {
     root.dataset.motion = reducedMotion.matches ? 'reduced' : paused ? 'paused' : 'active';
     root.classList.toggle('motion-enabled', enabled);
     root.classList.toggle('motion-page-hidden', document.hidden);
-    button.hidden = false;
-    button.disabled = reducedMotion.matches;
-    button.setAttribute('aria-pressed', String(!enabled));
-    button.textContent = reducedMotion.matches ? 'Reduced motion enabled' : paused ? 'Enable animations' : 'Pause animations';
-    button.title = reducedMotion.matches ? 'Animations follow your device accessibility preference.' : 'Control animations across this website.';
+    if (button) {
+      button.hidden = false;
+      button.disabled = reducedMotion.matches;
+      button.setAttribute('aria-pressed', String(!enabled));
+      button.textContent = reducedMotion.matches ? 'Reduced motion enabled' : paused ? 'Enable animations' : 'Pause animations';
+      button.title = reducedMotion.matches ? 'Animations follow your device accessibility preference.' : 'Control animations across this website.';
+    }
     observer.disconnect();
     sceneObserver.disconnect();
     if (enabled && !document.hidden) {
@@ -108,13 +122,14 @@ export function initMotion() {
       scenes.forEach(scene => sceneObserver.observe(scene));
       updateProgress();
     } else {
+      themeTransition?.skipTransition();
       for (const element of running.keys()) finish(element);
       cancelAnimationFrame(scrollFrame);
       scrollFrame = 0;
     }
     document.dispatchEvent(new CustomEvent('portfolio:motionchange', { detail: { enabled } }));
   }
-  button.addEventListener('click', () => {
+  button?.addEventListener('click', () => {
     paused = !paused;
     try { localStorage.setItem('meet-motion', paused ? 'paused' : 'auto'); } catch { /* Works without storage. */ }
     sync();
@@ -157,4 +172,32 @@ export function initMotion() {
     }
   });
   sync();
+}
+
+/** @type {ViewTransition | undefined} */
+let themeTransition;
+
+/** @param {HTMLElement} button @param {() => void} apply */
+export function themeReveal(button, apply) {
+  if (!enabled || document.hidden) return apply();
+  if (!document.startViewTransition) {
+    apply();
+    finish(button);
+    const spin = button.animate({ rotate: ['-100deg', '0deg'] }, { duration: 460, easing: 'ease-out' });
+    running.set(button, spin);
+    spin.onfinish = () => running.delete(button);
+    return;
+  }
+  themeTransition?.skipTransition();
+  const rect = button.getBoundingClientRect();
+  const x = rect.left + rect.width / 2;
+  const y = rect.top + rect.height / 2;
+  root.style.setProperty('--theme-origin', `${x}px ${y}px`);
+  const transition = document.startViewTransition(apply);
+  themeTransition = transition;
+  // A second click or a hidden tab can skip a snapshot before it is ready.
+  transition.ready.catch(() => {});
+  transition.finished.then(() => {
+    if (themeTransition === transition) themeTransition = undefined;
+  });
 }

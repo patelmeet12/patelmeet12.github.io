@@ -9,14 +9,16 @@ The shared layout loads `assets/css/motion.css`, and `app.js` initializes `asset
 - Entrances on service/project/lab detail pages, article headers, article sections and privacy content.
 - Portfolio cards re-enter when filters/show-more expose them; form steps transition without resetting entered values or focus.
 - Fine-pointer card lifts, service-icon movement, project screenshot hover, button highlights, navigation underlines, checkbox ticks and theme-control feedback.
-- FAQ/process expansion, native certificate-dialog opening and mobile-navigation opening.
+- Process and FAQ use separate named details groups. Browsers supporting `::details-content` and discrete transitions animate expansion and collapse.
+- Theme changes reveal the new palette from the toggle using the View Transition API. Other browsers switch immediately and rotate the button.
+- The portrait orbit, headline underline and card lighting complement the mobile navigation and certificate dialog.
 - A thin reading-progress indicator and subtle background drift. Ambient motion pauses when a scene is offscreen or the tab is hidden.
 
 ## Accessibility and performance
 
 Content starts visible in normal HTML/CSS. IntersectionObserver starts one-shot Web Animations API entrances near the viewport. Animation fill is temporary; cancelling an animation restores the normal visible state. There is no scrolling handler that moves every element, no permanent JavaScript animation loop, no number-counting rewrite and no artificial page loader.
 
-The footer control saves `meet-motion=paused` or `auto` in localStorage. The synchronous preference initializer applies pause before the main script. A system `prefers-reduced-motion: reduce` setting always disables motion, including hover transitions, smooth scrolling and portrait tilt. Changing the preference while the page is open cancels active entrances immediately. Keyboard focus cancels an entrance containing that control.
+The Privacy page control saves `meet-motion=paused` or `auto` in localStorage. The synchronous preference initializer applies pause before the main script. A system `prefers-reduced-motion: reduce` setting always disables motion, including hover transitions, smooth scrolling and portrait tilt. Changing the preference while the page is open cancels active entrances immediately. Keyboard focus cancels an entrance containing that control.
 
 Touch, low-core and data-saving devices receive shorter, smaller entrances with no additional ambient background/orbit loops. The existing portrait stays functional. A single passive scroll handler schedules reading-progress work at most once per frame, and only in response to scrolling, layout changes or resizing. Hidden tabs cancel active entrances and pause CSS animation.
 

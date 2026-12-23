@@ -35,6 +35,7 @@ test('navigation, real assets and theme persistence have no runtime errors',asyn
  await page.goto('/');await expect(page.locator('h1')).toContainText('iOS and Flutter');
  await expect(page.locator('#hero-photo-card img')).toHaveJSProperty('naturalWidth',460);
  const before=await page.locator('html').getAttribute('data-theme');await page.locator('#theme-toggle').click();
+ await expect(page.locator('html')).not.toHaveAttribute('data-theme',before);
  const after=await page.locator('html').getAttribute('data-theme');expect(after).not.toBe(before);
  await page.reload();await expect(page.locator('html')).toHaveAttribute('data-theme',after);
  await page.getByRole('link',{name:'Services',exact:true}).first().click();await expect(page).toHaveURL(/#services$/);
@@ -105,6 +106,7 @@ test('analytics waits for consent and excludes enquiry information and query str
  await page.locator('#contact-form [name=name]').fill('Confidential visitor');
  const events=await page.evaluate(()=>JSON.stringify(window.dataLayer));
  expect(events).toContain('contact_form_start');expect(events).toContain('linkedin');expect(events).not.toContain('Confidential visitor');expect(events).not.toContain('description');expect(events).not.toContain('secret-brief');expect(events).not.toContain('?');
+ await page.goto('/privacy/');
  await page.locator('#privacy-settings').click();await page.locator('#reject-analytics').click();await expect(page.locator('#consent-banner')).toBeHidden();
 });
 test('certificate native dialog traps focus, closes with Escape and restores focus',async({page})=>{

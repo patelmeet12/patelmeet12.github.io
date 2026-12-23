@@ -1,5 +1,5 @@
 import { estimateScope, scopeSummary, safeCampaign, emailDraft } from './model.js';
-import { initMotion } from './motion.js';
+import { initMotion, themeReveal } from './motion.js';
 
 /** @returns {any} */
 const $ = selector => document.querySelector(selector);
@@ -17,12 +17,12 @@ const themeButton = $('#theme-toggle');
 function updateThemeLabel() {
   themeButton.setAttribute('aria-label', `Switch to ${document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'} theme`);
 }
-themeButton.addEventListener('click', () => {
+themeButton.addEventListener('click', () => themeReveal(themeButton, () => {
   const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
   document.documentElement.dataset.theme = next;
   storage.set('meet-theme', next);
   updateThemeLabel();
-});
+}));
 updateThemeLabel();
 
 // Disclosure navigation: collapsed links leave the tab order via display:none.
@@ -113,7 +113,7 @@ if (consentBanner) {
   consentBanner.hidden = Boolean(consent) || privacySignal;
   $('#accept-analytics').addEventListener('click', () => setConsent('allow'));
   $('#reject-analytics').addEventListener('click', () => setConsent('deny'));
-  $('#privacy-settings').addEventListener('click', () => { consentBanner.hidden = false; $('#reject-analytics').focus(); });
+  $('#privacy-settings')?.addEventListener('click', () => { consentBanner.hidden = false; $('#reject-analytics').focus(); });
 }
 loadAnalytics();
 document.addEventListener('click', event => {

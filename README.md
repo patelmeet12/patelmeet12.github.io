@@ -55,4 +55,4 @@ Edit the public configuration in `content/site.mjs`, then rebuild. It supports a
 
 See [MARKETING.md](MARKETING.md), [SEO.md](SEO.md), [DEPLOYMENT.md](DEPLOYMENT.md), [TESTING.md](TESTING.md), [docs/AUDIT.md](docs/AUDIT.md) and [docs/DELIVERY.md](docs/DELIVERY.md) for setup, evidence and remaining configuration.
 
-Site-wide motion is documented in [docs/MOTION.md](docs/MOTION.md). The footer’s “Pause animations” control saves a device preference. System reduced motion always takes priority; page content remains available without scripts.
+Site-wide motion is documented in [docs/MOTION.md](docs/MOTION.md). The Privacy page’s “Pause animations” control saves a device preference. System reduced motion always takes priority; page content remains available without scripts.

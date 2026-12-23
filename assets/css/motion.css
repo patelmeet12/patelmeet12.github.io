@@ -28,7 +28,7 @@
   inset: 6% 0 auto 20%;
   height: min(500px, 75%);
   pointer-events: none;
-  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--accent) 9%, transparent), transparent 68%);
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--accent) 13%, transparent), transparent 68%);
   opacity: .7;
 }
 .detail-hero::before, .closing-cta::before { inset-inline: 0; height: 100%; }
@@ -85,7 +85,7 @@
   .motion-enabled .featured-card:is(:hover, :focus-within) .project-screen-preview img + img { transform: rotate(4deg) translateY(10px); }
 }
 
-.motion-enabled details[open] > p { animation: details-enter 320ms var(--motion-ease); }
+
 .motion-enabled dialog[open] { animation: dialog-enter 280ms var(--motion-ease); }
 .motion-enabled dialog[open]::backdrop { animation: backdrop-enter 250ms ease-out; }
 .motion-enabled #navigation.is-open { animation: navigation-enter 260ms var(--motion-ease); }
@@ -139,4 +139,111 @@
 @media (prefers-reduced-motion: reduce) {
   .reading-progress { display: none !important; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+.site-preferences { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.site-preferences button { color: var(--accent); min-height: 44px; }
+
+/* The named details groups handle exclusivity and keyboard input natively.
+   Let the answer determine the open height, even when text wraps or zoom changes. */
+.motion-enabled details[name]::details-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transform: translateY(-7px);
+  transition: grid-template-rows 420ms var(--motion-ease), opacity 260ms ease,
+    transform 420ms var(--motion-ease), content-visibility 420ms allow-discrete;
+}
+.motion-enabled details[name][open]::details-content {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transform: translateY(0);
+}
+details[name] > div { min-height: 0; overflow: hidden; }
+.motion-enabled details[name] .details-plus {
+  transition: transform 420ms cubic-bezier(.3,1.5,.5,1), color 280ms;
+}
+.motion-enabled details[open] .details-plus { color: var(--accent); transform: rotate(135deg); }
+.motion-enabled details[name] { position: relative; }
+.motion-enabled details[name]::after {
+  content: '';
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 500ms var(--motion-ease);
+}
+.motion-enabled details[open]::after { transform: scaleX(1); }
+
+/* Reveal a complete, readable theme from the toggle in either direction. */
+::view-transition-group(root) { animation: none; pointer-events: none; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+.motion-enabled::view-transition-new(root) { animation: theme-wave 680ms cubic-bezier(.55,0,.22,1) both; }
+@keyframes theme-wave {
+  from { clip-path: circle(0 at var(--theme-origin)); }
+  to { clip-path: circle(145% at var(--theme-origin)); }
+}
+
+.motion-enabled .hero h1 em {
+  background: linear-gradient(var(--accent), var(--accent)) no-repeat left bottom / 100% 2px;
+  animation: draw-line 950ms 240ms var(--motion-ease) backwards;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+@keyframes draw-line { from { background-size: 0 2px; } }
+.motion-enabled .hero-proof [data-motion-seen] strong span {
+  animation: proof-accent 680ms 280ms cubic-bezier(.2,1.55,.4,1) backwards;
+}
+@keyframes proof-accent { from { transform: scale(.3) rotate(-90deg); opacity: 0; } }
+.motion-enabled .portrait-stage.is-scene-visible .orbit-two::after {
+  content: '';
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 24%, transparent), 0 0 18px var(--accent);
+  offset-path: ellipse(50% 50% at 50% 50%);
+  animation: orbit-trace 12s linear infinite;
+}
+:root[data-motion-quality="subtle"] .orbit-two::after { display: none; }
+@keyframes orbit-trace { to { offset-distance: 100%; } }
+.motion-enabled :is(.button, .filter-button, .choice) { transition-property: border-color, transform, scale; transition-duration: 220ms; }
+.motion-enabled :is(.button, .filter-button, .choice):active { scale: .96; }
+@media (hover: hover) and (pointer: fine) {
+  .motion-enabled[data-motion-quality="full"] :is(.service-card, .ai-card, .engagement-card) { position: relative; }
+  .motion-enabled[data-motion-quality="full"] :is(.service-card, .ai-card, .engagement-card)::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(280px circle at var(--light-x,50%) var(--light-y,0%), color-mix(in srgb, var(--accent) 12%, transparent), transparent);
+    opacity: 0;
+    transition: opacity 360ms ease;
+  }
+  .motion-enabled[data-motion-quality="full"] :is(.service-card, .ai-card, .engagement-card):hover::before { opacity: 1; }
+}
+
+/* Keep the native dialog and menu painted just long enough for their exits. */
+@supports (transition-behavior: allow-discrete) {
+  .motion-enabled dialog {
+    transition: opacity 220ms, translate 220ms, display 220ms allow-discrete, overlay 220ms allow-discrete;
+  }
+  .motion-enabled dialog:not([open]) { opacity: 0; translate: 0 14px; pointer-events: none; }
+  .motion-enabled dialog::backdrop {
+    transition: opacity 220ms, display 220ms allow-discrete, overlay 220ms allow-discrete;
+  }
+  .motion-enabled dialog:not([open])::backdrop { opacity: 0; }
+  @media (max-width: 600px) {
+    .motion-enabled #navigation:not(.is-open) {
+      transition: opacity 200ms, translate 200ms, display 200ms allow-discrete;
+      translate: 0 -12px;
+      opacity: 0;
+      pointer-events: none;
+      interactivity: inert;
+    }
+  }
 }
